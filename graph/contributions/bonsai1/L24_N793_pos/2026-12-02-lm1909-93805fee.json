@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-93805fee",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N793+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:47:07+00:00",
+ "recipe": {
+  "toolchain_commit": "2bde6810c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N793_pos/2026-12-02-lm1909-93805fee.tests.json"
+ },
+ "label": "Unicode typographic ligatures (ﬁ, ﬀ, ﬃ) and PDF/OCR word-breaking corruption artifacts in extracted academic and book text, contrasting with the - pole's clean academic citations and paragraph boundaries",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N793_pos/2026-12-02-lm1909-93805fee.tests.json",
+   "prereg_commit": "2bde6810c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.344,
+     "peak": "��"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.32,
+     "peak": "ﬀ"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.356,
+     "peak": "��"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.813,
+     "peak": "ﬃ"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.512,
+     "peak": "ﬁ"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.392,
+     "peak": "ﬁ"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.38,
+     "peak": "ﬀ"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.427,
+     "peak": "ﬃ"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.055,
+     "peak": " w"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.048,
+     "peak": " tidal"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.046,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.046,
+     "peak": "Section"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.043,
+     "peak": "Chapter"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.047,
+     "peak": " over"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.044,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.386,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2bde6810c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "PDF/OCR ligatures & word corruption",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Ultra-sparse pole (0.001% > 0.1 max; top corpus examples are OCR split words, line-wrap hyphens, and Unicode ligatures ﬁ/ﬀ/ﬃ; direct logit effect suppresses 'ﬃ' and 'Figure'). Near misses match the exact same academic prose style with clean ASCII spelling.",
+ "selection": "random draw"
+}
