@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-60aa45ab",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N764+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:30:25+00:00",
+ "recipe": {
+  "toolchain_commit": "242fc5293",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N764_pos/2026-12-02-lm1909-60aa45ab.tests.json"
+ },
+ "label": "Scalar boolean, numeric, or None literal arguments, integer indices, and primitive type casts passed in code expressions (e.g. False/True/false, 0/2, None, int(...)), contrasting with variable/string/collection arguments, prose, and position-0 tokens on the - pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N764_pos/2026-12-02-lm1909-60aa45ab.tests.json",
+   "prereg_commit": "242fc5293",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.88,
+     "peak": " False"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.576,
+     "peak": " True"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.517,
+     "peak": " False"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.512,
+     "peak": "(None"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.89,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.396,
+     "peak": "(int"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.655,
+     "peak": " false"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.511,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.136,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.204,
+     "peak": " self"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.151,
+     "peak": " [])\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": " token"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.05,
+     "peak": " f"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.07,
+     "peak": " return"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.167,
+     "peak": " +"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.039,
+     "peak": " next"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.546,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "242fc5293",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "scalar/primitive code args & indices",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Card + pole peaks on ' False' x16, '0' x5, '(int' x2, '(None' x2; - pole is positional (pos 0, 97%). Probing revealed it fires on both Python and JS scalar literal/primitive arguments and integer indices (False 0.72, True 0.61, false 0.94, 0 0.72-0.82, 2 0.75, None 0.41, int() 0.60) but stays low on variable arguments (0.10), string/list literals (0.08-0.14), C variable declarations (0.14), and prose 'False' (0.02).",
+ "selection": "random draw"
+}
