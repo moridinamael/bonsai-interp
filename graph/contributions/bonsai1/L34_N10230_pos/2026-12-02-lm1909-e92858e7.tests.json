@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-e92858e7",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N10230+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:35:52+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N10230",
+   "pole": "+",
+   "label": "Short consonant-cluster onset subwords (especially ' squ', ' spl', ' tr', ' tre', ' tw', and Russian ' тр') starting multi-token rare, vivid, or literary words such as 'squabble', 'squall', 'splendor', 'trite', 'trepidation', 'twilight', and Russian 'треск'/'трещины'/'трепет'",
+   "fire": [
+    "Petty partisan squabbles stalled the harbor restoration committee for months.",
+    "A fierce coastal squall forced every sailboat back toward the marina.",
+    "Travelers marveled at the gilded splendor of the restored cathedral dome.",
+    "Critics dismissed the closing monologue as trite and overly sentimental.",
+    "She approached the dark cellar stairs with quiet trepidation.",
+    "Photographers gathered along the ridge to capture the crimson twilights of autumn.",
+    "После морозов на старой кирпичной стене появились глубокие трещины.",
+    "Сквозь ночную тишину донёсся сухой треск горящих поленьев в печи."
+   ],
+   "quiet": [
+    "A small gray squirrel climbed swiftly up the tall oak tree near the harbor.",
+    "Tourists gathered around the fountain in the quiet stone square near the marina.",
+    "The carpenter decided to split the cedar plank cleanly along the center grain.",
+    "Critics praised the closing track on the orchestra's newest studio album.",
+    "The freight train slowed gradually as it crossed the narrow iron bridge.",
+    "Photographers waited twenty minutes for the morning fog to lift from the ridge.",
+    "После весеннего дождя во дворе быстро выросла густая зелёная трава.",
+    "В старой деревенской печи сушили три связки душистых лесных трав."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split rare/literary onset subwords",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Weaker opposite pole (max 64) to a strong - pole (max 556) firing on admiration/amazement. Probing ruled out next-token prediction of 'remarkable'/'impressive' (<0.02) and common whole-word tokens starting with the same letters ('split', 'square', 'train', 'trivial', 'трава', 'три' all <=0.014), while split rare/literary words ('squall', 'squabbling', 'splendour', 'trite', 'trepidation', 'twilights', 'трещины', 'треск', 'трепет') fired strongly (0.45-0.92)."
+}

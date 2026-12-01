@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-4566a176",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N1163-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:35:52+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N1163",
+   "pole": "-",
+   "label": "Python generator expressions / comprehensions ('expr(x) for x in ...') and derived multi-step calculations or technical statements that immediately reuse a just-defined variable or physical quantity (contrasting with numeric parameter literals on the + pole)",
+   "fire": [
+    "def join_parts(parts):\n    return '-'.join(p.strip('-') for p in parts)",
+    "def all_readable(names):\n    return all(os.access(n, os.R_OK) for n in names)",
+    "def count_bytes(entries):\n    return sum(os.stat(e).st_size for e in entries)",
+    "def extract_tensors(batch, dim):\n    return [torch.squeeze(t, dim) for t in torch.split(batch, 1, dim)]",
+    "if theta != 0:\n    arc = span / theta\n    sin_t = math.sin(theta)",
+    "pad_h = top_m + h + bot_m\npad_w = left_m + w + right_m\n# Both pad_h and pad_w must be divisible by 8",
+    "self.step_x = self.cfg['unit'] * self.cfg['stride']\nself.step_y = self.cfg['unit'] * self.cfg['stride']",
+    "Mirror roughness should stay tiny compared to an optical wavelength, so 1/8 wavelength is ideal."
+   ],
+   "quiet": [
+    "def format_banner():\n    title = 'Report'\n    border = '===='\n    return border",
+    "def check_status():\n    code = 200\n    label = 'OK'\n    return True",
+    "def default_limits():\n    max_rows = 500\n    timeout = 30\n    retries = 3",
+    "def create_config():\n    batch_size = 64\n    learning_rate = 0.001\n    epochs = 20",
+    "sfreq_hz = 250.0\nbuffer = np.zeros((4, 2000))\nscale_factor = 1000",
+    "class Printer:\n    def ready(self):\n        print('printer online')",
+    "self.mode = 'fast'\nself.color = 'blue'\nself.verbose = False",
+    "The telescope mirror was carefully polished and stored inside a wooden crate."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python comprehensions & variable reuse",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Opposite to the + pole which fires on numeric constant/parameter assignments. Probing confirmed strong firing on Python generator expressions with function calls (0.37-0.83), multi-step derived variable reuse (0.34-0.62), and repeated physical quantities in ratios (0.56), while plain assignments, numeric literals, and ordinary noun repetition stay below 0.06."
+}

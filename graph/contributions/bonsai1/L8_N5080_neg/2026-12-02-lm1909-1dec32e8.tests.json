@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-1dec32e8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N5080-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:35:52+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L8/N5080",
+   "pole": "-",
+   "label": "Top-level import statements and immediate API setup for specialized third-party Python frameworks, clients, and libraries (e.g. scrapy, celery, flask, tornado, paramiko, redis, nltk; contrasting with deep submodule paths like 'from pkg.sub.mod import' on the + pole)",
+   "fire": [
+    "# web spider\nimport os\n\nimport scrapy\nfrom scrapy.crawler import CrawlerRunner\n",
+    "\"\"\"Async worker.\"\"\"\nimport logging\n\nimport celery\nworker = celery.Celery('jobs')\n",
+    "# web server\nimport sys\n\nimport flask\nserver = flask.Flask(__name__)\n",
+    "# translation setup\nimport re\n\nfrom flask_babel import Babel\nbabel = Babel()\n",
+    "# remote shell\nimport os\n\nimport paramiko\nclient = paramiko.SSHClient()\n",
+    "# cache client\nimport logging\n\nimport redis\nstore = redis.StrictRedis(host='127.0.0.1')\n",
+    "# async web app\nimport sys\n\nimport tornado.web\napp = tornado.web.Application([])\n",
+    "# corpus tools\nimport os\n\nimport nltk\nnltk.download('averaged_perceptron_tagger')\n"
+   ],
+   "quiet": [
+    "# file helper\nimport os\nimport sys\nimport pathlib\n\ndef list_dir(p):\n    return list(pathlib.Path(p).iterdir())\n",
+    "\"\"\"Logger setup.\"\"\"\nimport logging\nimport datetime\n\nlog = logging.getLogger(__name__)\n",
+    "# data reader\nimport csv\nimport json\n\ndef load_rows(path):\n    return json.load(open(path))\n",
+    "# math utilities\nimport math\nimport statistics\n\ndef mean_val(xs):\n    return statistics.mean(xs)\n",
+    "# array math\nimport os\n\nimport numpy as np\ngrid = np.ones((4, 4))\n",
+    "# http fetch\nimport json\n\nimport requests\ndata = requests.get(endpoint).json()\n",
+    "from tensorflow.python.ops.math_ops import reduce_sum\nfrom pandas.core.indexes.base import Index\n",
+    "class Ledger:\n    def __init__(self):\n        self.entries = []\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "specialized 3rd-party Python imports",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Clean V-vs-O contrast with the + pole (nested submodule paths like 'from tensorflow.tools.common import'). Probing confirmed strong firing (0.30-0.51) on specialized third-party library imports (scrapy, celery, flask, flask_babel, tweepy, paramiko, redis, tornado, nltk, sqlalchemy), while stdlib-only imports ('os', 'sys', 'json', 'math') and ubiquitous core imports ('numpy', 'requests') scored <=0.02."
+}
