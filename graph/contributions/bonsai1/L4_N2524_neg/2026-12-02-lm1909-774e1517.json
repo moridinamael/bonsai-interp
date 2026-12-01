@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-774e1517",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N2524-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:31:42+00:00",
+ "recipe": {
+  "toolchain_commit": "1d0594241",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N2524_neg/2026-12-02-lm1909-774e1517.tests.json"
+ },
+ "label": "multilingual 'festival' tokens ('festival', 'festivals', 'Festival', 'фестиваль', 'festivales') riding on a dense gate-closed (-g +u) background leak",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N2524_neg/2026-12-02-lm1909-774e1517.tests.json",
+   "prereg_commit": "1d0594241",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.3,
+     "peak": " Festival"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.543,
+     "peak": " festivals"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.262,
+     "peak": " festival"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.215,
+     "peak": " festivals"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.756,
+     "peak": "ест"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.646,
+     "peak": "ест"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.573,
+     "peak": "ales"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.325,
+     "peak": " festival"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.157,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.176,
+     "peak": " under"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.162,
+     "peak": " entered"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.164,
+     "peak": "grass"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.121,
+     "peak": "ы"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.141,
+     "peak": "ского"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.239,
+     "peak": " de"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.182,
+     "peak": "ont"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.434,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d0594241",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "multilingual 'festival' (dense leak)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.55,
+ "notes": "Card flags dense (33.2% of tokens > 0.1 max via -g +u leak against tiny max 1.56), so classified 'dense / positional' per sweep instructions. Above 0.3 max (50 tokens total), 72% are +g -u concentrating on 'festival' across English, Russian, Spanish, French, and Chinese; probing showed 0.28-0.74 on multilingual 'festival' vs a ~0.15-0.16 background leak floor on near misses.",
+ "selection": "random draw"
+}
