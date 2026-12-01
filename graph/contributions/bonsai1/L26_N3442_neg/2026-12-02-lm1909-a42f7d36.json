@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-a42f7d36",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N3442-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:57:46+00:00",
+ "recipe": {
+  "toolchain_commit": "1599b3172",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N3442_neg/2026-12-02-lm1909-a42f7d36.tests.json"
+ },
+ "label": "Japanese kanji '上' (especially formal compounds like 上記, 上回る, 上で, 上達, 上級) and related directional/referential markers (宛, 合わせ, 下記, Korean 상), not Chinese '上' or Japanese abstract head nouns",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N3442_neg/2026-12-02-lm1909-a42f7d36.tests.json",
+   "prereg_commit": "1599b3172",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.85,
+     "peak": "上"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.765,
+     "peak": "上"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.23,
+     "peak": "把握"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.692,
+     "peak": "上"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.833,
+     "peak": "上"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.561,
+     "peak": "上"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.569,
+     "peak": "宛"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.482,
+     "peak": "도"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.167,
+     "peak": "確認"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.138,
+     "peak": "各地"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.519,
+     "peak": "回"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.026,
+     "peak": "する"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.453,
+     "peak": "伴"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.309,
+     "peak": "合わせ"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": "今年"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": "实验"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.63,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1599b3172",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Japanese '上' & directional markers",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "24/32 top peaks are Japanese '上'/' 上' (plus Korean ' 상' and Japanese '合わせ', '以外', '宛'). Probing confirmed 0.58-0.90 on Japanese 上記/上回る/上で/上達/上級, 0.56 on 宛, 0.47 on 合わせ, 0.61 on Korean 상, and 0.43-0.63 on Japanese 下 (下記/下回る), while Chinese '上' scored 0.02 and Japanese sentences with + pole abstract nouns (方法/詳細/計画/特徴/効果) scored 0.02-0.06.",
+ "selection": "random draw"
+}

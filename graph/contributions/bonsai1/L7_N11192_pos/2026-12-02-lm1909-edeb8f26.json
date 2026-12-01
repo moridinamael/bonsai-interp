@@ -1,0 +1,164 @@
+{
+ "id": "2026-12-02-lm1909-edeb8f26",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N11192+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:56:21+00:00",
+ "recipe": {
+  "toolchain_commit": "1599b3172",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N11192_pos/2026-12-02-lm1909-edeb8f26.tests.json"
+ },
+ "label": "the word or name 'Sahara' and its morphological or cross-lingual forms ('Saharan', 'sub-Saharan', 'Sahar', 'sahraoui', Chinese '撒哈拉', Japanese 'サハラ') in any context",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N11192_pos/2026-12-02-lm1909-edeb8f26.tests.json",
+   "prereg_commit": "1599b3172",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.661,
+     "peak": " Sahara"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.707,
+     "peak": "-Saharan"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.859,
+     "peak": "aran"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.767,
+     "peak": "-Saharan"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.797,
+     "peak": "ar"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.823,
+     "peak": "hra"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.707,
+     "peak": "拉"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.107,
+     "peak": "ラ"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.042,
+     "peak": "ari"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " Asia"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " discovered"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " capitals"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": " Sarah"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " festival"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": "光伏"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": "強い"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.782,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1599b3172",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Sahara / Saharan across languages",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "Fires across English, French, Chinese, and Japanese on 'Sahara', 'Saharan', 'sub-Saharan', 'sahraoui', '撒哈拉', 'サハラ', and even the personal name 'Sahar' (0.64-1.07 in probing). Note: 'Sahel' leaks mildly (~0.33) on the shared ' Sah' prefix token.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "sahara",
+   "saharan",
+   "sub-saharan",
+   "sahar",
+   "sahrawi",
+   "sahraoui"
+  ],
+  "family": true
+ }
+}
