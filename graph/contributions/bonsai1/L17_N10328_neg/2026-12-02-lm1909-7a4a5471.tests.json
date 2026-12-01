@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-7a4a5471",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N10328-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:06:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N10328",
+   "pole": "-",
+   "label": "Eager whole-file or whole-stream reading in Python via .read() or .readlines() (reading all contents into memory at once), contrasting with lazy iteration, generators, and streaming on the + pole",
+   "fire": [
+    "def load_manifest(filepath):\n    with open(filepath, 'r') as infile:\n        content = infile.read()\n    return content.strip()",
+    "def split_records(path):\n    fh = open(path, 'r')\n    entries = fh.read().split('\\n')\n    fh.close()\n    return entries",
+    "def capture_shell(command):\n    pipe = os.popen(command + ' 2>&1')\n    text = pipe.read().strip()\n    pipe.close()\n    return text",
+    "def parse_settings(cfg_path):\n    with open(cfg_path, 'r') as handle:\n        parsed = json.loads(handle.read())\n    return parsed",
+    "def collect_lines(log_path):\n    with open(log_path, 'r') as log_file:\n        rows = log_file.readlines()\n    return rows",
+    "def merge_snippet(src_path, out_stream):\n    with open(src_path, 'r') as src:\n        out_stream.write(src.read() + '\\n')",
+    "def extract_version(init_file):\n    raw_text = open(init_file).read()\n    match = re.search(r'\\d+\\.\\d+', raw_text)\n    return match",
+    "def decode_stdin():\n    payload = sys.stdin.read()\n    return yaml.safe_load(payload)"
+   ],
+   "quiet": [
+    "def iter_records(filepath):\n    with open(filepath, 'r') as infile:\n        for line in infile:\n            yield line.strip()",
+    "def get_header(stream):\n    first = next(stream)\n    return first.rstrip('\\n').split(',')",
+    "def peek_first_line(log_path):\n    with open(log_path, 'r') as log_file:\n        head = log_file.readline()\n    return head.strip()",
+    "def backup_file(src_path, dst_path):\n    if os.path.exists(src_path):\n        shutil.copyfile(src_path, dst_path)\n    return dst_path",
+    "def generate_chunks(items, size):\n    \"\"\"Yield fixed-size slices from an iterable sequence.\"\"\"\n    for idx in range(0, len(items), size):\n        yield items[idx:idx + size]",
+    "def list_python_files(root_dir):\n    for name in os.listdir(root_dir):\n        if name.endswith('.py'):\n            yield os.path.join(root_dir, name)",
+    "def remove_stale_cache(cache_path):\n    if os.path.isfile(cache_path):\n        os.remove(cache_path)\n    return True",
+    "Before signing the lease agreement, tenants should carefully read every clause in the attached addendum."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python eager .read()/.readlines()",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Card - pole peaks 19/32 on '.read'/'read' in Python file/stream I/O; + pole peaks on 'iterator'/'generator'/'yield'/'_iter'/'next(file)'. Probed multi-line Python .read()/.readlines() (0.48-0.93) vs lazy iteration/next/readline/copy/prose (0.02-0.20)."
+}
