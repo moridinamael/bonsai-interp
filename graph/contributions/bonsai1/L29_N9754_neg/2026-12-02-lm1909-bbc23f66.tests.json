@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-bbc23f66",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N9754-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:36:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N9754",
+   "pole": "-",
+   "label": "complex numbers, complex conjugation, and real-vs-imaginary decomposition in mathematical prose and scientific Python code (promoting 'real', 'imaginary', 'Re', 'Im')",
+   "fire": [
+    "Every nonzero complex number can be written in Cartesian form with a real component and an imaginary component.",
+    "Taking the complex conjugate of a root leaves its real part unchanged while negating its imaginary part.",
+    "For a purely real input sequence, the discrete Fourier transform obeys conjugate symmetry across positive and negative frequencies.",
+    "The modulus squared of a complex amplitude equals the product of the number with its complex conjugate.",
+    "import numpy as np\nw = np.array([3.0 + 4.0j, -1.0 + 2.0j])\nprod = w * np.conj(w)\nassert np.allclose(prod.imag, 0.0)",
+    "from sympy import symbols, I, re, im, expand\nu, v = symbols('u v', real=True)\nval = expand((u + I * v) ** 2)\nprint(re(val), im(val))",
+    "def split_complex(arr):\n    real_part = np.real(arr)\n    imag_part = np.imag(arr)\n    return real_part, imag_part",
+    "from scipy.fft import rfft, irfft\n# real-valued audio frames allow using rfft instead of full complex fft\nspectrum = rfft(waveform)"
+   ],
+   "quiet": [
+    "Every positive rational number can be reduced to lowest terms by dividing numerator and denominator by their greatest common divisor.",
+    "Reflecting a polygon across the vertical axis preserves side lengths while reversing the orientation of its vertices.",
+    "For any convex quadrilateral, the sum of the four interior angles equals three hundred sixty degrees.",
+    "The arithmetic mean of a sorted dataset always lies between its minimum value and its maximum value.",
+    "import numpy as np\ndata = np.array([3.0, 4.0, -1.0, 2.0])\ntotal = np.sum(data * data)\nassert total > 0.0",
+    "from sympy import symbols, factor, expand\na, b = symbols('a b', integer=True)\npoly = expand((a + b) ** 3)\nprint(factor(poly))",
+    "def split_bounds(arr):\n    low_val = np.min(arr)\n    high_val = np.max(arr)\n    return low_val, high_val",
+    "from statistics import mean, median\n# compute summary statistics for the daily temperature readings\nmidpoint = median(readings)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "complex numbers real/imaginary parts",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Direct logit effect of the - pole strongly promotes 'real', 'imaginary', 'Re', and 'Im'. Probing confirmed 0.40-1.35 on complex-number prose and Python/SymPy/NumPy complex math vs 0.00-0.17 on real-valued math and Python code."
+}
