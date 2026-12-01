@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-c8f5c572",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N11295-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:24:20+00:00",
+ "recipe": {
+  "toolchain_commit": "e3e608301",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N11295_neg/2026-12-02-lm1909-c8f5c572.tests.json"
+ },
+ "label": "Broad, diffuse early-layer pole weakly associated with second-person advice 'your' (and isolated subwords like 'Jop-lin')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N11295_neg/2026-12-02-lm1909-c8f5c572.tests.json",
+   "prereg_commit": "e3e608301",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.172,
+     "peak": " expenses"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.229,
+     "peak": " your"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.241,
+     "peak": " your"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.23,
+     "peak": " damage"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.115,
+     "peak": " photos"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.222,
+     "peak": " your"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.128,
+     "peak": " your"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.296,
+     "peak": " your"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.151,
+     "peak": " filter"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.031,
+     "peak": "Annual"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.078,
+     "peak": " run"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.123,
+     "peak": " damage"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.058,
+     "peak": " digital"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.09,
+     "peak": " make"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.075,
+     "peak": " take"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.036,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.226,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e3e608301",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "diffuse / 'your' in advice",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Flagged broad (5.4% >0.1*max) with tiny max (-0.77). Top 32 peaks include ' your' (x6), ' Your' (x2), and 'lin' (x4, mostly 'Janis Joplin'), amid many unrelated multilingual tokens. Probing confirmed 'Joplin' peaks near max while ' your' in advice only fires weakly (~0.1-0.2); testing the broader ' your' advice hypothesis honestly, expecting it may fail.",
+ "selection": "random draw"
+}

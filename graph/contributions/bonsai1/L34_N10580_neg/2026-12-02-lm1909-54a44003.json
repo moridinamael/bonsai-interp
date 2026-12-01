@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-54a44003",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N10580-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:24:45+00:00",
+ "recipe": {
+  "toolchain_commit": "e3e608301",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N10580_neg/2026-12-02-lm1909-54a44003.tests.json"
+ },
+ "label": "Counts/precision of bits, bytes, or decimal digits right before the unit, plus split 'P'/'p'-initial animal/proper-noun tokens",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N10580_neg/2026-12-02-lm1909-54a44003.tests.json",
+   "prereg_commit": "e3e608301",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.885,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.79,
+     "peak": " zero"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.359,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.507,
+     "peak": " six"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.601,
+     "peak": " four"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.643,
+     "peak": " p"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.692,
+     "peak": " P"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.344,
+     "peak": " p"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": " attaches"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.303,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " routing"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.036,
+     "peak": " flag"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " nesting"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.034,
+     "peak": "ont"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": " mall"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.622,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e3e608301",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "bit/byte/digit counts & split 'P'/'p'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Penultimate-layer (L34) superposed pole (max -95.50, +g -u 100%). Top-24 examples split cleanly into two clusters: (1) counts/lengths right before 'bytes', 'bits', 'digits', or 'decimal places' (#1 -95.5, #2 -94.0, probed 0.26-0.67); (2) single-letter BPE tokens ' P'/' p'/' П' starting animal/bird/proper names like Pterodactylus, penguins, pheasants, Pigs (probed 0.28-0.48). Testing both clusters honestly.",
+ "selection": "random draw"
+}
