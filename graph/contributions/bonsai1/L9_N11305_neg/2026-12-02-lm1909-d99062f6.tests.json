@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-d99062f6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N11305-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:06:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L9/N11305",
+   "pole": "-",
+   "label": "time-of-day formatting strings and 12/24-hour clock logic (e.g. strftime '%H:%M', '%p') and baked snacks/baking ingredients (cookies, crackers, flour)",
+   "fire": [
+    "def render_timestamp(ts):\n    return ts.strftime('%I:%M:%S %p')",
+    "log_stamp = moment.utc(raw_val).format('HH:mm:ss')\nheader_date = dt.strftime('%a, %d %b %Y %H:%M')",
+    "if meridiem == 'PM' and hour != 12:\n    hour_24 = (hour + 12) % 24\nelse:\n    hour_24 = 0 if hour == 12 else hour",
+    "export HISTTIMEFORMAT='%Y-%m-%d %H:%M %p '\nfilename = now.strftime('%Hh%Mm%S.log')",
+    "Cream the softened butter with brown sugar, fold in two cups of all-purpose flour and cinnamon, and bake soft oatmeal raisin cookies.",
+    "Arrange sliced aged cheddar and fig jam on a wooden board and serve alongside toasted sesame crackers and water biscuits.",
+    "For the cheesecake base, pulse crushed graham crackers with melted unsalted butter and press the crumbs evenly into the springform pan.",
+    "Kids packed peanut butter cookies, ginger snaps, and crisp whole-wheat crackers into reusable tins for the afternoon road trip."
+   ],
+   "quiet": [
+    "def render_invoice(item, qty, unit_price):\n    return 'Item: %s | Qty: %d | Subtotal: %.2f' % (item, qty, qty * unit_price)",
+    "The Byzantine empire retained the Julian calendar for centuries after Western Europe adopted the Gregorian calendar reform in 1582.",
+    "SELECT datetime(event_epoch, 'unixepoch', 'localtime') FROM sensor_readings WHERE station_id = 42;",
+    "The internationalization library loads German and Japanese locale rules to sort accented surnames alphabetically.",
+    "Roast the cubed butternut squash, red onions, and garlic cloves with olive oil and rosemary until caramelized around the edges.",
+    "Simmer red lentils with crushed tomatoes, cumin, turmeric, and vegetable stock for twenty-five minutes before ladling into warm bowls.",
+    "Toss grilled flank steak slices with arugula, shaved fennel, cherry tomatoes, and a sharp lemon vinaigrette.",
+    "Stir-fry sliced shiitake mushrooms, bok choy, and firm tofu in a hot wok with ginger, soy sauce, and toasted sesame oil."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "time-format strings and cookies/baking",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Clean two-cluster polysemantic pole: roughly half of top 32 examples are strftime/clock-hour formatting (contrasting with the + pole's Gregorian calendar, locale, and timezone handling) and half are cookies, crackers, and baking ingredients (flour, graham crumbs, cornmeal)."
+}
