@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-2c8ee2a8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N4661-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:28:28+00:00",
+ "recipe": {
+  "toolchain_commit": "d2a8ef376",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N4661_neg/2026-12-02-lm1909-2c8ee2a8.tests.json"
+ },
+ "label": "article-omitting telegraphic English (headlines, logs, tables, instructions) where standard prose expects 'the' (suppresses 'the'; + pole promotes 'the' in parallel pairs)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N4661_neg/2026-12-02-lm1909-2c8ee2a8.tests.json",
+   "prereg_commit": "d2a8ef376",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.372,
+     "peak": " after"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.36,
+     "peak": " using"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.411,
+     "peak": " forces"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.249,
+     "peak": " using"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.191,
+     "peak": " expanding"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.346,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.276,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.305,
+     "peak": " costs"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.022,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.024,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.06,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " manual"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.024,
+     "peak": " team"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.326,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d2a8ef376",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "article-dropping telegraphic prose",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Direct logit effect of + pole strongly promotes ' the'/'the'/' The', firing on parallel pairs ('both the X and [the] Y'). The - pole reverses this, firing in headlines, log messages, timelines, and instructions that omit definite/indefinite articles.",
+ "selection": "random draw"
+}
