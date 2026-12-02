@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-0ee44f9d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N5910+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:38:53+00:00",
+ "recipe": {
+  "toolchain_commit": "bf070fcca",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N5910_pos/2026-12-02-lm1909-0ee44f9d.tests.json"
+ },
+ "label": "closing token of a short comma-delimited parenthetical (person's age, AP-style US state abbreviation after a city, or clause-final ', however'), promoting the closing comma or period",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N5910_pos/2026-12-02-lm1909-0ee44f9d.tests.json",
+   "prereg_commit": "bf070fcca",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.327,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.52,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.429,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.228,
+     "peak": " Ill"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.37,
+     "peak": "n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.36,
+     "peak": " Colo"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.197,
+     "peak": " however"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.14,
+     "peak": " however"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": "dd"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " Hannah"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " Saturday"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " ecology"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " museum"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " satellite"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.017,
+     "peak": " schedule"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " continued"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.344,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "bf070fcca",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of comma-delimited parenthetical",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Direct logit effect promotes ',' and '.,' while suppressing ' and'. Probes scored 0.17-0.58 on parenthetical ages ('Owen, 9, and Lucas, 6'), AP-style city-state abbreviations ('Rockford, Ill., and', 'Northfield, Minn.'), and clause-final ', however.' / ', however,', while non-parenthetical near misses all scored <= 0.003.",
+ "selection": "random draw"
+}

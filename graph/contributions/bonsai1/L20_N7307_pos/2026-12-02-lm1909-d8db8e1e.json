@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-d8db8e1e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N7307+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:38:35+00:00",
+ "recipe": {
+  "toolchain_commit": "bf070fcca",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N7307_pos/2026-12-02-lm1909-d8db8e1e.tests.json"
+ },
+ "label": "comma separating sequential steps in a multi-step procedural instruction or action sequence (opposite pole: 'and' joining steps)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N7307_pos/2026-12-02-lm1909-d8db8e1e.tests.json",
+   "prereg_commit": "bf070fcca",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.652,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.337,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.215,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.243,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.383,
+     "peak": " set"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.279,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.316,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.591,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": "plug"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.068,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.037,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " seed"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " ten"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.008,
+     "peak": " glossy"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.327,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "bf070fcca",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "comma between sequential steps",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Top 32 peaks are 30/32 ',' in multi-step instructions ('simply turn off the power, remove the switch, test the wires'), while the opposite (-) pole peaks 27/32 on ' and' joining procedural steps. Probes scored 0.22-0.61 on comma-separated step chains vs <= 0.04 on 'and'-joined steps and noun-list commas.",
+ "selection": "random draw"
+}
