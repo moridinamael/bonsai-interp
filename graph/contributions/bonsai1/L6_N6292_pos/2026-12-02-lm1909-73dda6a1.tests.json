@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-73dda6a1",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N6292+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:45:17+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L6/N6292",
+   "pole": "+",
+   "label": "the file-write mode string 'w' (including 'w+' and 'w+t') passed to file-opening calls such as open(), fopen(), or NamedTemporaryFile()",
+   "fire": [
+    "def save_summary(path, lines):\n    with open(path, 'w') as fh:\n        fh.writelines(lines)",
+    "tmp = tempfile.NamedTemporaryFile(mode=\"w+t\", suffix=\".cfg\", delete=False)\ntmp.write(payload)",
+    "void dump_table(const char *fname) {\n    FILE *fp = fopen(fname, \"w\");\n    fprintf(fp, \"ok\\n\");\n}",
+    "def export_gzip(dest, text):\n    with gzip.open(dest, 'w') as gz:\n        gz.write(text.encode())",
+    "def write_manifest(outfile, rows):\n    with open(outfile, 'w+', encoding='utf-8') as out:\n        out.write('\\n'.join(rows))",
+    "handle = open(\"metrics.tsv\", \"w\")\nhandle.write(\"step\\tloss\\n\")\nhandle.close()",
+    "with codecs.open(log_path, mode='w', encoding='utf-8') as stream:\n    stream.write(banner)",
+    "def cache_index(target, items):\n    with open(target, \"w+\") as buf:\n        buf.write(str(len(items)))"
+   ],
+   "quiet": [
+    "def load_summary(path):\n    with open(path, 'r') as fh:\n        return fh.readlines()",
+    "def append_entry(path, line):\n    with open(path, 'a') as fh:\n        fh.write(line + '\\n')",
+    "void read_table(const char *fname) {\n    FILE *fp = fopen(fname, \"r\");\n    fgets(buf, 64, fp);\n}",
+    "def load_binary(src):\n    with open(src, 'rb') as inp:\n        return inp.read()",
+    "def handle_keypress(ch):\n    if ch == 'w':\n        camera.pitch_up()",
+    "def compute_perimeter(w, h):\n    return 2 * (w + h)",
+    "parser.add_argument('-w', '--workers', type=int, default=4)\nargs = parser.parse_args()",
+    "The typographer carved a wooden lowercase 'w' block for the poster press."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "file-write mode 'w' in code",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "Highly selective contextual code pole: 31/32 top corpus peaks are 'w' in file-opening calls, while non-file 'w' ('key == \"w\"', 'area = w * h', letter 'w') and read mode 'r' scored <= 0.13 in probing."
+}
