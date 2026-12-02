@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-0bd31b72",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N1781-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:40:31+00:00",
+ "recipe": {
+  "toolchain_commit": "685177268",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N1781_neg/2026-12-02-lm1909-0bd31b72.tests.json"
+ },
+ "label": "clinical pathology terms for spreading, worsening, or irreversible disease processes and invasive complications (e.g. 'metastasize'/'metastatic', 'progressive'/'progress to', 'degenerative', 'irreversible' organ/nerve damage, 'embolism', surgical 'drainage')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N1781_neg/2026-12-02-lm1909-0bd31b72.tests.json",
+   "prereg_commit": "685177268",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.856,
+     "peak": " metast"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.419,
+     "peak": " metast"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.802,
+     "peak": " irreversible"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.469,
+     "peak": " progress"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.28,
+     "peak": "enerative"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.664,
+     "peak": " progressive"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.454,
+     "peak": " drainage"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.442,
+     "peak": "ol"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.073,
+     "peak": " confirmed"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.377,
+     "peak": " stable"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": " evening"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": "icians"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": "-d"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.055,
+     "peak": " progressive"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.138,
+     "peak": " drainage"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.053,
+     "peak": " ar"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.462,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "685177268",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "disease spread and clinical progression",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Opposes victimization/harm suffered by people on the + pole. Probing confirmed contextual specificity: medical 'progressive' and surgical 'drainage' fire strongly while non-medical 'progressive curriculum' and 'storm drainage' stay weak, and unseen clinical progression term 'degenerative' also fires strongly.",
+ "selection": "random draw"
+}

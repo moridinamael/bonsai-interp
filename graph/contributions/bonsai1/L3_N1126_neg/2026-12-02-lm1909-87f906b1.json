@@ -1,0 +1,162 @@
+{
+ "id": "2026-12-02-lm1909-87f906b1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N1126-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:40:33+00:00",
+ "recipe": {
+  "toolchain_commit": "685177268",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N1126_neg/2026-12-02-lm1909-87f906b1.tests.json"
+ },
+ "label": "the word 'lieutenant' / 'lieutenants' (including 'Lt.'), and also 'Sherlock'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N1126_neg/2026-12-02-lm1909-87f906b1.tests.json",
+   "prereg_commit": "685177268",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.746,
+     "peak": " Lieutenant"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.823,
+     "peak": " lieutenant"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.707,
+     "peak": "uten"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.729,
+     "peak": " Lieutenant"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.521,
+     "peak": " Lt"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.757,
+     "peak": " Lieutenant"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.674,
+     "peak": " Sherlock"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.619,
+     "peak": " Sherlock"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " Captain"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " commission"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": "als"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " governor"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " Admiral"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": "ers"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " locksmith"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.718,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "685177268",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'lieutenant' and 'Sherlock'",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "Very sparse early-layer lexical pole (148 tokens >0.3 max in corpus): 30 of the top 32 corpus peaks are forms of 'lieutenant(s)' and 2 are 'Sherlock' (including the corpus max). Probing confirmed 'Lt.' and bare 'Sherlock' (without 'Holmes') also fire strongly, while other military ranks ('Captain', 'Major', 'Admiral') stay near zero.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "lieutenant",
+   "lieutenants",
+   "sherlock",
+   "lt"
+  ]
+ }
+}
