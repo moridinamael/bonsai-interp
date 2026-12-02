@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-d84a1e10",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N7673-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:01+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N7673",
+   "pole": "-",
+   "label": "arithmetic operators (-, /, +) or string methods (.split, .lower) evaluated inside multi-line Python conditional comparisons (if/elif/while), opposite the + pole's missing/corrupted operators",
+   "fire": [
+    "def expire_entries(timestamps, ttl, now):\n    while timestamps and (now - timestamps[0]) > ttl:\n        timestamps.pop(0)\n",
+    "def has_surplus(revenue, expenses, margin):\n    if revenue - expenses > margin:\n        return True\n    return False\n",
+    "def check_density(values, cutoff):\n    total = sum(values)\n    if max(values) / total > cutoff:\n        return True\n    return False\n",
+    "def collect_logs(paths, out):\n    for path in paths:\n        if path.split('.')[-1] == 'log':\n            out.append(path)\n",
+    "def count_brief(rows, max_words):\n    found = 0\n    for row in rows:\n        if len(row.split()) - 1 <= max_words:\n            found += 1\n    return found\n",
+    "def match_mode(flag):\n    if flag.lower() == 'strict':\n        return 2\n    return 1\n",
+    "def check_drift(current_val, baseline, tol):\n    if current_val - baseline > tol:\n        raise ValueError('drift exceeded')\n",
+    "def parse_header(line):\n    if line and line.split(':')[0] != 'DEBUG':\n        return line.strip()\n    return ''\n"
+   ],
+   "quiet": [
+    "def compute_elapsed(timestamps, now):\n    oldest = timestamps[0]\n    elapsed = now - oldest\n    return elapsed\n",
+    "def calc_margin(revenue, expenses):\n    surplus = revenue - expenses\n    return surplus\n",
+    "def above_cutoff(peak, cutoff):\n    if peak > cutoff:\n        return True\n    return False\n",
+    "def extract_extension(path):\n    parts = path.split('.')\n    ext = parts[-1]\n    return ext\n",
+    "def format_labels(items):\n    cleaned = []\n    for item in items:\n        cleaned.append(item.strip())\n    return cleaned\n",
+    "def normalize_flag(flag):\n    lowered = flag.lower()\n    return lowered\n",
+    "def is_positive(val):\n    if val > 0:\n        return True\n    return False\n",
+    "def create_record(host, port):\n    record = {'host': host, 'port': port}\n    record['active'] = True\n    return record\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python arithmetic/method in if/while",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Double dissociation confirmed by probing: simple Python `if value > threshold:` (0.026), standalone subtraction `elapsed = now - start` (-0.016), and standalone `.split()` (0.016) stay near zero, whereas evaluating `-`, `/`, `.split()`, or `.lower()` inside a multi-line `if`/`while`/`elif` comparison fires 0.35-1.16. Opposite + pole fires on stripped/missing operators in math and code."
+}

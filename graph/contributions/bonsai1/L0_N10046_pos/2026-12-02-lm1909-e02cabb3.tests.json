@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-e02cabb3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N10046+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:01+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N10046",
+   "pole": "+",
+   "label": "Layer-0 positional neuron firing at token position 1 (second token after BOS/document start) on opening bigrams like 'Last <period>', 'When <pronoun>', 'Anyone <verb>', 'Have/Did you', 'Press <noun>'",
+   "fire": [
+    "Last winter, heavy snowstorms closed the mountain highway for four consecutive days.",
+    "Last night, astronomers observed a bright meteor streaking above the southern horizon.",
+    "When somebody submits a bug report, the triage team reproduces the issue within hours.",
+    "Anyone remember which ferry terminal serves the northern islands during winter?",
+    "Have you finished compiling the quarterly inventory figures for the warehouse?",
+    "Did you notice how quickly the tide retreated along the rocky cove?",
+    "Press Release: Local conservationists restore forty acres of coastal marshland.",
+    "Every time you save a draft, the editor stores an automatic backup copy."
+   ],
+   "quiet": [
+    "The mountain highway closed for four consecutive days last winter after heavy snowstorms.",
+    "Our local astronomers observed a bright meteor streaking above the horizon last night.",
+    "The triage team reproduces the issue promptly when somebody submits a bug report.",
+    "A traveler asked whether anyone remembered which ferry terminal serves the northern islands.",
+    "The warehouse manager checked whether the staff had compiled the quarterly inventory figures.",
+    "In the rocky cove, beachgoers noticed how quickly the afternoon tide retreated.",
+    "A local conservation group announced plans to restore forty acres of coastal marshland.",
+    "The text editor stores an automatic backup copy whenever a writer saves a draft."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "positional: token 1 document openers",
+ "unit_kind": "dense / positional",
+ "confidence": 0.75,
+ "notes": "Card explicitly flags positional (top peaks cluster at window position 1: 12%, 50% within first 16 tokens; max 1.10). Marked unit_kind 'dense / positional' per brief. Probing confirmed strong firing at token position 1 on opening bigrams ('Last summer' 0.66, 'When somebody' 0.46, 'Last week' 0.43, 'Anyone know' 0.33) vs weak firing (0.05-0.11) when those same clauses move mid-sentence behind determiner/noun openers."
+}
