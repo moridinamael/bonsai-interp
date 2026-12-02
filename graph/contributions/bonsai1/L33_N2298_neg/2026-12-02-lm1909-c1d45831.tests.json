@@ -1,0 +1,55 @@
+{
+ "contribution": "2026-12-02-lm1909-c1d45831",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N2298-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:50:07+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N2298",
+   "pole": "-",
+   "label": "word-initial split single-letter 'L'/'l' tokens (' L', 'L', 'l', '-l') or ' Gu' prefix tokens starting a multi-token word, acronym, or compound (e.g. LIFTED, Liable, L1/L4, L-band, outlives, pro-lifers, Guilt, Guillaume), not merged L/Gu words or standalone 'L'",
+   "fire": [
+    "BORDER CONTROLS WERE IMMEDIATELY LIFTED AFTER THE CUSTOMS AGREEMENT TOOK EFFECT.",
+    "The appeals chamber held the shipping firm Strictly Liable for the chemical spill.",
+    "Low-latency kernels keep hot lookup tables inside the L1 instruction cache.",
+    "Satellite transponders broadcast navigation beacons across the L-band microwave spectrum.",
+    "Well-cured white oak joinery routinely outlives the steel fasteners holding it together.",
+    "Campaign rallies drew both pro-lifers and local labor organizers to the plaza.",
+    "The novelist explored themes of survivor Guilt throughout her postwar trilogy.",
+    "Architectural historian Guillaume Moreau surveyed Romanesque chapels in Burgundy."
+   ],
+   "quiet": [
+    "CUSTOMS DUTIES WERE IMMEDIATELY LOWERED ONCE THE REGIONAL TRADE PACT PASSED.",
+    "District mediators appointed an experienced Liaison to coordinate the settlement talks.",
+    "Vectorized matrix routines store intermediate sums inside the M4 register bank.",
+    "Ground antennas receive high-frequency telemetry bursts across the K-band microwave spectrum.",
+    "Seasoned cedar roof shingles easily outlasted the galvanized nails driven into the rafters.",
+    "Town hall hearings attracted civic groups and local leaders from neighboring counties.",
+    "Her latest monograph examines practical Guidance for small rural credit unions.",
+    "Colonial cartographers mapped coastal trading posts across Guinea during the eighteenth century."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0/8 quiet",
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Split initial L/l and Gu prefixes",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Verified BPE tokenization on Bonsai-8B: every fire item splits into ' L', 'l', '-l', or ' Gu' as a word-initial prefix token. Near misses use varied lead-ins with merged L/Gu words (LOWERED, Liaison, Guinea, Guidance, local leaders, outlasted) or non-L split prefixes (M4, K-band).",
+ "trigger": {
+  "pieces": [
+   "l",
+   "-l",
+   "gu"
+  ]
+ }
+}
