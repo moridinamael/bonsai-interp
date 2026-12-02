@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-a3435c48",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N10354-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:04:33+00:00",
+ "recipe": {
+  "toolchain_commit": "15a695063",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N10354_neg/2026-12-02-lm1909-a3435c48.tests.json"
+ },
+ "label": "dense gate-closed leak pole (-g +u leak 100%, 34.8% > 0.1 max) peaking on line breaks inside source-file copyright, license, and shebang comment headers (opposite the + pole's Wikipedia/press-release/man-page document headers)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N10354_neg/2026-12-02-lm1909-a3435c48.tests.json",
+   "prereg_commit": "15a695063",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 5,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.843,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.763,
+     "peak": " coding"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.809,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.848,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.027,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.823,
+     "peak": "##"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.792,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.971,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.456,
+     "peak": "erm"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.341,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.352,
+     "peak": "END"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.253,
+     "peak": " published"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.19,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.394,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.219,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.301,
+     "peak": "2"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.833,
+    "near_misses_at_0.3": 5
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "15a695063",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense leak; code copyright/license headers",
+ "unit_kind": "dense / positional",
+ "confidence": 0.45,
+ "notes": "Card flags dense (34.8% of tokens reach 0.1 of max, 3.7% > 0.3 max) and -g +u leak 100%. Probes confirmed baseline prose already scores ~0.29-0.36 while # Copyright / shebang headers peak at 0.76-0.99; expected to fail the near-miss <= 1 @ 0.30 threshold, honestly documenting density.",
+ "selection": "random draw"
+}
