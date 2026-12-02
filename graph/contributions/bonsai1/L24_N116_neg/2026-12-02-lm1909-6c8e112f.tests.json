@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-6c8e112f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N116-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:20:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N116",
+   "pole": "-",
+   "label": "Code introspection, linter/compiler directives, and language-internals tooling (e.g., Python inspect, pylint/noqa, compiler warning flags)",
+   "fire": [
+    "def resolve_source_path():\n    active = inspect.currentframe()\n    parent = active.f_back\n    return inspect.getsourcefile(parent)\n",
+    "class CacheAdapter:\n    # pylint: disable=protected-access\n    def dump_bucket(self, cache):\n        return dict(cache._storage._buckets)\n",
+    "def describe_callable(target):\n    if inspect.isfunction(target) or inspect.ismethod(target):\n        return list(inspect.signature(target).parameters)\n    return []\n",
+    "WARN_FLAGS = [\n    '-Wall',\n    '-Wextra',\n    '-Wno-missing-field-initializers',\n    '-Wno-deprecated-declarations',\n]\n",
+    "def register_custom_rules(linter):\n    # pylint: disable=too-few-public-methods\n    linter.register_checker(TrailingWhitespaceChecker(linter))\n    linter.register_checker(UnusedAliasChecker(linter))\n",
+    "def extract_annotations(cls):\n    # noqa: E741\n    l = inspect.getmembers(cls, predicate=inspect.isroutine)\n    return [name for name, _ in l]\n",
+    "class LegacyBridge:\n    # pylint: disable=no-member\n    def fetch_handle(self):\n        return self._native_ctx.open_handle()\n",
+    "def locate_defining_module(obj):\n    mod = inspect.getmodule(obj)\n    if mod is None:\n        return None\n    return inspect.getfile(mod)\n"
+   ],
+   "quiet": [
+    "def normalize_prices(records, rate):\n    adjusted = []\n    for entry in records:\n        adjusted.append(round(entry['amount'] * rate, 2))\n    return adjusted\n",
+    "class OrderLedger:\n    def pending_totals(self, orders):\n        return sum(o.total for o in orders if o.status == 'open')\n",
+    "def parse_csv_header(raw_line):\n    parts = raw_line.strip().split(',')\n    return [cell.strip().lower() for cell in parts]\n",
+    "SUPPORTED_LOCALES = [\n    'en-US',\n    'fr-FR',\n    'de-DE',\n    'es-ES',\n]\n",
+    "def register_http_routes(router):\n    router.add_route('/health', handle_health)\n    router.add_route('/metrics', handle_metrics)\n",
+    "import json\nimport logging\nfrom datetime import datetime\nfrom pathlib import Path\n",
+    "class SessionStore:\n    def remove_expired(self, cutoff):\n        self.sessions = [s for s in self.sessions if s.expires_at > cutoff]\n",
+    "def merge_inventory(warehouse_a, warehouse_b):\n    combined = dict(warehouse_a)\n    for sku, qty in warehouse_b.items():\n        combined[sku] = combined.get(sku, 0) + qty\n    return combined\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "Introspection & linter directives",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Sparse (+g -u 100%, max 55.0). Opposite pole fires on Python import statements and suppresses programming/Python/code tokens, whereas the negative pole promotes code/Python tokens and fires on Python inspect calls, pylint/noqa comments, linter registration, and compiler warning flag lists. Probing separated introspection/linter snippets (0.47-0.87) from ordinary application code and imports (0.02-0.04)."
+}

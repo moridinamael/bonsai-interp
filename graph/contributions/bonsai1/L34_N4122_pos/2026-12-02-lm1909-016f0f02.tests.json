@@ -1,0 +1,58 @@
+{
+ "contribution": "2026-12-02-lm1909-016f0f02",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N4122+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:20:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N4122",
+   "pole": "+",
+   "label": "Space-preceded initial subword pieces ' f', ' F', ' unf', ' bef', and ' y' beginning a multi-token split word (contrasting with hyphenated '-f' and line-initial 'F' on the negative pole)",
+   "fire": [
+    "During the fierce autumn gale, the forestry crew carefully felled three diseased oak trees near the bridge.",
+    "In the crowded waiting room, the nervous violinist kept fidgeting with the brass clasp on her instrument case.",
+    "Over the winter, the lonely lighthouse keeper slowly befriended a scarred harbor seal that rested on the jetty.",
+    "On the windy morning of the regatta, the junior crew briskly unfurled the striped spinnaker near the buoy.",
+    "Startled by the sudden lantern glare, the tiny fox yelped twice and darted beneath the stone wall.",
+    "Exhausted after the overnight ferry crossing, the deckhand yawned deeply while coiling the wet mooring lines.",
+    "When the goalkeeper slipped on the wet turf, he fumbled the low cross right in front of the net.",
+    "Throughout the afternoon parade, the owner's playful Frenchie trotted proudly beside the marching brass band."
+   ],
+   "quiet": [
+    "During the fierce autumn gale, the forestry crew carefully cleared three diseased oak trees near the bridge.",
+    "In the crowded waiting room, the nervous violinist kept adjusting the brass clasp on her instrument case.",
+    "Over the winter, the lonely lighthouse keeper slowly adopted a scarred harbor seal that rested on the jetty.",
+    "On the windy morning of the regatta, the junior crew briskly hoisted the striped spinnaker near the buoy.",
+    "En el pequeño taller vendían miel y pan recién horneado todas las mañanas antes del amanecer.",
+    "In linear algebra, the professor wrote the continuous map f from the real line to the unit circle.",
+    "The exhausted explorer pressed ever-further through the snowdrift while his friend followed close behind.",
+    "Startled by the rattling shutter, the watchdog frowned at the yellow curtains and yelled loudly down the hall."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "Split-word initial 'f'/'y' pieces",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "Sparse (+x+ 100%, max 290.0, 0.006% >0.3 max). Negative pole fires on non-space-preceded / hyphenated / line-initial F ('F', '-f', '-F', Arabic ف, Cyrillic Ф). Tokenizer-verified probing showed 0.31-0.96 on split words starting with ' f'/' unf'/' bef'/' y' (felled, fumbled, fidgeted, befriended, unfurled, yawned, yelped, yodeled, yapped) vs 0.003-0.015 on standalone ' f'/' y', whole-token f/y words, and hyphenated '-f'.",
+ "trigger": {
+  "tokens": [
+   " f",
+   " F",
+   " unf",
+   " bef",
+   " y",
+   "f"
+  ]
+ }
+}
