@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-ec1b97d8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N1653-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:00:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L8/N1653",
+   "pole": "-",
+   "label": "unspaced arithmetic operators in code ('x+1', 'p-1', 'n//2') and hyphenated '-ly' adverb modifiers ('genetically-modified', 'newly-minted', 'socially-responsible')",
+   "fire": [
+    "def pairwise_sums(data):\n    out = []\n    for idx in range(len(data) - 1):\n        out.append(data[idx] + data[idx+1])\n    return out",
+    "def half_length(items):\n    size = len(items)\n    return items[:size//2]",
+    "def trailing_window(series, pos):\n    if pos > 0:\n        return series[pos-1]\n    return None",
+    "def label_rows(records):\n    numbered = []\n    for row_num, rec in enumerate(records):\n        numbered.append((row_num+1, rec))\n    return numbered",
+    "def binary_center(left, right):\n    pivot = (left+right)//2\n    return pivot",
+    "def step_back(buffer, cursor):\n    prev_val = buffer[cursor-1]\n    return prev_val",
+    "Clinicians debated whether genetically-engineered vaccines could shorten cold-chain storage requirements.",
+    "The documentary followed newly-arrived immigrants opening neighborhood bakeries along the avenue."
+   ],
+   "quiet": [
+    "def collect_positive(data):\n    out = []\n    for val in data:\n        if val > 0:\n            out.append(val)\n    return out",
+    "def first_item(items):\n    if items:\n        return items[0]\n    return None",
+    "def lookup_entry(mapping, key):\n    if key in mapping:\n        return mapping[key]\n    return None",
+    "def filter_tags(records):\n    seen = set()\n    for rec in records:\n        seen.add(rec)\n    return seen",
+    "def pick_smaller(left, right):\n    if left < right:\n        return left\n    return right",
+    "def read_slot(buffer, cursor):\n    current = buffer[cursor]\n    return current",
+    "Hospital researchers debated whether genetically engineered vaccines could reduce cold-chain storage costs.",
+    "A local radio series profiled newly arrived immigrants opening neighborhood bakeries along the avenue."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "unspaced code math & -ly hyphens",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Top 32 corpus peaks are led by unspaced arithmetic operators in Python ('+' x9, '//', '-' as in range(x+1), str(i+1), n//2, slice(p-1, p)) alongside hyphenated '-ly' adverb compounds ('personally-important', 'genetically-inherited', 'newly-freed'). Probing confirmed unspaced code math (0.36-0.76) and hyphenated '-ly' compounds (0.29-0.44) fire strongly, while Python indexing without arithmetic (0.02-0.04) and unhyphenated '-ly' modifiers (0.02-0.04) stay near zero. Note: spaced 'i + 1' also fires moderately (0.45), so code near misses avoid +/- arithmetic."
+}

@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-98c13f3e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N10942-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:00:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L6/N10942",
+   "pole": "-",
+   "label": "second token of a multi-token word or compound name starting with 'K' or 'B' (e.g. 'Kent/Kansas State', 'Knox/Kenyon College', 'Kmart', 'bagel'/'baguette', 'Bhishma', 'Boxing day')",
+   "fire": [
+    "Alumni returned to Kent State for the autumn homecoming parade and architecture lecture.",
+    "The botanical garden near Knox College maintains a restored tallgrass prairie plot.",
+    "Local shoppers remembered buying bicycles and winter boots at Kmart during the 1990s.",
+    "The young novelist studied creative writing at Kenyon College before publishing her debut.",
+    "Agronomy researchers at Kansas State released a drought-tolerant wheat variety last spring.",
+    "Every Sunday morning the deli slices a warm sesame bagel and packs smoked trout.",
+    "Crowds lined up outside the department store for the annual Boxing day clearance event.",
+    "In the Mahabharata, the elder warrior Bhishma counsels the royal court on duty and restraint."
+   ],
+   "quiet": [
+    "Visiting graduates gathered at Penn State for the October homecoming parade and design lecture.",
+    "Students tending the conservatory near Oberlin College maintain a restored tallgrass prairie plot.",
+    "Longtime residents recalled buying bicycles and winter boots at Sears throughout the 1990s.",
+    "Before publishing her debut novel, the writer studied comparative literature at Vassar College.",
+    "Plant breeders working at Iowa State introduced a drought-tolerant wheat variety last spring.",
+    "Before sunrise on Sundays, the corner bakery slices warm sourdough rolls and packs smoked trout.",
+    "Early bargain hunters queued outside the mall for the annual Labor Day clearance event.",
+    "Before the decisive chariot duel in the Mahabharata, the skilled archer Arjuna seeks royal counsel."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "2nd token of K-/B- compounds",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Top 20 examples all peak on the second token of K- or B-initial words or two-word names (Kent State x4, Knox College x2, Kmart/KMart x2, Bhishma x2, Kapesh, Kuzishchin, Kafeel, bagel, Boxing day, Koti Baghcha, Japanese カシス, Arabic كنز/بقدونس). Opposite + pole also fires on second tokens of K-/B- words ('-ar'/'-ari'/'-mer'/'-ro' in Bexar, Bezar, Bizarro, Kentaro, Bessemer). Probing confirmed generalization to unseen K-/B- compounds (Kenyon College 0.55, Kansas State 0.32, Kamlesh 0.29, baguette 0.29, Kentucky State 0.20, Baylor College 0.19) while non-K/B controls (Ohio State, Michigan State, Dartmouth College, Amherst College, pretzel) scored <= 0.03."
+}

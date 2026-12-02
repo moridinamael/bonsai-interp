@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-bb26c488",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N6445+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:00:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N6445",
+   "pole": "+",
+   "label": "dotted attribute, method, or column access in code (e.g. 'obj.attr', 'self.field_name', 'table.column'), peaking on the member name",
+   "fire": [
+    "def sync_balance(self, ledger_balance):\n    if ledger_balance != self.account_balance:\n        self.ledger.record_mismatch(self.account_balance)",
+    "SELECT inv.invoice_date, pay.invoice_date\nFROM invoices inv\nJOIN payments pay ON inv.invoice_id = pay.invoice_id",
+    "def export_metrics(self, exporter):\n    snapshot = self.collector.read_snapshot()\n    exporter.write_csv(snapshot.row_count)",
+    "def notify_owner(session, ticket):\n    owner = session.fetch_user(ticket.owner_id)\n    return mailer.send_alert(owner.email_address)",
+    "def refresh_cache(self, cache_timeout):\n    if cache_timeout > self.default_timeout:\n        self.store.set_expiry(self.default_timeout)",
+    "SELECT ord.shipping_region, wh.shipping_region\nFROM orders ord\nJOIN warehouses wh ON ord.warehouse_code = wh.warehouse_code",
+    "def validate_token(request, verifier):\n    header = request.headers.get(\"Authorization\")\n    return verifier.check_signature(header)",
+    "def archive_logs(self, archive_path):\n    if self.storage.exists(archive_path):\n        self.storage.rotate_file(self.archive_path)"
+   ],
+   "quiet": [
+    "def compute_average(values):\n    total = 0\n    for num in values:\n        total += num\n    return total / len(values)",
+    "SELECT invoice_date, amount_due\nFROM invoices\nWHERE status = 'OPEN'\nORDER BY invoice_date DESC",
+    "def count_matches(words, target):\n    hits = 0\n    for word in words:\n        if word == target:\n            hits += 1\n    return hits",
+    "def build_greeting(name, title):\n    prefix = title + \" \" + name\n    return \"Welcome, \" + prefix + \"!\"",
+    "def clamp_value(val, low, high):\n    if val < low:\n        return low\n    if val > high:\n        return high\n    return val",
+    "SELECT region_name, postal_code\nFROM warehouses\nWHERE active_flag = 1\nLIMIT 25",
+    "def invert_mapping(pairs):\n    result = {}\n    for key, val in pairs:\n        result[val] = key\n    return result",
+    "def factorial(limit):\n    prod = 1\n    for step in range(2, limit + 1):\n        prod *= step\n    return prod"
+   ]
+  }
+ ],
+ "predictions": "6-7/8 fire, 0-1 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code dotted attribute/column access",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Broad pole (1.5% >0.1 max); 16/20 top examples are dotted attribute, method, or SQL column accesses in code (fn.planterbox_patterns, self.company_currency, src.ODS_ST_DATE, image.id, self.facade.refund, fm.price_overrides, User.email, self.params.get). Probing confirmed multi-line Python and SQL with dotted member/column access fire (0.19-0.51) while multi-line Python without dotted access (0.03-0.06) and prose (0.03-0.09) stay near zero."
+}

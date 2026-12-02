@@ -1,0 +1,56 @@
+{
+ "contribution": "2026-12-02-lm1909-12503f55",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N1788-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:00:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N1788",
+   "pole": "-",
+   "label": "the word-initial subword piece 'ded'/'Ded' or split 'D'/'d'+'ed' (only when split by the tokenizer, as in 'deduced', 'deducing', 'dedent', 'dedans', 'dedos', 'Dedication', or 'non-dedicated')",
+   "fire": [
+    "After inspecting the chipped obsidian blades, the archaeologist deduced that the camp was seasonal.",
+    "Mathematicians spent weeks deducing the boundary conditions from the symmetry of the manifold.",
+    "Before formatting the docstring, the script calls dedent to strip excess leading indentation.",
+    "Le jardinier a rangé les vieux outils dedans le cabanon avant l'orage d'automne.",
+    "El guitarrista movía los dedos con una velocidad sorprendente sobre las cuerdas de nailon.",
+    "Our ingestion pipeline runs a hash filter to deduplicate incoming sensor logs overnight.",
+    "The bronze plaque bore the title Dedication Ceremony beneath the founder's portrait.",
+    "Small startups often begin on non-dedicated cloud servers before upgrading to bare metal."
+   ],
+   "quiet": [
+    "While cataloging the chipped obsidian flakes, the excavator concluded that the camp was seasonal.",
+    "Several analysts spent the spring deriving the boundary conditions from the symmetry of the manifold.",
+    "During code cleanup, the formatter calls indent to align each nested block in the file.",
+    "Sous la pluie fine, le voisin a caché ses vieux outils derrière le cabanon en bois.",
+    "Durante el recital nocturno, el músico apoyaba las manos con calma sobre las cuerdas de nailon.",
+    "Every midnight, our batch processor runs a hash stage to consolidate incoming sensor logs.",
+    "Beside the courthouse entrance, the stone tablet bore the title Founding Ceremony in gilt lettering.",
+    "Many young engineering teams launch on shared cloud servers before purchasing extra storage capacity."
+   ]
+  }
+ ],
+ "predictions": "8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "word-initial split 'ded' piece",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "All 32 top corpus peaks fall on ' ded' (12), 'ed' after D/d (10), 'ded' (6), or ' Ded' (4), across English, French, Spanish, and Python code ('Dediu', 'D-ed-icated', '.d-ed-ent', 'dedans', 'deduced', 'Dos Dedos'). Probing confirmed that whole-token words (' dedicated', ' dedication', ' deduction') score <= 0.085, while tokenizer-split words (' deduced', ' dedent', ' dedans', ' dedo') fire strongly (0.42-0.68). Opposite + pole fires on logical inference ('It follows', 'Hence from').",
+ "trigger": {
+  "tokens": [
+   " ded",
+   " Ded",
+   "ded",
+   "ed"
+  ]
+ }
+}

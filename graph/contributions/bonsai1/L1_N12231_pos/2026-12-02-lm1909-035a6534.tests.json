@@ -1,0 +1,60 @@
+{
+ "contribution": "2026-12-02-lm1909-035a6534",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N12231+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:00:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N12231",
+   "pole": "+",
+   "label": "broad Layer-1 multilingual token cluster including Spanish '-ibles'/'-istas', English 'vers', Chinese '博客'/'權', Japanese '転車', and Korean '전'/'차'",
+   "fire": [
+    "Los arquitectos diseñaron espacios flexibles para adaptarse a talleres comunitarios.",
+    "Las pruebas arqueológicas aportaron indicios tangibles sobre las rutas comerciales antiguas.",
+    "Un grupo de periodistas locales cubrió la inauguración del nuevo puente peatonal.",
+    "Miles de turistas visitan las ruinas costeras durante los meses secos de invierno.",
+    "The mechanic adjusted the brass levers controlling the steam pressure valve.",
+    "这位摄影师定期在个人博客发布关于高山植物和湿地鸟类的田野笔记。",
+    "法院最終裁定原告在該項專利技術上享有完整的合法授權。",
+    "休日の朝に川沿いのサイクリングロードを自転車で走るのが楽しみだ。"
+   ],
+   "quiet": [
+    "Para el centro cultural, el estudio proyectó salones amplios destinados a talleres comunitarios.",
+    "Las excavaciones costeras revelaron datos concretos sobre las antiguas redes de intercambio.",
+    "Varios reporteros locales asistieron a la apertura del nuevo paso peatonal sobre el río.",
+    "Cada invierno, cientos de viajeros recorren las ruinas costeras bajo el cielo despejado.",
+    "Inside the boiler room, the technician tightened the brass valves beside the steam pressure gauge.",
+    "这名生态作者习惯在个人主页更新高山植物和湿地鸟类的野外观察记录。",
+    "經過數月審理，合議庭認定原告在該項核心技術上擁有正當的商業利益。",
+    "週末の朝は川沿いの遊歩道をゆっくり散歩しながら写真を撮るのが習慣だ。"
+   ]
+  }
+ ],
+ "predictions": "6-8/8 fire, 0-1 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "L1 token cluster (ibles/istas/博客/權)",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Early-layer broad pole (2.2% >0.1 max, corpus max only 0.36, 49% -x- echo; opposite - pole is flagged dense at 15.6%). Top 32 peaks mix unrelated multilingual subwords ('istas' x5, '權' x3, '博客' x3, '전' x2, 'vers', 'ibles', '転車'). Probing confirmed that bare tokenizer-split pieces ('ibles' 0.96, '転車' 0.53, '權'/'確' 0.43, '博客' 0.43, '차' 0.40, 'vers' 0.37, 'istas' 0.31) fire well above same-language controls without those pieces (0.07-0.18).",
+ "trigger": {
+  "pieces": [
+   "ibles",
+   "istas",
+   "vers",
+   "博客",
+   "權",
+   "転車",
+   "전",
+   "차"
+  ]
+ }
+}

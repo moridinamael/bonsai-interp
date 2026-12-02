@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-b2b2672e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N7454+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:00:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N7454",
+   "pole": "+",
+   "label": "conversational opener (greeting, apology, or polite interjection) introducing a first-person utterance (predicts 'I'/'we')",
+   "fire": [
+    "Opening the storefront door, the baker called out, \"Hi, I saved a warm loaf for you.\"",
+    "Before sitting down at the cafe table, he murmured, \"Sorry, I missed the early ferry.\"",
+    "At the top of her cover letter, Maya typed: Hello, my background is in acoustic engineering.",
+    "Turning toward the receptionist at the desk, the traveler said, \"Excuse me, I need directions to the museum.\"",
+    "Reading the draft aloud, Marco paused and added, \"Don't get me wrong, I respect the committee's effort.\"",
+    "Stepping onto the porch after the rain, she smiled and said, \"Good morning, I brought fresh peaches.\"",
+    "In the reply to her client, Nora began, \"Pardon me, we overlooked one attachment in yesterday's note.\"",
+    "Leaning over the fence to greet his neighbor, Sam remarked, \"Hey, I finished repairing the wooden gate.\""
+   ],
+   "quiet": [
+    "Opening the storefront door, the baker noticed that the display shelves were already full of sourdough loaves.",
+    "Before sitting down at the cafe table, the commuter checked the timetable because the ferry had departed early.",
+    "In the third section of the application, the candidate summarized her experience in acoustic engineering.",
+    "Standing beside the reception desk, the traveler unfolded a laminated map to locate the municipal museum.",
+    "After reviewing the committee's proposal, the analysts concluded that the budget required minor revisions.",
+    "Meanwhile, the orchard workers packed crates of ripe peaches onto the delivery van before noon.",
+    "Consequently, the accounting office attached the missing invoice to the quarterly financial statement.",
+    "By late afternoon, the carpenter had replaced every loose plank along the garden fence."
+   ]
+  }
+ ],
+ "predictions": "6-8/8 fire, 0-1 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "opener predicting 'I'/'we'",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card shows + pole peaking on ',', 'Sorry', ' wrong', ' Hi', and opening quotes before 'I'/'my'/'we', with direct logit effect strongly promoting ' I', ' we', ' We', ' myself', ' saya'. Opposite - pole fires on ' have' after 'I'. Probing confirmed conversational openers ('Don't get me wrong,', 'Excuse me,', 'Sorry,', 'Good morning,', 'Hi,') fire strongly while formal connectives ('However, we...') and third-person narration stay near zero."
+}
