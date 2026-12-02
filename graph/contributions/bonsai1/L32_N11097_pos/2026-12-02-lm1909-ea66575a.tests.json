@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-ea66575a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N11097+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:18:12+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L32/N11097",
+   "pole": "+",
+   "label": "numerical, geometric, and mathematical computation expressions in Python and JavaScript code (math.*/Math.* calls and arithmetic/trig/scaling formulas), directly promoting 'Math'/'math'",
+   "fire": [
+    "def arc_coords(steps, radius):\n    step = (2.0 * math.pi) / steps\n    for k in range(steps):\n        yield (radius * math.cos(k * step), radius * math.sin(k * step))",
+    "def entropy_bits(prob):\n    if prob <= 0.0:\n        return 0.0\n    return -prob * math.log(prob, 2)",
+    "function clampMagnitude(val, limit) {\n    var mag = (val == null ? 0 : Math.abs(val));\n    return Math.min(mag, limit);\n}",
+    "def euclidean_norm(dx, dy, dz):\n    sq = (dx * dx) + (dy * dy) + (dz * dz)\n    return math.sqrt(sq)",
+    "def damp_velocity(vel, decay, dt):\n    factor = 1.0 - (decay * dt)\n    return abs(vel * factor) * 0.5",
+    "function sampleAngle(index, total) {\n    var theta = (index / total) * (2 * Math.PI);\n    return Math.floor(Math.sin(theta) * 100);\n}",
+    "def poly_weight(eta, xi, power):\n    term = ((1.0 - xi) ** power) * ((1.0 + xi) ** 2)\n    return eta * term",
+    "def bucket_width(span, count):\n    if count < 1:\n        return None\n    return math.ceil(span / math.sqrt(count))"
+   ],
+   "quiet": [
+    "The mathematical proof relies on elementary number theory and modular arithmetic.",
+    "Recent mathematics curricula emphasize conceptual reasoning alongside symbolic algebra.",
+    "def format_badge(first_name, dept):\n    tag = first_name.strip().title()\n    return f\"{tag} ({dept.upper()})\"",
+    "def filter_active_users(records):\n    return [r['email'] for r in records if r.get('active')]",
+    "function renderBanner(title, subtitle) {\n    var heading = title.trim();\n    return \"<h1>\" + heading + \"</h1><p>\" + subtitle + \"</p>\";\n}",
+    "def parse_config_lines(lines):\n    out = {}\n    for ln in lines:\n        k, v = ln.split('=', 1)\n        out[k.strip()] = v.strip()\n    return out",
+    "function normalizeTags(items) {\n    return items.map(function(s) { return s.toLowerCase(); }).join(', ');\n}",
+    "def build_redirect_url(host, path):\n    clean = path.lstrip('/')\n    return f\"https://{host}/{clean}\""
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "math/numeric formulas in code",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "Fires at operators/delimiters inside numerical and geometric Python/JS code (both with math.*/Math.* and pure arithmetic/trig/abs formulas) and directly promotes 'Math'/'math' logits; mathematical English prose and non-math string/UI/date code stay low."
+}

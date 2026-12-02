@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-11d60282",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N9964+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:18:12+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N9964",
+   "pole": "+",
+   "label": "contexts immediately preceding strongly predicted or repeated 'import'/'export' tokens: Python import/__future__/ImportError blocks and paired 'Imports ... Exports ...' trade statements (directly suppresses import/export logits)",
+   "fire": [
+    "#!/usr/bin/env python\nfrom __future__ import division\nfrom __future__ import unicode_literals\n\nimport csv\nimport pathlib",
+    "import collections\nimport itertools\nimport functools\nimport re",
+    "try:\n    import orjson as json_lib\nexcept ImportError:\n    import json as json_lib",
+    "from analytics.pipeline import ExportJob, ExportSummary\nfrom analytics.storage import BucketClient",
+    "from __future__ import print_function\nfrom __future__ import absolute_import\n\nimport sys",
+    "try:\n    from lxml import etree\nexcept ImportError:\n    from xml.etree import ElementTree as etree",
+    "Imports climbed from $320 million to $485 million over the decade. Exports also increased from $390 million to $610 million.",
+    "Textile imports rose by fourteen percent in 2014. Exports also grew by eleven percent across neighboring markets."
+   ],
+   "quiet": [
+    "def merge_counts(left, right):\n    merged = dict(left)\n    for k, v in right.items():\n        merged[k] = merged.get(k, 0) + v\n    return merged",
+    "class RingBuffer:\n    def __init__(self, cap):\n        self.cap = cap\n        self.data = []",
+    "try:\n    parsed = int(raw_token)\nexcept ValueError:\n    parsed = 0",
+    "def clean_rows(records):\n    return [row.strip() for row in records if row.strip()]",
+    "class SessionToken:\n    def is_expired(self, now):\n        return now >= self.deadline",
+    "try:\n    val = mapping[key]\nexcept KeyError:\n    val = None",
+    "Domestic retail sales climbed from $320 million to $485 million over the decade. Warehouse revenues also increased to $610 million.",
+    "Local textile output rose by fourteen percent in 2014. Regional store revenues also grew by eleven percent across neighboring counties."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "pre-import/export calibration (Python & trade)",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Late-layer suppression/calibration neuron whose direct logit effect strongly suppresses 'import'/'export' variants. Fires on Python import blocks (from __future__ import, multi-line imports, except ImportError) and on paired trade sentences where 'Imports ...' strongly cues 'Exports ...'; non-import Python and isolated trade sentences stay near zero."
+}
