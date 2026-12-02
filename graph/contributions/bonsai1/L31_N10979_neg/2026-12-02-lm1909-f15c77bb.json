@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-f15c77bb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N10979-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T07:46:55+00:00",
+ "recipe": {
+  "toolchain_commit": "6d3b0b8c3",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N10979_neg/2026-12-02-lm1909-f15c77bb.tests.json"
+ },
+ "label": "AP-style comma-delimited 'City, State-abbrev.,' locations and APA-style initialed author lists ('Last, F. M., & Last, F. M.') closing an abbreviated comma-nested item",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N10979_neg/2026-12-02-lm1909-f15c77bb.tests.json",
+   "prereg_commit": "6d3b0b8c3",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.5,
+     "peak": "iz"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.371,
+     "peak": ".C"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.401,
+     "peak": " Conn"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.417,
+     "peak": " Neb"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.395,
+     "peak": " Pa"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.392,
+     "peak": " Fla"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.09,
+     "peak": " T"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.141,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " stations"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " Carolina"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " western"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " grain"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": "anton"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " sleep"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": " sugar"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.394,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6d3b0b8c3",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "AP city-state & APA initial lists",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Direct logit effect of - pole suppresses bare ',' and promotes conjunctions/closures. Probing confirmed 0.27-0.67 on AP 'City, State-abbrev.,' pairs/series and 0.16-0.30 on APA initialed author lists vs 0.002-0.006 on non-abbreviated locations, full-name author pairs, code tuples, and grocery lists.",
+ "selection": "random draw"
+}
