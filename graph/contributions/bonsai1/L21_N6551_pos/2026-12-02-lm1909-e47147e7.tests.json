@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-e47147e7",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N6551+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:14:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N6551",
+   "pole": "+",
+   "label": "multi-line procedural or code continuations that repeat a previously bound identifier or branch condition to close, modify, or follow up on the same object (e.g., snake_case file handles opened, read, and closed; 'if / elif / elif' chains; recipes discarding a previously named soaking liquid)",
+   "fire": [
+    "input_file = open(source_path)\nheader = input_file.readline()\npayload = input_file.read()\ninput_file.close()",
+    "report_file = open(dest_path, 'w')\nreport_file.write(title)\nreport_file.write(body)\nreport_file.close()",
+    "manifest_file = open(manifest_path)\nraw_text = manifest_file.read()\nmanifest_file.close()",
+    "socket_file = conn.makefile('r')\nfirst_line = socket_file.readline()\nrest_data = socket_file.read()\nsocket_file.close()",
+    "if format_name == 'csv':\n    rows = parse_csv(text)\nelif format_name == 'tsv':\n    rows = parse_tsv(text)\nelif format_name == 'json':\n    rows = parse_json(text)",
+    "if level == 'warn':\n    emit_warning(msg)\nelif level == 'error':\n    emit_error(msg)\nelif level == 'fatal':\n    abort_process(msg)",
+    "Remove the pork ribs from the curing liquid after six hours and blot them dry with paper towels. Discard the curing liquid.",
+    "Transfer the poached pears from the spiced syrup onto a chilled platter with a slotted spoon. Discard the spiced syrup."
+   ],
+   "quiet": [
+    "payload = open(source_path).read()",
+    "with open(dest_path, 'w') as fh:\n    fh.write(body)",
+    "manifest_path = '/etc/app/manifest.json'\nprint(manifest_path)",
+    "first_line = conn.recv(1024).decode('utf-8')",
+    "rows = parse_csv(text)\nprint(len(rows))",
+    "emit_warning(msg)\nlog_count += 1",
+    "Whisk brown sugar, apple cider vinegar, and black peppercorns together to prepare a simple curing liquid.",
+    "Simmer peeled pears gently in spiced syrup over low heat until tender when pierced with a paring knife."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "repeated-identifier and multi-branch continuations",
+ "unit_kind": "contextual",
+ "confidence": 0.78,
+ "notes": "Top corpus examples in play look are multi-line code blocks repeating a handle/variable across statements ('descriptor_file.read() ... descriptor_file.close()', 'parser.add_subparsers ... parser.add_argument', 'if ... elif ...') and multi-sentence recipes repeating an earlier noun ('Remove the meat from the marinade ... Discard the marinade.'). Probing confirmed 0.24-0.45 on repeated file-handle close, discard-liquid follow-up, and 3-branch if/elif/elif versus 0.009-0.044 on single-mention/non-continuation near misses."
+}
