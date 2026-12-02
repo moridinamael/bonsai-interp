@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-02-lm1909-2b7aa258",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N2946-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T10:46:33+00:00",
+ "recipe": {
+  "toolchain_commit": "63d0883a3",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N2946_neg/2026-12-02-lm1909-2b7aa258.tests.json"
+ },
+ "label": "context immediately preceding 'tf' or 'cf' tokens (TensorFlow 'tf.', citation 'cf.', cystic fibrosis 'CFTR')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N2946_neg/2026-12-02-lm1909-2b7aa258.tests.json",
+   "prereg_commit": "63d0883a3",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.932,
+     "peak": " ="
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.758,
+     "peak": " ="
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.571,
+     "peak": " ="
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.703,
+     "peak": " ="
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.104,
+     "peak": ";"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.38,
+     "peak": ";"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.317,
+     "peak": " modern"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.498,
+     "peak": " severe"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": "np"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": " torch"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": ".lat"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " output"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.101,
+     "peak": ";"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.175,
+     "peak": ";"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " hunting"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": "etic"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.534,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "63d0883a3",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pre-'tf' / pre-'cf' context",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "L35 final-layer pole whose top peaks sit right before 'tf.' calls in TensorFlow code, 'cf.' in biblical/scholarly references, and 'CFTR' in cystic fibrosis text; opposite logit direction promotes 'CF'/'cf'/'TF'/'tf'.",
+ "selection": "random draw"
+}
