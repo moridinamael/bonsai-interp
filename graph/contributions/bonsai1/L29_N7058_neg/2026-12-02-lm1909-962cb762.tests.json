@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-962cb762",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N7058-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:19:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N7058",
+   "pole": "-",
+   "label": "token immediately before (or predicting) a day of the week across languages (e.g. 'on' before 'Tuesdays', 'the second' before 'Monday', 'Tuesday-' before 'Saturday', 'am' before 'Dienstag', '(' after a Japanese date), directly promoting weekday tokens",
+   "fire": [
+    "The farmers market sets up stalls in the square on Tuesdays.",
+    "The botanical conservatory remains closed for maintenance on Mondays.",
+    "Our book club meets at the neighborhood cafe on Thursdays.",
+    "The state fair begins on the second Friday in September.",
+    "Bakery hours are Tuesday-Saturday from seven until four.",
+    "The historical calendar notes that 1912 was a leap year starting on Monday.",
+    "Die neue Ausstellung wird am Dienstagmorgen im Stadtmuseum eröffnet.",
+    "次回の市民講座は5月14日(木)の午前中に開催されます。"
+   ],
+   "quiet": [
+    "The farmers market sets up stalls in the square during summer harvests.",
+    "The botanical conservatory remains closed for renovations throughout August.",
+    "Our book club meets at the neighborhood cafe during the autumn term.",
+    "The state fair takes place during the middle of September.",
+    "Bakery hours run from April through October with seasonal pastries.",
+    "The historical calendar notes that 1912 brought unusually heavy snowfalls.",
+    "Die neue Ausstellung wird im Herbst im Stadtmuseum eröffnet.",
+    "次回の市民講座は5月の中旬に市民ホールで開催されます。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "before a day of the week",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Direct logit effect of the - pole strongly promotes weekday names (' Friday', ' Saturday', ' Tuesday', ' Thursday', ' Wednesday', ' Sunday', ' Monday'). Near misses keep matching schedules and languages without prefixes that predict a weekday."
+}
