@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-8336dee0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N5558+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:24:33+00:00",
+ "recipe": {
+  "toolchain_commit": "e78b639c7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N5558_pos/2026-12-02-lm1909-8336dee0.tests.json"
+ },
+ "label": "Opening subword of non-English or hyphenated words meaning 'scheduled / planned / upcoming' (suppressing standalone English equivalents)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N5558_pos/2026-12-02-lm1909-8336dee0.tests.json",
+   "prereg_commit": "e78b639c7",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.488,
+     "peak": " الم"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.495,
+     "peak": " الم"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.332,
+     "peak": " الم"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.428,
+     "peak": " الم"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.476,
+     "peak": " an"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.272,
+     "peak": " ge"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.273,
+     "peak": " an"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.276,
+     "peak": "-s"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.21,
+     "peak": " ي"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.13,
+     "peak": " الع"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.062,
+     "peak": " م"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.169,
+     "peak": " الم"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.027,
+     "peak": " lang"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.059,
+     "peak": " den"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.229,
+     "peak": " j"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.094,
+     "peak": " is"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.38,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e78b639c7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Non-English scheduled/planned prefix",
+ "unit_kind": "contextual",
+ "confidence": 0.88,
+ "notes": "Late-layer cross-lingual suppression neuron: direct logit effect strongly suppresses standalone English ' planned', ' scheduled', ' upcoming', ' forthcoming'. Fires on the opening subword of Arabic (' الم' in المقررة/المحددة; probed 0.54-0.67), German (' an' in anstehenden, ' ge' in geplanten; probed 0.20-0.49), Japanese ('予' in 予定; 0.19), and hyphenated English ('-s' in re-scheduled; 0.23), while staying much lower on non-scheduled adjectives in the same languages (0.024-0.177) and standalone English 'scheduled' (0.094).",
+ "selection": "random draw"
+}
