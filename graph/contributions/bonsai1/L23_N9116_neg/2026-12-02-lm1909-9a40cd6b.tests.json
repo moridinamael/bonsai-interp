@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-9a40cd6b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N9116-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N9116",
+   "pole": "-",
+   "label": "multi-line code recalling previously defined local variables as arguments to a function/constructor call or elements of a tuple",
+   "fire": [
+    "header_map = parse_headers(raw)\nbody_map = parse_body(raw)\nfooter_map = parse_footer(raw)\nsection_maps = (header_map, body_map, footer_map)",
+    "chunk1 = fetch_chunk(0)\nchunk2 = fetch_chunk(1)\nout1 = worker.submit(chunk1)\nout2 = worker.submit(chunk2)",
+    "for task_spec in queued_tasks:\n    completed_jobs.append(JobOutcome(task_spec, self.worker_id))\n    audit_trail.append((task_spec, timestamp))",
+    "state_vec = initialize_state(dim)\nfor epoch in range(25):\n    loss, state_vec = self.refine_state(state_vec)\n    if loss < eps:\n        break",
+    "token_key = create_token(account_name).save()\naccount_id = resolve_account_from_token(token_key)\nsession_rec = SessionRecord(account_id, token_key)",
+    "for edge_pair in candidate_edges:\n    selected_arcs.append((edge_pair, weight_flag))\n    graph_log.append(ArcEntry(edge_pair, layer_idx))",
+    "left_buf = allocate_buffer(size)\nright_buf = allocate_buffer(size)\npair_result = merge_buffers(left_buf, right_buf)",
+    "p1 = build_prompt(query_a)\np2 = build_prompt(query_b)\nr1 = client.infer(p1)\nr2 = client.infer(p2)"
+   ],
+   "quiet": [
+    "def parse_ratio(numerator, denominator):\n    if denominator == 0:\n        return 0.0\n    return numerator / denominator",
+    "for step_idx in range(12):\n    completed_jobs.append(JobOutcome('default', 0))\n    audit_trail.append(('idle', 100))",
+    "def convert_celsius(temp_c):\n    temp_f = temp_c * 9.0 / 5.0 + 32.0\n    return round(temp_f, 2)",
+    "for retry_num in range(5):\n    selected_arcs.append(('none', False))\n    graph_log.append(ArcEntry('root', 0))",
+    "def is_leap_year(year):\n    if year % 400 == 0:\n        return True\n    return year % 4 == 0 and year % 100 != 0",
+    "def compute_perimeter(side_a, side_b):\n    total_len = 2 * (side_a + side_b)\n    return total_len",
+    "Just like birch and maple, oak timber dries slowly when stacked under a ventilated shed.",
+    "In addition to violins and violas, the chamber ensemble featured two cellos and a harpsichord."
+   ]
+  }
+ ],
+ "predictions": "6/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "passing bound variables in code",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "One-line snippets scored near zero in probes, whereas multi-line Python passages defining variables first and then passing them into calls/constructors/tuples scored 0.24-0.46 (vs 0.06-0.11 for literal arguments or simple arithmetic). Opposite (+) pole fires on prose coordination and comparisons."
+}

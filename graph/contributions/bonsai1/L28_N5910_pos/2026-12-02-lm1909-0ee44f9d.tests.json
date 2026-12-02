@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-0ee44f9d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N5910+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N5910",
+   "pole": "+",
+   "label": "closing token of a short comma-delimited parenthetical (person's age, AP-style US state abbreviation after a city, or clause-final ', however'), promoting the closing comma or period",
+   "fire": [
+    "Over the weekend she went sledding with her brothers Caleb, 8, and Noah, 5, near the park.",
+    "The police report identified the two witnesses as Hannah Brooks, 31, and Trevor Brooks, 29, of Dayton.",
+    "He spent Saturday afternoon fishing with his daughters Clara, 12, and Tessa, 7, along the pier.",
+    "The finalists are Dr. Samuel Ortiz of Peoria, Ill., and Dr. Karen Wu of Racine, Wis., who both study soil ecology.",
+    "She received her bachelor's degree from St. Olaf College in Northfield, Minn. Shortly afterward she joined the museum.",
+    "The clinic operates satellite offices in Pueblo, Colo., and Lincoln, Neb., serving rural families.",
+    "The negotiators could not agree on the tariff schedule, however. Talks resumed three weeks later in Geneva.",
+    "The coastal ferry never reached full capacity during winter, however, and service was reduced to twice daily."
+   ],
+   "quiet": [
+    "Over the weekend she went sledding with her eight-year-old brother Caleb and five-year-old Noah near the park.",
+    "The police report stated that Hannah Brooks is 31 and her husband Trevor Brooks is 29.",
+    "He spent Saturday afternoon fishing along the pier with Clara and Tessa before dinner.",
+    "The finalists work at research institutes in Illinois and Wisconsin studying soil ecology.",
+    "She received her bachelor's degree from a small Minnesota college before joining the museum.",
+    "The clinic operates satellite offices across Colorado and Nebraska serving rural families.",
+    "However, the negotiators could not agree on the tariff schedule before leaving Geneva.",
+    "Although the coastal ferry carried fewer passengers during winter, service continued twice daily."
+   ]
+  }
+ ],
+ "predictions": "7/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "end of comma-delimited parenthetical",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Direct logit effect promotes ',' and '.,' while suppressing ' and'. Probes scored 0.17-0.58 on parenthetical ages ('Owen, 9, and Lucas, 6'), AP-style city-state abbreviations ('Rockford, Ill., and', 'Northfield, Minn.'), and clause-final ', however.' / ', however,', while non-parenthetical near misses all scored <= 0.003."
+}

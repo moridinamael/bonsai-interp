@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-2b12a37e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N10968+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N10968",
+   "pole": "+",
+   "label": "word-initial subword pieces 'Ad'/'ad'/' Ad'/' ad' (and related French word-initial splits like ' m' in manger, ' M' in Mme) when the tokenizer splits the prefix off the stem, not standalone 'ad' or unsplit words",
+   "fire": [
+    "Every child in the village adored the puppet theater that visited the square each July.",
+    "The small wooden dinghy drifted adrift across the calm lagoon after its mooring knot slipped.",
+    "My grandmother still adores tending her climbing roses along the stone garden wall.",
+    "Surrounded by adoring fans outside the opera house, the soprano signed dozens of programs.",
+    "Franchement j'adore cette petite boulangerie au coin de la rue Victor Hugo.",
+    "Les voyageurs ont adoré la cuisine épicée servie sur la terrasse du port.",
+    "During the seminar, the musicologist played recordings of overtures by Adolph Henselt.",
+    "Après la longue randonnée, tout le groupe avait très envie de manger une soupe chaude."
+   ],
+   "quiet": [
+    "Children from neighboring villages eagerly watched the puppet theater perform in the square each July.",
+    "After the harbor rope snapped, the wooden skiff floated quietly across the calm lagoon.",
+    "Every June my aunt admires the climbing roses blooming along her stone garden wall.",
+    "Outside the symphony hall, enthusiastic listeners waited in line to have their programs signed.",
+    "The local magazine printed a colorful ad for the bakery on the back cover.",
+    "On holiday weekends, public admission to the municipal maritime museum remains free for families.",
+    "Behind the renovated library, a glass walkway is adjoining the sunlit sculpture courtyard.",
+    "Last spring the archivist added four nautical charts to the regional heritage collection."
+   ]
+  }
+ ],
+ "predictions": "8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split word-initial 'Ad'/'ad' piece",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Tokenizer check and probes confirmed that single-token words (' admission', ' adjoining', ' admitted', ' added') and standalone ' ad' score <= 0.09, while tokenizer-split word-initial prefixes (' ad'+'ored'/'oring'/'ores'/'rift', 'j'+'\\''+'ad'+'ore', ' Ad'+'olph', ' m'+'anger') score 0.50-1.01."
+}
