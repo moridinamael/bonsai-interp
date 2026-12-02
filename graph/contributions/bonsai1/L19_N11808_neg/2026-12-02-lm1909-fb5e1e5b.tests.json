@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-fb5e1e5b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N11808-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:03:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N11808",
+   "pole": "-",
+   "label": "Repeated variable/attribute assignments across branching or sequential Python code blocks",
+   "fire": [
+    "def select_handler(strict):\n    if strict:\n        handler = strict_handler\n    else:\n        handler = default_handler\n    return handler",
+    "def open_stream(path):\n    if path is None:\n        stream = sys.stderr\n    else:\n        stream = open(path, 'w')\n    return stream",
+    "class WindowConfig:\n    def __init__(self, width, height, depth):\n        self.width = width\n        self.height = height\n        self.depth = depth",
+    "def build_parser(mode):\n    if mode == 'json':\n        parser = JsonParser()\n    else:\n        parser = TextParser()\n    return parser",
+    "class SessionInfo:\n    def __init__(self, token, region, locale):\n        self.token = token\n        self.region = region\n        self.locale = locale",
+    "def resolve_logger(debug):\n    if debug:\n        logger = verbose_logger\n    else:\n        logger = quiet_logger\n    return logger",
+    "def pick_buffer(size):\n    if size > 1024:\n        buffer = large_buffer\n    else:\n        buffer = small_buffer\n    return buffer",
+    "for node in load_graph(root_id):\n    entry = format_node(root_id, node.label)\n    results.append(entry)"
+   ],
+   "quiet": [
+    "def select_handler(strict):\n    if strict:\n        first = 100\n    else:\n        second = 200\n    return 0",
+    "def open_stream(path):\n    if path is None:\n        flag = True\n    else:\n        count = 42\n    return None",
+    "class WindowConfig:\n    def __init__(self):\n        self.width = 640\n        self.height = 480\n        self.depth = 32",
+    "def build_parser(mode):\n    if mode == 'json':\n        code = 1\n    else:\n        limit = 50\n    return []",
+    "class SessionInfo:\n    def __init__(self):\n        self.token = 'abc'\n        self.region = 'eu'\n        self.locale = 'en'",
+    "def resolve_logger(debug):\n    if debug:\n        level = 10\n    else:\n        quiet = 30\n    return False",
+    "def pick_buffer(size):\n    if size > 1024:\n        cap = 4096\n    else:\n        step = 128\n    return None",
+    "for idx in range(10):\n    total = idx * 3 + 1\n    results.append(total)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Repeated code variable assignment",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Broad mid-layer pole (5.5% of tokens >0.1*max; 0.29% >0.3*max). Top corpus examples and probes span both Python branching/parallel repeated variable and attribute assignments (probed 0.27-0.61 vs 0.07-0.21 for literal/distinct assignments) and some tight prose modifier collocations ('maternity care' 0.62, 'paternity leave' 0.41, 'chronological age' 0.49). Testing the Python repeated-assignment pattern cleanly against matched non-repeated code blocks."
+}
