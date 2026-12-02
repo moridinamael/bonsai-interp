@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-dfbcebd8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N1322+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:05:19+00:00",
+ "recipe": {
+  "toolchain_commit": "529b6effc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N1322_pos/2026-12-02-lm1909-dfbcebd8.tests.json"
+ },
+ "label": "German privative and negated adjectives or compounds formed with 'un-', '-frei', or '-los' (e.g., unabhängig, unbesorgt, schadstofffrei, geräuschlos, Arbeitslosigkeit)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N1322_pos/2026-12-02-lm1909-dfbcebd8.tests.json",
+   "prereg_commit": "529b6effc",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.648,
+     "peak": " un"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.3,
+     "peak": "ken"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.442,
+     "peak": " un"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.333,
+     "peak": "ucker"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.609,
+     "peak": "usch"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.331,
+     "peak": "ür"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.423,
+     "peak": "ler"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.611,
+     "peak": "riere"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.514,
+     "peak": " Kinder"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.238,
+     "peak": "org"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.28,
+     "peak": " Schüler"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.189,
+     "peak": " das"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.276,
+     "peak": " Straßen"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.208,
+     "peak": " Bundes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.243,
+     "peak": " für"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.093,
+     "peak": " Bibli"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.432,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "529b6effc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "German privative compounds (un-, -frei, -los)",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Late-layer German pole whose logit effect promotes 'fr'/'Fr' (-frei), 'ab' (unabhängig), 'k' (unkenntlich/Krankheiten), and 'Ar' (Arbeitslosigkeit). Near misses are matched German sentences without privative 'un-'/'-frei'/'-los' formations.",
+ "selection": "random draw"
+}

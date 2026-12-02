@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-c35b7289",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5114+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:05:43+00:00",
+ "recipe": {
+  "toolchain_commit": "529b6effc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N5114_pos/2026-12-02-lm1909-c35b7289.tests.json"
+ },
+ "label": "technical descriptions of mass spectrometry / chromatography ionization methods (e.g., chemical ionization MS, GC-FID, SIMS) and manual camera exposure/optics controls (aperture, shutter speed, ISO, white balance)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N5114_pos/2026-12-02-lm1909-c35b7289.tests.json",
+   "prereg_commit": "529b6effc",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.798,
+     "peak": "ization"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.323,
+     "peak": " ion"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.5,
+     "peak": "ization"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.541,
+     "peak": " ion"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.239,
+     "peak": " ions"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.497,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.288,
+     "peak": " exposure"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.478,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.04,
+     "peak": " electrode"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.051,
+     "peak": " vacuum"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": " bench"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.024,
+     "peak": "os"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.087,
+     "peak": " bright"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " eighty"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": "Photo"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " painted"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.487,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "529b6effc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "mass spectrometry and camera exposure optics",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Very sparse late-layer pole (only 40 tokens >30% max across the entire corpus). Direct logit promotes 'ion', 'ions', 'Ion', 'Mass'; top 16 corpus examples consist exclusively of mass spectrometry/chromatography ionization (5) and camera exposure/optics controls (11), both of which scored 0.26-0.76 in probing vs 0.001-0.002 for general chemistry and photography.",
+ "selection": "random draw"
+}
