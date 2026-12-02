@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-311ebbd3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6394-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:41:46+00:00",
+ "recipe": {
+  "toolchain_commit": "7efdc3272",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N6394_neg/2026-12-02-lm1909-311ebbd3.tests.json"
+ },
+ "label": "Spanish-language political and civic news naming multiple real Hispanic or Latin American officials and public figures",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N6394_neg/2026-12-02-lm1909-311ebbd3.tests.json",
+   "prereg_commit": "7efdc3272",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.134,
+     "peak": "ary"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.195,
+     "peak": " vice"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.169,
+     "peak": "ca"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.43,
+     "peak": "br"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.387,
+     "peak": "ica"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.926,
+     "peak": "os"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.471,
+     "peak": "ador"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.293,
+     "peak": "ina"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.022,
+     "peak": "ck"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.02,
+     "peak": " Att"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.018,
+     "peak": "ario"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.028,
+     "peak": " dip"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.034,
+     "peak": " fin"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.019,
+     "peak": "ado"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.097,
+     "peak": " Taj"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.34,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7efdc3272",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Hispanic public figures in news",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Very sparse (+g -u 100%, max 17.38, 0.002% >0.3 max). Top corpus hits are surnames/names of Latin American, Spanish, and Filipino officials and authors in Spanish or Hispanic-focused news. Probing showed 0.17-0.36 on multi-official Spanish political sentences (Zannini, Osorio, Soraya Sáenz, Kirchner) vs 0.015-0.03 on European/Anglophone politicians or invented single names. Near misses use identical Spanish political templates with non-Hispanic European or Asian officials.",
+ "selection": "random draw"
+}

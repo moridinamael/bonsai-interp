@@ -1,0 +1,164 @@
+{
+ "id": "2026-12-02-lm1909-016f0f02",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N4122+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:42:10+00:00",
+ "recipe": {
+  "toolchain_commit": "7efdc3272",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N4122_pos/2026-12-02-lm1909-016f0f02.tests.json"
+ },
+ "label": "Space-preceded initial subword pieces ' f', ' F', ' unf', ' bef', and ' y' beginning a multi-token split word (contrasting with hyphenated '-f' and line-initial 'F' on the negative pole)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N4122_pos/2026-12-02-lm1909-016f0f02.tests.json",
+   "prereg_commit": "7efdc3272",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.614,
+     "peak": " f"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.003,
+     "peak": " crowded"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.277,
+     "peak": " bef"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.601,
+     "peak": " unf"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.519,
+     "peak": " y"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.606,
+     "peak": " y"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.683,
+     "peak": " f"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.566,
+     "peak": " F"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " crowded"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.1,
+     "peak": " ho"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " mi"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " f"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " yelled"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.583,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7efdc3272",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Split-word initial 'f'/'y' pieces",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "Sparse (+x+ 100%, max 290.0, 0.006% >0.3 max). Negative pole fires on non-space-preceded / hyphenated / line-initial F ('F', '-f', '-F', Arabic ف, Cyrillic Ф). Tokenizer-verified probing showed 0.31-0.96 on split words starting with ' f'/' unf'/' bef'/' y' (felled, fumbled, fidgeted, befriended, unfurled, yawned, yelped, yodeled, yapped) vs 0.003-0.015 on standalone ' f'/' y', whole-token f/y words, and hyphenated '-f'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " f",
+   " F",
+   " unf",
+   " bef",
+   " y",
+   "f"
+  ]
+ }
+}
