@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-e7b1abaa",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N8561+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:57:16+00:00",
+ "recipe": {
+  "toolchain_commit": "b396d535b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N8561_pos/2026-12-02-lm1909-e7b1abaa.tests.json"
+ },
+ "label": "Multi-token words containing the 'dipt-'/'tipt-'/'tip-'/'dip-' (and Greek '-pter-'/'-opt-') spelling cluster after 'd'/'t', peaking on the continuation subword after 'Di'/'di'/'Ti'/'ti'/'Tip'/'dip'/'Lepid' (e.g. Diptera, dipterocarp, Tipton, diptych, tiptoe, Tippecanoe, Lepidoptera)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N8561_pos/2026-12-02-lm1909-e7b1abaa.tests.json",
+   "prereg_commit": "b396d535b",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.986,
+     "peak": "pt"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.878,
+     "peak": "pter"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.675,
+     "peak": "ipt"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.526,
+     "peak": "oe"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.399,
+     "peak": "pec"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.419,
+     "peak": "pty"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.253,
+     "peak": "opt"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.32,
+     "peak": "pt"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " list"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": "pe"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " Latin"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " generous"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": " unlocked"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " present"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " dark"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " select"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.473,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b396d535b",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dipt-/tipt-/tip-/-pter- spelling pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "Probing confirmed strong firing on Diptera (1.02), dipterocarp (0.78), Tipton (0.75), tiptoe (0.53), Tippecanoe (0.46), diptych (0.45), Lepidoptera (0.37), and triptans (0.28), while standalone 'tip'/'dip', unrelated '-ipt' words ('crypt', 'receipt'), and 'optical'/'optional' all scored <0.01.",
+ "selection": "random draw"
+}
