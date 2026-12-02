@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-7eb6e28e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2010+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:24:12+00:00",
+ "recipe": {
+  "toolchain_commit": "ce28bedcb",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N2010_pos/2026-12-02-lm1909-7eb6e28e.tests.json"
+ },
+ "label": "Dense gate-closed unit (-x- echo 100%, 20.0% of tokens > 0.1 max, max 0.17) whose upper tail most often peaks on the token ' feasible'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N2010_pos/2026-12-02-lm1909-7eb6e28e.tests.json",
+   "prereg_commit": "ce28bedcb",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 5,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.697,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.68,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.778,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.842,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.68,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.846,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.68,
+     "peak": " feasible"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.592,
+     "peak": " feasible"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.2,
+     "peak": "m"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.188,
+     "peak": " link"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.283,
+     "peak": "able"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.301,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.308,
+     "peak": " manageable"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.387,
+     "peak": " local"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.392,
+     "peak": " achievable"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.397,
+     "peak": "able"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.689,
+    "near_misses_at_0.3": 5
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ce28bedcb",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense gate-closed echo ('feasible' tail)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags dense (20.0% > 0.1 max, 1.9% > 0.3 max) and gate-closed (-x- echo 100%, max 0.17). Marked dense / positional per sweep guidelines; testing the top tail token (' feasible') honestly against matched synonyms.",
+ "selection": "random draw"
+}

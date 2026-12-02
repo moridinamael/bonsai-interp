@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-df0a7769",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N7777-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:23:51+00:00",
+ "recipe": {
+  "toolchain_commit": "ce28bedcb",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N7777_neg/2026-12-02-lm1909-df0a7769.tests.json"
+ },
+ "label": "Major structural boundary after a completed code block or document—such as a new Python class definition header (class X(Base):), a comment section banner, or a horizontal-rule separator introducing a footer or new section",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N7777_neg/2026-12-02-lm1909-df0a7769.tests.json",
+   "prereg_commit": "ce28bedcb",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.071,
+     "peak": "Export"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.064,
+     "peak": "._"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.042,
+     "peak": " authority"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.065,
+     "peak": " Ag"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.095,
+     "peak": " Token"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.084,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.069,
+     "peak": "Summary"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.063,
+     "peak": " local"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.066,
+     "peak": " postal"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.043,
+     "peak": " active"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": " authority"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.069,
+     "peak": "ordered"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": "_id"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.07,
+     "peak": ")\n"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.028,
+     "peak": " sealing"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.035,
+     "peak": "_dir"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.773,
+    "median_fire": 0.067,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ce28bedcb",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "section or class definition boundary",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Top corpus examples peak on Python class headers (':\\n', '):\\n\\n'), comment banners, and article-to-footer dividers ('---\\n') deep inside long files; exploratory short-context probes scored weakly (<=0.115), so activation may require longer preceding document context than quick-8+8 snippets provide.",
+ "selection": "random draw"
+}
