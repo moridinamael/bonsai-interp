@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-eff19a21",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N777+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T07:13:46+00:00",
+ "recipe": {
+  "toolchain_commit": "c8add41bc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N777_pos/2026-12-02-lm1909-eff19a21.tests.json"
+ },
+ "label": "rare subword-split words beginning with 'n'/'N' ('ne'er-do-well', 'n00b', 'N95', 'nef-', 'nie-', 'niet-', 'nem-', 'nog-')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N777_pos/2026-12-02-lm1909-eff19a21.tests.json",
+   "prereg_commit": "c8add41bc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.815,
+     "peak": "'er"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.428,
+     "peak": " nef"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.728,
+     "peak": " nie"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.65,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.347,
+     "peak": " nem"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.452,
+     "peak": " nog"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.783,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.563,
+     "peak": " niet"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " squ"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.049,
+     "peak": " municipal"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": " Thanksgiving"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": "ing"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " night"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.026,
+     "peak": "Grand"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.051,
+     "peak": "Veter"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": " jugar"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.607,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8add41bc",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "rare split n-/N-initial words",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Tokenization-sensitive lexical/spelling pole: fires at 0.37-0.91 on specific rare n/N-initial subword pieces (' nef' in nefarious, ' nem' in nemesis, ' nog' in noggin, ' nie' in nieces, ' niet' in Spanish nietos, \"'er\" in ne'er-do-well, '0' in n00b, '9' in N95), while whole-token synonyms or single-token n-words ('niece', 'nephew', 'never', 'night', 'noodles') score <0.05.",
+ "selection": "random draw"
+}

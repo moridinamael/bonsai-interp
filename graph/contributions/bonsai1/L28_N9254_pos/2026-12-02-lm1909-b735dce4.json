@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-b735dce4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N9254+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T07:12:48+00:00",
+ "recipe": {
+  "toolchain_commit": "c8add41bc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N9254_pos/2026-12-02-lm1909-b735dce4.tests.json"
+ },
+ "label": "contexts immediately predicting a desperate, final, or last-ditch attempt, bid, effort, stand, chance, or resort ('in an attempt', 'last-ditch effort', 'desperate bid/action', 'last, best chance', 'as a last resort')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N9254_pos/2026-12-02-lm1909-b735dce4.tests.json",
+   "prereg_commit": "c8add41bc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.716,
+     "peak": " last"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.516,
+     "peak": " desperate"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.812,
+     "peak": " best"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.412,
+     "peak": " last"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.734,
+     "peak": " last"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.371,
+     "peak": " desperate"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.323,
+     "peak": " an"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.957,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.064,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " winning"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": " produced"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " eastern"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.026,
+     "peak": " performing"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " desperate"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.038,
+     "peak": " brief"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " in"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.616,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8add41bc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "desperate or last-ditch attempt",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Direct logit effect promotes 'last', 'final', 'bid', 'desperate', 'gamb', 'gamble'. Fires on the token immediately preceding the attempt/effort/resort noun. Near misses vary the prefix so causal prediction does not leak at 'an' or 'last'.",
+ "selection": "random draw"
+}
