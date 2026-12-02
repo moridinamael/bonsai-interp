@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-9e9f7b76",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N6481-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:03:52+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N6481",
+   "pole": "-",
+   "label": "Code that builds, queries, or modifies individual HTML or XML DOM element tags and attributes (e.g. BeautifulSoup find_all, XPath //div[@class=...], ElementTree Element, starttag/attrib manipulation), contrasting with high-level page templates and UI components (render_template, React components) on the opposite pole",
+   "fire": [
+    "def scrape_headlines(markup):\n    soup = BeautifulSoup(markup, 'html.parser')\n    items = soup.find_all('div', class_='story-teaser')\n    return [item.find('a')['href'] for item in items]",
+    "def test_warning_box(self):\n    doc = self.parse_html_string(self.get('/checkout').body)\n    banner = doc.find('.//div[@class=\"shipping-notice\"]')\n    self.assertEqual(banner.text.strip(), 'Delayed')",
+    "def create_figure_node(src_url, caption):\n    box = ET.Element('figure', {'class': 'media-frame', 'data-role': 'hero'})\n    img = ET.SubElement(box, 'img', {'src': src_url})\n    img.attrib['style'] = 'max-width: 100%'\n    return box",
+    "def visit_callout(self, node):\n    self.body.append(\n        self.starttag(node, 'section', CLASS='admonition-note')\n    )\n    self.context.append('</section>\\n')",
+    "def strip_sidebar(document):\n    for node in document.cssselect('aside.promo-rail'):\n        node.getparent().remove(node)\n    document.cssselect('#content')[0].attrib['class'] = 'full-width'",
+    "def format_badge(label, tint):\n    return Paragraph('<para color=\"%s\">%s</para>' % (tint, label), self.badge_style)",
+    "def render_table_cell(value, is_heading):\n    cell_tag = {True: 'th', False: 'td'}[is_heading]\n    with Html(cell_tag, class_='numeric-col'):\n        emit_text(value)",
+    "def collect_footnotes(driver):\n    elems = driver.find_elements_by_xpath('//div[@class=\"footnote-list\"]//li')\n    return [el.get_attribute('id') for el in elems]"
+   ],
+   "quiet": [
+    "def render_account_page(request):\n    context = {'member': request.user, 'plan': 'annual'}\n    return render_template('account/settings.html', **context)",
+    "def test_checkout_template(self):\n    resp = self.client.get('/checkout')\n    self.assertTemplateUsed(resp, 'store/checkout.html')\n    self.assertEqual(resp.status_code, 200)",
+    "def build_invoice_payload(order):\n    record = {'invoice_id': order.id, 'currency': 'EUR'}\n    record['total_cents'] = sum(line.cents for line in order.lines)\n    return json.dumps(record)",
+    "def format_ledger_rows(entries):\n    lines = []\n    for entry in entries:\n        lines.append(f'{entry.date},{entry.account},{entry.amount:.2f}')\n    return '\\n'.join(lines)",
+    "def filter_active_sensors(readings):\n    valid = [r for r in readings if r['status'] == 'online']\n    return sorted(valid, key=lambda r: r['timestamp'])",
+    "def summarize_scores(students):\n    totals = {}\n    for row in students:\n        totals[row['cohort']] = totals.get(row['cohort'], 0) + row['points']\n    return totals",
+    "def select_template_path(view_mode):\n    if view_mode == 'compact':\n        return 'reports/compact_view.html'\n    return 'reports/full_view.html'",
+    "def fetch_overdue_loans(conn):\n    cur = conn.cursor()\n    cur.execute('SELECT id, borrower FROM loans WHERE due_date < CURRENT_DATE')\n    return cur.fetchall()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "HTML/XML DOM element manipulation in code",
+ "unit_kind": "contextual",
+ "confidence": 0.9
+}

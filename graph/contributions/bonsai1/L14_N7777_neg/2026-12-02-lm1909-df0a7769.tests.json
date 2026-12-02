@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-df0a7769",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N7777-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:03:52+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N7777",
+   "pole": "-",
+   "label": "Major structural boundary after a completed code block or document—such as a new Python class definition header (class X(Base):), a comment section banner, or a horizontal-rule separator introducing a footer or new section",
+   "fire": [
+    "class BillingAddressTest(TestCase):\n    def test_postal_validation(self):\n        payload = {'city': 'Oslo', 'postal': '0150'}\n        response = self.client.post('/billing', payload)\n        self.assertEqual(response.status_code, 200)\n        self.assertContains(response, 'Saved')\n\n\nclass InvoiceExportTest(SimpleTestCase):\n\n    def test_csv_headers(self):\n        pass",
+    "class SessionStore:\n    def expire_all(self):\n        self._cache.clear()\n\n    def touch(self, key):\n        self._seen.add(key)\n\n# =========================================================================\n#\n#   session serialization tests\n#\n# =========================================================================\ndef test_roundtrip():\n    pass",
+    "By late October the regional rail authority had finished replacing timber sleepers along the coastal spur and restored full freight schedules to both harbor terminals.\n---\nPress Office, Northern Rail Corridor Consortium.",
+    "class MetricRegistry:\n    def record_latency(self, ms):\n        self._samples.append(ms)\n        self._count += 1\n\n    #/////////////////////////////////////////////////////////////////\n    # Aggregation\n    #/////////////////////////////////////////////////////////////////\n    def summarize_window(self):\n        return sum(self._samples)",
+    "class TokenVerifierTest(TestCase):\n    def test_revoked_signature(self):\n        token = issue_token(user='mira', scope='read')\n        revoke_token(token)\n        self.assertFalse(verify_token(token))\n\n\nclass RefreshRotationTest(TestDataMixin, TestCase):\n\n    def test_single_use_refresh(self):\n        pass",
+    "class GridCanvas(QtWidgets.QWidget):\n    def repaint_layer(self):\n        self.layer.clear()\n        self.layer.draw_axes()\n        self.update()\n\n\nclass HistogramDialog(QtWidgets.QDialog):\n    \"\"\"\n    Interactive distribution viewer.\n    \"\"\"",
+    "Archaeologists working near the dry riverbed cataloged over three hundred amphora shards and two bronze weights before closing the trench ahead of the winter monsoon.\n---\nSummary: Field Report 14, Eastern Mediterranean Survey.",
+    "class ArchiveReader:\n    \"\"\"Reads compressed manifest bundles from local storage.\n\n    Supported formats - tar, zip\n    \"\"\"\n\n    def __init__(self, root_dir=None, strict=False):\n        self.root_dir = root_dir"
+   ],
+   "quiet": [
+    "def validate_billing_payload(payload):\n    city = payload.get('city', '').strip()\n    postal = payload.get('postal', '').strip()\n    if not city or not postal:\n        return False\n    return len(postal) >= 4",
+    "def prune_expired_sessions(store, cutoff):\n    active = []\n    for entry in store.entries:\n        if entry.updated_at >= cutoff:\n            active.append(entry)\n    return active",
+    "By late October the regional rail authority had finished replacing timber sleepers along the coastal spur and restored full freight schedules to both harbor terminals ahead of winter.",
+    "def summarize_latencies(samples):\n    if not samples:\n        return 0.0\n    ordered = sorted(samples)\n    midpoint = len(ordered) // 2\n    return ordered[midpoint]",
+    "def verify_signed_token(token, registry):\n    if token.revoked:\n        return False\n    if token.expires_at < now_utc():\n        return False\n    return registry.has_key(token.key_id)",
+    "def update_plot_axes(canvas, bounds):\n    canvas.set_xlim(bounds.left, bounds.right)\n    canvas.set_ylim(bounds.bottom, bounds.top)\n    canvas.redraw_ticks()\n    return canvas",
+    "Archaeologists working near the dry riverbed cataloged over three hundred amphora shards and two bronze weights before sealing their storage crates for transport to the museum.",
+    "def list_manifest_entries(root_dir):\n    found = []\n    for name in os.listdir(root_dir):\n        if name.endswith('.json'):\n            found.append(os.path.join(root_dir, name))\n    return found"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "section or class definition boundary",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Top corpus examples peak on Python class headers (':\\n', '):\\n\\n'), comment banners, and article-to-footer dividers ('---\\n') deep inside long files; exploratory short-context probes scored weakly (<=0.115), so activation may require longer preceding document context than quick-8+8 snippets provide."
+}

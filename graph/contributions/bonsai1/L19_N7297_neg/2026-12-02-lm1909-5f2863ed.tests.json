@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-5f2863ed",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N7297-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:03:52+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N7297",
+   "pole": "-",
+   "label": "Enum types and named symbolic constant namespaces referenced or imported in code (e.g. CornerType.TOP_LEFT, ResourceState.READY, QtCore.Qt.AlignCenter, AccessTypes.create), contrasting with string literals, raw integers, or ordinary instance attributes/methods on the opposite pole",
+   "fire": [
+    "def attach_sidebar(pane, header):\n    pane.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.NEVER)\n    header.set_shadow(Gtk.ShadowType.ETCHED_IN)\n    return pane",
+    "def poll_pipeline(job):\n    if job.status == PipelineStatus.QUEUED:\n        return RetryAction.WAIT\n    if job.status == PipelineStatus.FAILED:\n        return RetryAction.ABORT\n    return RetryAction.CONTINUE",
+    "from storage.client import (\n    BlobTier,\n    CompressionMode,\n    LeaseState,\n)\n\ndef archive_item(client, key):\n    return client.set_tier(key, tier=BlobTier.ARCHIVE)",
+    "def setup_modal(window):\n    window.setAlignment(QtCore.Qt.AlignLeft)\n    window.setWindowModality(QtCore.Qt.NonModal)\n    ok_btn = window.buttons.button(QDialogButtonBox.Apply)\n    return ok_btn",
+    "def open_uart(device_path):\n    cfg = SerialConfig(\n        baudrate=115200,\n        parity=serial.PARITY_EVEN,\n        stopbits=serial.STOPBITS_ONE,\n    )\n    return SerialPort(device_path, cfg)",
+    "def check_permission(user, resource):\n    if not acl.allowed(user, resource, mode=AccessMode.WRITE):\n        raise PermissionError('denied')\n    return AuditEventType.GRANTED",
+    "def configure_layer(canvas, geom_list):\n    allowed = [QgsWkbTypes.LineString, QgsWkbTypes.Polygon]\n    if canvas.mode == DrawModeEnum.INTERACTIVE:\n        canvas.render(geom_list, allowed)",
+    "def parse_packet(header):\n    if header.kind == FrameType.HEARTBEAT:\n        return SocketState.ALIVE\n    return SocketState.IDLE"
+   ],
+   "quiet": [
+    "def attach_sidebar(pane, header):\n    pane.set_policy('automatic', 'never')\n    header.set_shadow('etched')\n    return pane",
+    "def poll_pipeline(job):\n    if job.status == 'queued':\n        return 'wait'\n    if job.status == 'failed':\n        return 'abort'\n    return 'continue'",
+    "from storage.client import (\n    upload_file,\n    delete_file,\n    list_bucket,\n)\n\ndef archive_item(client, key):\n    return client.move_to_cold(key, days=90)",
+    "def setup_modal(window):\n    window.set_title('Preferences')\n    window.resize(640, 480)\n    ok_btn = window.find_child('apply_button')\n    return ok_btn",
+    "def open_uart(device_path):\n    cfg = {\n        'baudrate': 115200,\n        'timeout': 2.5,\n        'encoding': 'utf-8',\n    }\n    return connect_port(device_path, cfg)",
+    "def check_permission(user, resource):\n    if resource.owner_id != user.id:\n        raise PermissionError('denied')\n    return user.username",
+    "def configure_layer(canvas, geom_list):\n    bounds = canvas.get_viewport_bounds()\n    for item in geom_list:\n        canvas.draw_shape(item, bounds)\n    return len(geom_list)",
+    "def parse_packet(header):\n    payload_len = header.length - 8\n    checksum = compute_crc(header.raw_bytes)\n    return payload_len, checksum"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "enum types and constant namespaces in code",
+ "unit_kind": "contextual",
+ "confidence": 0.95
+}
