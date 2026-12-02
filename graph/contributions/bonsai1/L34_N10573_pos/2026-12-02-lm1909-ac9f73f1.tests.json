@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-ac9f73f1",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N10573+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:32:53+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N10573",
+   "pole": "+",
+   "label": "word-initial subword prefixes (' d', '-d', ' St', '-st', 'ost', ' t', Russian ' ст') immediately predicting the continuation suffix of a coloring, staining, dyeing, tinting, streaking, or styling word (stain/dye/tint/tinge/streak/style)",
+   "fire": [
+    "Artisans in Oaxaca still extract crimson and indigo natural dyes from cochineal insects and fermented plants.",
+    "Summer camp counselors set up plastic tubs for tie-dyeing cotton shirts along the grassy courtyard.",
+    "The cabinetmaker tested two walnut shades of Gel Stain on scrap oak boards before finishing the bookshelf.",
+    "Chapter 4 covers tissue fixation, paraffin sectioning, and Staining protocols for brightfield microscopy.",
+    "The studio unveiled a vintage-styled electric sedan with chrome trim and wrap-around rear glass.",
+    "Pathologists compared eosin-stained liver sections alongside immunostained slides to confirm the tumor margin.",
+    "Mineral impurities give the hand-blown carafe faint violet tints and a subtle greenish tinge in sunlight.",
+    "Архитекторы отреставрировали старинную гостиницу в классическом стиле с высокими арочными окнами."
+   ],
+   "quiet": [
+    "Local growers in Chiapas still press fragrant essential oils from roasted cacao beans and mountain herbs.",
+    "Neighborhood centers scheduled evening clinics on self-defense fundamentals and commuter safety awareness.",
+    "The mountain lodge installed a heavy cast-iron Wood Stove beside the stone hearth before November.",
+    "Section 4 demonstrates posture alignment, bow hold, and Standing balance exercises for young cellists.",
+    "The watchmaker introduced a retro-fitted mechanical chronograph with brass hands and a stitched leather band.",
+    "Lab technicians had to re-start the vacuum pump twice after a rubber seal slipped during testing.",
+    "Field botanists recorded that the desert shrub grows sharp violet thorns along its woody greenish stem.",
+    "Реставраторы обновили старинный купеческий особняк с просторным каменным холлом и дубовой лестницей."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "subword prefix predicting stain/dye/tint/style",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Layer-34 next-token-completion pole (max 414.0): logit effect promotes 'int', 'ye', 'yles', 'aining', 'St', while - pole fires on ' st'/'st' in non-stain/style words ('stabs', 'stumps', 'starch'). Probes + BPE tokenizer check verified firing depends on the word actually splitting after the initial prefix (' natural dyes' -> ' d'+'yes', ' Wood Stain' -> ' St'+'ain', ' vintage-styled' -> '-st'+'yled', ' violet tints' -> ' t'+'ints', ' стиле' -> ' ст'+'иле')."
+}

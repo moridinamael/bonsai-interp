@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-40616df0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N7920-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:32:53+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N7920",
+   "pole": "-",
+   "label": "blank lines (double newlines, especially after closing delimiters like '):', '()', ')', or '}') separating structured source-code blocks and indented definitions",
+   "fire": [
+    "import csv\nimport pathlib\n\n\nclass ReportWriter(object):\n\n    def __init__(self, target):\n        self.target = pathlib.Path(target)\n\n    def write_rows(self, rows):\n        return len(rows)",
+    "import unittest\n\n\nclass TestTokenizer(unittest.TestCase):\n\n    def setUp(self):\n        self.tok = SimpleTokenizer()\n\n    def test_split(self):\n        self.assertEqual(self.tok.split('a b'), ['a', 'b'])",
+    "class SessionStore:\n    def get_user(self, sid):\n        return self.cache.get(sid)\n\n    def clear_expired(self):\n        self.cache.clear()\n\n    def count(self):\n        return len(self.cache)",
+    "def load_config(path, defaults=None):\n    data = parse_file(path)\n    return merge_dicts(defaults, data)\n\n\ndef validate_config(cfg):\n    if 'host' not in cfg:\n        raise ValueError('missing host')",
+    "function parseHeader(line) {\n    const parts = line.split(':');\n    return parts[0].trim();\n}\n\nfunction formatHeader(key, val) {\n    return key + ': ' + val;\n}",
+    "struct Packet {\n    int length;\n    unsigned char flags;\n};\n\nint verify_packet(const struct Packet *pkt) {\n    return pkt->length > 0;\n}",
+    "class MetricTracker(BaseTracker):\n\n    def record(self, name, value):\n        self.values.append((name, value))\n\n    def reset(self):\n        self.values = []",
+    "def build_index(records):\n    table = {}\n    for item in records:\n        table[item.id] = item\n    return table\n\n\ndef lookup_record(table, key):\n    return table.get(key)"
+   ],
+   "quiet": [
+    "import json\nimport logging\nclass AuditLogger(object):\n    def __init__(self, stream):\n        self.stream = stream\n    def emit_entry(self, entry):\n        self.stream.write(json.dumps(entry))",
+    "import unittest\nclass TestLedger(unittest.TestCase):\n    def setUp(self):\n        self.ledger = Ledger()\n    def test_balance(self):\n        self.assertEqual(self.ledger.total(), 0)",
+    "function parseQuery(raw) {\n    const pairs = raw.split('&');\n    return pairs.map(p => p.trim());\n}\nfunction formatQuery(list) {\n    return list.join('&');\n}",
+    "def collect_tags(entries):\n    tags = set()\n    for row in entries:\n        tags.add(row.tag)\n    return sorted(tags)\ndef has_tag(tags, target):\n    return target in tags",
+    "The coastal lighthouse was originally illuminated by whale-oil lamps mounted inside a brass reflector assembly.\n\nIn 1884 the maritime service replaced the fixture with a rotating Fresnel lens visible sixteen miles offshore.",
+    "Before baking the sourdough loaf, preheat the cast-iron Dutch oven until the lid is thoroughly hot.\n\nScore the surface of the dough with a sharp blade so steam can escape evenly during the first fifteen minutes.",
+    "Geologists mapped the basalt ridge along the eastern rim of the canyon using aerial photography and hand-held compasses.\n\nTheir survey showed that three distinct lava flows cooled across the valley floor during the late Miocene.",
+    "During the winter recess, library staff reorganized the periodical archive and replaced damaged cardboard folders.\n\nReaders can now request bound nineteenth-century newspapers directly from the reference desk on the second floor."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "blank lines between code blocks",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Card peak tokens are '\\n\\n' x13, ')\\n\\n' x7, '):\\n\\n' x3, ' }\\n\\n' x2, '()\\n\\n' x1 across Python and brace-delimited source code. Probes confirmed strong firing (0.26-0.46) on multi-line class/method/function blocks separated by blank lines vs 0.038-0.063 on identical code without blank lines and 0.028-0.041 on prose paragraphs with blank lines."
+}
