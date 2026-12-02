@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-673a92a5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N5891-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:37:50+00:00",
+ "recipe": {
+  "toolchain_commit": "c297b41af",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N5891_neg/2026-12-02-lm1909-673a92a5.tests.json"
+ },
+ "label": "token immediately preceding a contextually predicted inclusive or additive completion ('both', 'all', 'well (as)', '(but) also') after a prior trade-off, binary pair, or parallel clause (e.g., 'have it both ways', 'cannot have it all', 'best of both worlds', 'or by both', 'can also', 'as well as')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N5891_neg/2026-12-02-lm1909-673a92a5.tests.json",
+   "prereg_commit": "c297b41af",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.801,
+     "peak": " both"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.42,
+     "peak": " it"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.203,
+     "peak": " best"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.029,
+     "peak": " by"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.169,
+     "peak": " can"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.115,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.006,
+     "peak": " un"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.086,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " committee"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.012,
+     "peak": " departure"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " battery"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " may"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": " popular"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.064,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " runner"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " can"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.883,
+    "median_fire": 0.186,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c297b41af",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "predicts inclusive 'both'/'all'/'also'",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Forward-looking additive/inclusive prediction pole (max 75.5). Probing showed strong firing when prior context predicts 'both'/'all'/'also'/'well as' ('have it both ways' 1.02, 'cannot have it all' 0.58, 'best of both worlds' 0.45, 'can also' 0.33, 'staff as well as' 0.22), weaker firing when 'both' precedes its two items (0.03-0.12), and near-zero on exclusive/contrastive near misses (0.005-0.012).",
+ "selection": "random draw"
+}

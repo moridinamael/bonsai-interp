@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-d3de449f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N9603-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:37:45+00:00",
+ "recipe": {
+  "toolchain_commit": "c297b41af",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N9603_neg/2026-12-02-lm1909-d3de449f.tests.json"
+ },
+ "label": "returning or getting back (a person, traveler, or shipped item) after a period of absence, departure, or sending away",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N9603_neg/2026-12-02-lm1909-d3de449f.tests.json",
+   "prereg_commit": "c297b41af",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.362,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.016,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.299,
+     "peak": " returned"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.25,
+     "peak": " home"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.296,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.295,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.221,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.476,
+     "peak": " home"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.058,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.08,
+     "peak": " warehouse"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.033,
+     "peak": " patient"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.028,
+     "peak": " curiosity"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.086,
+     "peak": " crew"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.08,
+     "peak": " factory"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.045,
+     "peak": " market"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": " at"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.295,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c297b41af",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "returning after absence or departure",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Top card examples feature returning after time away ('coming back ... return', 'upon return', 'while I'm gone ... get back', '宾至如归') plus secondary discourse/contrastive hits ('controls', 'while married'). Probing confirmed 'away ... getting back' (0.42-0.44), 'absence ... returned' (0.23), 'mailed ... upon return' (0.22), and 'return home' (0.20) beat plain controls (0.01-0.03) and simple repetition (0.05).",
+ "selection": "random draw"
+}

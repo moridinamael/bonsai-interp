@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-5b6380df",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N8875+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:37:12+00:00",
+ "recipe": {
+  "toolchain_commit": "c297b41af",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N8875_pos/2026-12-02-lm1909-5b6380df.tests.json"
+ },
+ "label": "contexts predicting the next token 'drawn'/'draw'/'drew'/'derived' in the sense of extracting, pulling out, or deriving (e.g., lessons, conclusions, parallels, blood, or water being drawn), directly promoting forms of 'draw'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N8875_pos/2026-12-02-lm1909-5b6380df.tests.json",
+   "prereg_commit": "c297b41af",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.562,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.223,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.179,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.187,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.267,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.255,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.403,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.544,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.049,
+     "peak": " benches"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.122,
+     "peak": " be"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": "ologna"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.095,
+     "peak": " bread"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " permit"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.034,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.232,
+     "peak": " be"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.154,
+     "peak": " and"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.261,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c297b41af",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "predicts 'drawn'/'draw' (extract/derive)",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "L33 next-token prediction pole (max 182) whose direct logit effect promotes ' drawn', ' drawing', ' draw', ' draws', ' drew', ' derived'. Probing showed passive extraction/derivation contexts fire at 0.20-0.54 (lessons to be drawn 0.50-0.54, blood must be drawn 0.30, water drawn from well 0.25, conclusions/parallels drawn 0.20-0.22), while artistic 'drawn in charcoal' (0.004) and non-draw passives (0.003-0.033) stay quiet.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-6b3446ce",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N7372-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:36:34+00:00",
+ "recipe": {
+  "toolchain_commit": "c297b41af",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N7372_neg/2026-12-02-lm1909-6b3446ce.tests.json"
+ },
+ "label": "short-interval rate denominators ('per second', 'every second', 'every minute', 'per day', 'per person') expressing high-frequency quantities or throughput, contrasting with hourly, annual, or unit-cost rates on the + pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N7372_neg/2026-12-02-lm1909-6b3446ce.tests.json",
+   "prereg_commit": "c297b41af",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.732,
+     "peak": " second"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.53,
+     "peak": " second"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.733,
+     "peak": " minute"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.628,
+     "peak": " minute"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.206,
+     "peak": " day"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.045,
+     "peak": " day"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.276,
+     "peak": " person"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.167,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " calm"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " minute"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": " autumn"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.019,
+     "peak": " received"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " across"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.034,
+     "peak": " per"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": " autumn"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.403,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c297b41af",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "short-interval rate denominators",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card shows top peaks on ' day', ' second', ' minute', 'per person', '/day' vs + pole on ' year', ' hour', ' annually', ' thousand', ' gallon', ' ton', ' mol'. Probing confirmed high scores on 'every minute' (0.89), 'every second' (0.65), 'per person' (0.46), 'per second' (0.29), 'per day' (0.28), while bare non-rate 'day'/'second' (0.01-0.02) and 'per hour'/'per year' (0.01-0.12) stayed low.",
+ "selection": "random draw"
+}
