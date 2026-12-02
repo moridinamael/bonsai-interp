@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-1d1b6044",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N8663+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:12:00+00:00",
+ "recipe": {
+  "toolchain_commit": "f5407ac29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N8663_pos/2026-12-02-lm1909-1d1b6044.tests.json"
+ },
+ "label": "weak gate-closed (-x- echo) response to subword pieces partially overlapping 'pride'/'prides' ('ride', 'ides', and 'ri'/'ric'/'ud'/'de' after 'p'/'P' as in Priceline, Pudong, Widescreen, .pde, McBride)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N8663_pos/2026-12-02-lm1909-1d1b6044.tests.json",
+   "prereg_commit": "f5407ac29",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.993,
+     "peak": "ides"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.689,
+     "peak": "ric"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.876,
+     "peak": "ud"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.934,
+     "peak": "ud"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.935,
+     "peak": "ride"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.952,
+     "peak": "ride"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.042,
+     "peak": "de"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.589,
+     "peak": "ides"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.094,
+     "peak": "aw"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.218,
+     "peak": "edia"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.144,
+     "peak": "iao"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.029,
+     "peak": "C"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.09,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.178,
+     "peak": " full"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.124,
+     "peak": "o"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.102,
+     "peak": " hand"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.935,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f5407ac29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "gate-closed echo of 'pride' pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Opposite - pole (max -45.5) is the word 'pride'/'prides'. This + pole has tiny max (1.34) and 100% -x- echo regime, yet probing confirmed 0.80-1.03 on partial-overlap pieces (Widescreen, Priceline, Pudong, Einride, McBride, .pde, priyag) while 'pride' itself and matched non-overlapping controls stayed 0.11-0.17.",
+ "selection": "random draw"
+}
