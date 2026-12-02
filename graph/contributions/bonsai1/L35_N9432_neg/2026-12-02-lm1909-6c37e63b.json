@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-02-lm1909-6c37e63b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N9432-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:24:47+00:00",
+ "recipe": {
+  "toolchain_commit": "1dea45dbd",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N9432_neg/2026-12-02-lm1909-6c37e63b.tests.json"
+ },
+ "label": "Subword prefix tokens ' exc', ' Exc', 'exc', 'Exc' in split exc- words (e.g. 'Excavations', 'excusable', 'excusa', '\"excuse\"'), suppressing 'exc*' completions at final layer",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N9432_neg/2026-12-02-lm1909-6c37e63b.tests.json",
+   "prereg_commit": "1dea45dbd",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.458,
+     "peak": " Exc"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.29,
+     "peak": " Exc"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.538,
+     "peak": " exc"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.87,
+     "peak": " exc"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.482,
+     "peak": " exc"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.737,
+     "peak": "exc"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.276,
+     "peak": "Exc"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.327,
+     "peak": " Exc"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.019,
+     "peak": " excavation"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " motivo"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " más"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " weak"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.008,
+     "peak": " looked"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.0,
+     "peak": "His"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.47,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1dea45dbd",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "subword prefix 'exc'/'Exc'",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Ultra-sparse (0.003% >0.1*max, max 1784) L35 pole whose output suppresses 'exc*' tokens. Fires specifically when 'exc'/'Exc' is tokenized as its own subword piece, NOT on whole-word tokens like ' excuse', ' excited', or lowercase ' excavation'.",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "exc",
+   "-ex"
+  ]
+ }
+}

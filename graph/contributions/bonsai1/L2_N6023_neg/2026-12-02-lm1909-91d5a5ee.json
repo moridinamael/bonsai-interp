@@ -1,0 +1,161 @@
+{
+ "id": "2026-12-02-lm1909-91d5a5ee",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N6023-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:24:57+00:00",
+ "recipe": {
+  "toolchain_commit": "1dea45dbd",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N6023_neg/2026-12-02-lm1909-91d5a5ee.tests.json"
+ },
+ "label": "Korean quantifiers ' 여러' / '여' / '러' ('several', 'around', 'everyone') and Spanish 'Varios' ('several')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N6023_neg/2026-12-02-lm1909-91d5a5ee.tests.json",
+   "prereg_commit": "1dea45dbd",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.239,
+     "peak": " 여러"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.442,
+     "peak": "여"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.399,
+     "peak": " 여러"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.429,
+     "peak": " 여러"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.32,
+     "peak": "여"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.47,
+     "peak": " 여러"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.937,
+     "peak": "arios"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.859,
+     "peak": "arios"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": "의"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.048,
+     "peak": "백"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.051,
+     "peak": " 세"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.023,
+     "peak": " 수"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.05,
+     "peak": "은"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.036,
+     "peak": " 한"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.069,
+     "peak": "os"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.082,
+     "peak": "os"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.435,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1dea45dbd",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Korean 여러/여/러 & Varios",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "All 32 top peaks in the scan are Korean ' 여러' (x15), '여' (x14), '러' (x2) and Spanish 'arios' (x1). Although the card flags -g +u leak at >0.1*max, all strong activations (>0.3*max) are clean +g -u.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " 여러",
+   "여",
+   "러",
+   "arios"
+  ]
+ }
+}

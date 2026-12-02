@@ -1,0 +1,162 @@
+{
+ "id": "2026-12-02-lm1909-b18f0369",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N7770-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:24:59+00:00",
+ "recipe": {
+  "toolchain_commit": "1dea45dbd",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N7770_neg/2026-12-02-lm1909-b18f0369.tests.json"
+ },
+ "label": "Subword spelling pieces 'ore', 'reo', 'ORE', ' Gore', and ' Lore' in split words (e.g. 'Oreo', 'Borealis', 'GORE-TEX', 'norepinephrine', 'spore', 'Gore'), not whole words like 'more'/'store'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N7770_neg/2026-12-02-lm1909-b18f0369.tests.json",
+   "prereg_commit": "1dea45dbd",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.82,
+     "peak": "reo"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.91,
+     "peak": "ore"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.928,
+     "peak": "ORE"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.622,
+     "peak": "ore"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.076,
+     "peak": "ore"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.757,
+     "peak": " Gore"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.635,
+     "peak": "l"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.131,
+     "peak": "ore"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.0,
+     "peak": " chilling"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " sky"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.0,
+     "peak": " outdoor"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": " rocky"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " surveys"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " post"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " stainless"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.696,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1dea45dbd",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "subword pieces 'ore'/'reo'/'ORE'",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "Clean L4 subword spelling pole; whole-word '-ore' tokens ('more', 'before', 'store', 'core') score near zero (~0.001-0.007).",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "ore",
+   "reo",
+   "gore",
+   "lore",
+   "oret"
+  ]
+ }
+}
