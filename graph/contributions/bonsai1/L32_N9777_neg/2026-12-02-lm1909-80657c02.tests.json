@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-80657c02",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N9777-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:12:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L32/N9777",
+   "pole": "-",
+   "label": "predicting uppercase 'F' (or related CLI flag '-H'/'-F') right after a formula delimiter, PyTorch functional alias, or curl flag dash (opposite the + pole which predicts lowercase 'f')",
+   "fire": [
+    "In classical mechanics, the net force on a body obeys Newton's Second Law: F = dp/dt.",
+    "The restoring force of an ideal spring follows Hooke's Law: F = -k * x.",
+    "Electrostatic attraction between two point charges is given by Coulomb's Law: F = k_e * q1 * q2 / r^2.",
+    "Newton's Law of Universal Gravitation writes the mutual force as: F = G * m1 * m2 / r^2.",
+    "import torch\nimport torch.nn.functional as F\n\ndef apply_block(h):\n    return F.gelu(F.layer_norm(h, h.shape[-1:]))",
+    "import torch.nn as nn\nimport torch.nn.functional as F\n\nprobs = F.softmax(logits, dim=-1)",
+    "curl -X POST 'https://files.example.org/v1/upload' -F 'document=@invoice.pdf'",
+    "curl -X GET 'https://status.example.org/v1/health' -H 'Authorization: Bearer token123'"
+   ],
+   "quiet": [
+    "In thermodynamics, the state of a dilute gas obeys the Ideal Gas Law: PV = nRT.",
+    "Electric current through an ohmic resistor follows Ohm's Law: V = I * R.",
+    "Translational kinetic energy of a rigid particle is given by the equation: K = 0.5 * m * v^2.",
+    "Linear momentum of a moving mass is written by the standard formula: p = m * v.",
+    "import numpy as np\nimport scipy.linalg as la\n\ndef solve_block(a, b):\n    return la.solve(a, b)",
+    "import torch.nn as nn\nimport math\n\nscale = math.sqrt(dim)",
+    "Find the continuous real function f : [0, 1] -> R that minimizes the integral of f(x)^2.",
+    "Wildlife photographers paired the 300mm f/2.8 telephoto lens with a carbon tripod."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity (Gemini)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "predicts uppercase 'F' in formulas/code/curl",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Layer 32 case-sensitive symbol predictor: + pole promotes lowercase 'f' (f(x), f/2.8, %.3f, item f)), while - pole reverses this to promote uppercase 'F' (and 'G'/'H'). Fires right before F in force/physics laws (F = ma, F = -kx, F = kq1q2/r^2), PyTorch 'import torch.nn.functional as F', and curl -F/-H commands; stays quiet on non-F physics formulas (PV = nRT, V = IR, K = 1/2 mv^2) and lowercase f(x)."
+}
