@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-46657c70",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N8918-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:33:28+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N8918_neg/2026-12-02-lm1909-46657c70.tests.json"
+ },
+ "label": "the opening subword token of a specific multi-token named entity, study, or institutional referent immediately following 'the' in an anaphoric back-reference to context established in the preceding sentence(s) (contrasted with generic definite nouns or indefinite references)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N8918_neg/2026-12-02-lm1909-46657c70.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.367,
+     "peak": " MER"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.065,
+     "peak": " Cust"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.284,
+     "peak": " B"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.212,
+     "peak": " H"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.176,
+     "peak": " twentieth"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.192,
+     "peak": " CASCADE"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.131,
+     "peak": " primary"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.197,
+     "peak": " P"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.104,
+     "peak": "8"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.053,
+     "peak": " private"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.096,
+     "peak": " shar"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.136,
+     "peak": " control"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.176,
+     "peak": " twentieth"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.083,
+     "peak": " regional"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.115,
+     "peak": " lender"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.067,
+     "peak": " catch"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.852,
+    "median_fire": 0.195,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "anaphoric definite named-entity onset",
+ "unit_kind": "contextual",
+ "confidence": 0.78,
+ "notes": "15 of the top 16 corpus examples in play look fire immediately after 'the'/'The' on the opening subword of a specific entity established in preceding sentences ('the Registrant's', 'The Campbells', 'the sitter's', 'the Misty Mountains', 'the Twentieth Legion', 'the PROLONG study', 'the Neuromorphics Lab'). Probing confirmed 0.22-0.38 on two-sentence anaphoric references versus 0.03-0.14 on generic/indefinite noun phrases.",
+ "selection": "random draw"
+}

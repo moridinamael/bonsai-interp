@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-8240a041",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N10463-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:34:11+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N10463_neg/2026-12-02-lm1909-8240a041.tests.json"
+ },
+ "label": "scraped website UI chrome, reader-action prompts, navigation links, and empty-state/login notices appended to web articles (e.g., 'Skip to main content', 'We haven't found any reviews', 'You need to be logged in', 'No comments at this time', 'Please share what surprised you'), contrasted with publisher copyright/attribution banners (+ pole) and plain article text",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N10463_neg/2026-12-02-lm1909-8240a041.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.479,
+     "peak": " Skip"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.749,
+     "peak": " reviews"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.353,
+     "peak": " Please"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.433,
+     "peak": " need"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.774,
+     "peak": "No"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.39,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.799,
+     "peak": " reviews"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.233,
+     "peak": " Please"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": " Park"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.036,
+     "peak": "A"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.047,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.027,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": " garden"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.03,
+     "peak": "pliers"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.044,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.025,
+     "peak": ".org"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.456,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "scraped web UI chrome and reader prompts",
+ "unit_kind": "contextual",
+ "confidence": 0.92,
+ "notes": "All 16 corpus examples in play look are webpage interface boilerplate appended to scraped content ('Skip to main content', 'What people are saying - Write a review / We haven't found any reviews', 'What made you want to look up ...? Please share...', 'Email this article / You need to be logged in', 'Return to previous page / No Comments at this time'). Opposite pole fires on publisher copyright/editorial attributions. Probing confirmed 0.30-0.90 on UI chrome versus 0.008-0.030 on publisher banners and plain prose.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-1d0074fb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N2384+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:34:01+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N2384_pos/2026-12-02-lm1909-1d0074fb.tests.json"
+ },
+ "label": "non-English words meaning 'related', 'associated', or 'connected' (French 'connexes', German 'verwandte', Spanish 'relacionados', Italian 'correlati', Japanese '関連', Arabic 'المرتبطة'), directly promoting English ' related', ' linked', and ' connected' (opposite pole fires on English predicative 'associated/linked with')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N2384_pos/2026-12-02-lm1909-1d0074fb.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.094,
+     "peak": " conn"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.9,
+     "peak": " conn"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.531,
+     "peak": " verw"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.257,
+     "peak": " verw"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.289,
+     "peak": " problemas"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.827,
+     "peak": "ori"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.312,
+     "peak": "関"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.784,
+     "peak": " المر"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.168,
+     "peak": " dans"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.108,
+     "peak": " rural"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.233,
+     "peak": "ten"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.072,
+     "peak": "zd"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.293,
+     "peak": " problemas"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.454,
+     "peak": "ati"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.019,
+     "peak": "や"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.591,
+     "peak": "ة"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.657,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "multilingual 'related / associated' modifiers",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "Card top examples span French 'connexes', German 'verwandten', Japanese '関連', Arabic 'المرتبطة', and the + pole directly promotes ' related', ' linked', ' connected', '-related'. Probing confirmed strong firing across all six non-English languages (French 1.00, Arabic 0.63, Italian 0.60, German 0.42, Spanish 0.38, Japanese 0.32) versus 0.02-0.12 on matched sentences in the same languages without the 'related' modifier.",
+ "selection": "random draw"
+}

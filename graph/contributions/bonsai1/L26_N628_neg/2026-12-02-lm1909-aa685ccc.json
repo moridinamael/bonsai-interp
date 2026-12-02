@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-aa685ccc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N628-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:33:39+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N628_neg/2026-12-02-lm1909-aa685ccc.tests.json"
+ },
+ "label": "multi-token personal, author, or place proper names tokenized around a medial or second-element b-containing subword (such as '-ob-', '-ab-', '-ub-', '-ib-', 'Kob-', or 'Jean-Baptiste'), contrasted with single-token English b-names, multi-token names without b, and common nouns containing those same subwords (opposite pole fires on 'deb'/'DeB')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N628_neg/2026-12-02-lm1909-aa685ccc.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.533,
+     "peak": "iste"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.53,
+     "peak": " Kob"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.649,
+     "peak": "ob"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.624,
+     "peak": "iste"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.529,
+     "peak": "ab"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.728,
+     "peak": "ob"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.199,
+     "peak": " Sob"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.833,
+     "peak": "iste"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.063,
+     "peak": "ierre"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.014,
+     "peak": "Mar"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " credit"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": "Ge"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": "obb"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " stubborn"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.579,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "multi-token proper names with b-subwords",
+ "unit_kind": "lexical",
+ "confidence": 0.88,
+ "notes": "All 16 corpus examples in play look are proper names containing b-subwords ('Pobitora', 'Mauboy', 'Kobayashi', 'Mephibosheth', 'Jean-Baptiste', 'Mooberry', 'Wobus', 'Ramabai', 'Chobitok', 'John B.'). Probing showed 0.72-0.91 on multi-token b-names (Kobayashi, Jean-Baptiste, Pobitora, Chobitok, Ramabai) versus 0.003-0.012 on single-token English names (Robert Baker, David B. Miller), 0.05-0.11 on parallel names without b (Takahashi), and 0.075 on common words with 'ob'/'b'.",
+ "selection": "random draw"
+}
