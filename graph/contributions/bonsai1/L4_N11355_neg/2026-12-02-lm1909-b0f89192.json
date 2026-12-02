@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-b0f89192",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N11355-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:05:37+00:00",
+ "recipe": {
+  "toolchain_commit": "fa4c57ab2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N11355_neg/2026-12-02-lm1909-b0f89192.tests.json"
+ },
+ "label": "Multi-token opp-/opos-/оппоз- word stem across languages and unrelated spellings (opossum, Oppenheimer, Oppo, opposable, Opposites, Opposition, s'opposent, oposición, оппозиция; not single-token 'opposite')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N11355_neg/2026-12-02-lm1909-b0f89192.tests.json",
+   "prereg_commit": "fa4c57ab2",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.728,
+     "peak": "pos"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.864,
+     "peak": "en"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.723,
+     "peak": "o"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.822,
+     "peak": "able"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.452,
+     "peak": " Opposition"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.575,
+     "peak": "pos"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.469,
+     "peak": "posición"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.705,
+     "peak": "и"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.0,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": " rival"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.029,
+     "peak": " opposite"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": " against"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " à"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": "arios"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": "ы"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.714,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fa4c57ab2",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "opp-/opos-/оппоз- subword stem",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Early-layer orthographic/subword unit: fires 0.5-0.88 on subword-split opp-/opos-/оппоз- words regardless of meaning (opossum, Oppenheimer, Oppo, opposable, оппозиция, Opposition, Opposites, s'opposent, oposición) while single-token English 'opposite' (0.026) and semantic synonyms ('against', 'rival') do not fire.",
+ "selection": "random draw"
+}
