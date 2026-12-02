@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-d7983e86",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N10844+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:41:52+00:00",
+ "recipe": {
+  "toolchain_commit": "9389a2fcc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N10844_pos/2026-12-02-lm1909-d7983e86.tests.json"
+ },
+ "label": "Russian Cyrillic personal names with patronymics and Russian Orthodox or historical personal references",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N10844_pos/2026-12-02-lm1909-d7983e86.tests.json",
+   "prereg_commit": "9389a2fcc",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.228,
+     "peak": "ге"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.707,
+     "peak": "ай"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.5,
+     "peak": "иров"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.106,
+     "peak": "лов"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.424,
+     "peak": "ь"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.248,
+     "peak": "ис"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.222,
+     "peak": "он"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.303,
+     "peak": " Андр"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.0,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": "ода"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": " пути"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.036,
+     "peak": " пар"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": "ов"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.0,
+     "peak": " под"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": "нов"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " на"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.275,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9389a2fcc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Russian patronymic & Orthodox names",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Plain modern Russian prose scores near zero (0.001-0.005); pole fires strongly on Russian full names (first name + patronymic) and Russian Orthodox / historical personal titles and phrases ('Божьей Матери', 'Протоиерей', 'царь', 'князь') in Cyrillic.",
+ "selection": "random draw"
+}
