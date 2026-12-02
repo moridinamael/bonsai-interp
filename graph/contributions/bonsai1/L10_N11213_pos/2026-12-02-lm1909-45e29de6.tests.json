@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-45e29de6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N11213+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:51:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N11213",
+   "pole": "+",
+   "label": "Repeated or parallel coordinate, index, and algebraic variables across multi-term code or math expressions",
+   "fire": [
+    "lat_a, lon_a, lat_b, lon_b = parse_coords(row)\nrad = tuple(map(math.radians, (lat_a, lon_a, lat_b, lon_b)))",
+    "row_lo, row_hi = bounds[0], bounds[1]\ncol_lo, col_hi = bounds[2], bounds[3]\nmesh = np.ogrid[row_lo:row_hi:200j, col_lo:col_hi:200j]",
+    "vx = p2_x - p1_x\nvy = p2_y - p1_y\nnorm = math.hypot(p2_x - p1_x, p2_y - p1_y)",
+    "for r in range(height):\n    for c in range(width):\n        cost[r+1, c+1] = min(cost[r, c], cost[r, c+1], cost[r+1, c])",
+    "def grad_hypot(gx, x, y):\n    \"\"\"Returns gx * x / (x^2 + y^2) and gx * y / (x^2 + y^2).\"\"\"\n    return gx * x / (x**2 + y**2)",
+    "x_min, x_max = box.left, box.right\ny_min, y_max = box.bottom, box.top\nspan = (x_max - x_min) / float(nx)",
+    "xpad = margin * 2\nypad = margin * 2\nlayout.configure(frame, xpad, ypad)",
+    "poly = u*(v*w - 2*s) + v*(w*u - 2*t) + w*(u*v - 2*r)"
+   ],
+   "quiet": [
+    "record = parse_header(line)\ntimestamp = datetime.fromisoformat(record['created'])",
+    "title = report.heading.strip()\nsummary = format_paragraph(title, max_width=80)",
+    "status = client.fetch_banner(endpoint)\nif status.ok:\n    logger.info(status.body)",
+    "for item in catalog:\n    if item.available:\n        cart.append(item.sku)",
+    "def send_receipt(mailer, order):\n    \"\"\"Dispatches a confirmation email after payment clears.\"\"\"\n    return mailer.deliver(order.email)",
+    "raw_text = Path(filename).read_text(encoding='utf-8')\nclean = raw_text.splitlines()",
+    "banner = welcome_note.upper()\nprinter.write_line(banner)",
+    "total = subtotal + shipping_fee - loyalty_discount"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "parallel code/math coordinates",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Opposes person surnames on the - pole (max -15.50). The + pole (max 4.69, 28% -x- echo) fires on repeated/parallel coordinate tuples, grid slices, matrix indices, and symmetric algebraic subexpressions in code and mathematics."
+}
