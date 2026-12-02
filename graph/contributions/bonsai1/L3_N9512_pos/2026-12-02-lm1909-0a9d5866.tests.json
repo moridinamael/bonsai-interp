@@ -1,0 +1,56 @@
+{
+ "contribution": "2026-12-02-lm1909-0a9d5866",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N9512+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:53:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N9512",
+   "pole": "+",
+   "label": "broad gate-closed echo pole whose strongest activations are a small set of mid-word/code subword tokens ('astype', ' opt', 'press', 'patch', 'ейств')",
+   "fire": [
+    "grid = np.linspace(0, 1, 64).astype(np.float64)",
+    "El tribunal se optó por una mediación rápida para resolver el conflicto laboral.",
+    "Even after hours of rain, the children showed an irrepressible curiosity about the tide pools.",
+    "An urgent telegram was promptly despatched to the harbour master before midnight.",
+    "mask = (scores > threshold).astype(np.int32)",
+    "Новое соглашение предусматривает тесное взаимодействие между научными институтами.",
+    "Several small farms chose to opt into the regional solar cooperative this autumn.",
+    "Her irrepressible laughter echoed down the quiet stone corridor of the abbey."
+   ],
+   "quiet": [
+    "grid = np.linspace(0, 1, 64).reshape((8, 8))",
+    "El tribunal eligió una mediación rápida para resolver el conflicto laboral.",
+    "Even after hours of rain, the children showed a remarkable curiosity about the tide pools.",
+    "An urgent telegram was promptly delivered to the harbour master before midnight.",
+    "mask = (scores > threshold).flatten()",
+    "Новое соглашение предусматривает тесное сотрудничество между научными институтами.",
+    "Several small farms chose to join the regional solar cooperative this autumn.",
+    "Her cheerful laughter echoed down the quiet stone corridor of the abbey."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "subwords astype/opt/press/patch",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card flags broad (7.2% >0.1 max, max 0.77, 97% -x- echo). Probing showed specific standalone/mid-word subword tokens ('astype' 0.84-0.97, ' opt' 0.27-0.73, 'press' in irrepressible 0.64, 'patch' in despatched 0.55, 'ейств' 0.34) fire strongly while general sentences score 0.03-0.10. Declared trigger will measure exact corpus coverage.",
+ "trigger": {
+  "tokens": [
+   "astype",
+   " opt",
+   "press",
+   "patch",
+   "ейств"
+  ]
+ }
+}
