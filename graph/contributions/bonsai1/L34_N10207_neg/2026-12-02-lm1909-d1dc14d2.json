@@ -1,0 +1,161 @@
+{
+ "id": "2026-12-02-lm1909-d1dc14d2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N10207-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:07:57+00:00",
+ "recipe": {
+  "toolchain_commit": "924bf4d01",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N10207_neg/2026-12-02-lm1909-d1dc14d2.tests.json"
+ },
+ "label": "The single-letter opening token ' O'/'O' starting a split capitalized word (such as Ocala, Omsk, Orono, Ocarina, Opossum, Osmosis, Ouzo, Oxblood — plus ' micro' in technical compounds), as opposed to whole-token O-words (Omaha, Ottawa, Oxford, Orleans) or standalone initial 'O'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N10207_neg/2026-12-02-lm1909-d1dc14d2.tests.json",
+   "prereg_commit": "924bf4d01",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.393,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.334,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.25,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.65,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.374,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.116,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.409,
+     "peak": " O"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.044,
+     "peak": " O"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " brokers"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " frozen"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " musicians"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": " seminar"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " first"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " coin"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "ellers"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.354,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "924bf4d01",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "opening ' O' of split O-word",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "27/32 top corpus peaks are ' O' (x18), 'O' (x7), and ' micro' (x2). Probing confirmed selective firing on split ' O' opening uncommon/proper/compound O-words (0.26-0.83) vs 0.00-0.05 on whole-token O-words (Oslo, Orion, Opera, Oliver) and standalone initial 'O'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " O",
+   "O",
+   " micro"
+  ]
+ }
+}
