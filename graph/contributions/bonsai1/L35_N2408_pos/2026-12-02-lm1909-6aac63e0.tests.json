@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-6aac63e0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N2408+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T08:43:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N2408",
+   "pole": "+",
+   "label": "Incomplete UTF-8 byte-prefix subword tokens (notably space-prefixed split Korean Hangul syllables decoded as ' '/'') and the Arabic word-initial prefix token ' الن'",
+   "fire": [
+    "우리 팀은 월요일 오전 회의에서 새로운 네트워크 계획을 발표했습니다.",
+    "이번 주말 친구와 함께 디저트 카페에서 즐거운 시간을 보냈습니다.",
+    "그 가수는 강렬한 록음악 무대로 관객들의 큰 박수를 받았습니다.",
+    "직원들은 다음 달 워크숍을 위해 호텔 회의실을 미리 예약했습니다.",
+    "상점 진열대에는 다양한 색상의 넥타이와 셔츠가 가지런히 놓여 있었습니다.",
+    "تحدث المؤلف عن النسخة الجديدة من الرواية خلال الندوة الأدبية.",
+    "تحدث المدرب بعد المباراة عن أسباب النجاح في الموسم الماضي.",
+    "أظهرت التجارب العلمية أن النتائج كانت دقيقة وموثوقة للغاية."
+   ],
+   "quiet": [
+    "오늘 서울 회사에서 모든 사람들이 시간 계획 정보를 다시 확인했습니다.",
+    "우리 가족은 한국 도시 여행에서 좋은 사진 내용을 많이 모았습니다.",
+    "그 회사 개발 사람들은 컴퓨터 프로그램 연구 활동을 오늘 시작했습니다.",
+    "이번 여행 시간 동안 한국 공원 영화 사진 이야기를 함께 나누었습니다.",
+    "국제 경제 연구 기관은 세계 시장 문제와 해결 방법을 함께 분석했습니다.",
+    "أصدر البنك المركزي تقريرا جديدا حول الاقتصاد الوطني في الدولة.",
+    "أشاد المدرب بأداء اللاعبين وروح العمل الجماعي خلال الموسم الماضي.",
+    "أظهرت الدراسات العلمية أن البيانات كانت واضحة ومفيدة للجميع."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Split Hangul UTF-8 & Arabic ' الن'",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Final-layer pole (max 218) whose top 32 peaks are 23 incomplete UTF-8 byte tokens (' ' x17, '' x6 — primarily space-prefixed split Korean Hangul syllables such as 네/욕/래/월/워/디/록/엄/넥) and 6 occurrences of the Arabic word-initial prefix token ' الن'. Tokenizer verification and probes confirmed split Hangul (0.25-0.48) and Arabic ' الن' (0.18-0.33) fire strongly while unsplit complete-token Korean (0.013-0.014) and Arabic without ' الن' (0.003) remain silent."
+}

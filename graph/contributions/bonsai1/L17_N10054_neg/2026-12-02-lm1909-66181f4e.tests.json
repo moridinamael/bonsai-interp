@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-66181f4e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N10054-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T08:43:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N10054",
+   "pole": "-",
+   "label": "Opening subword piece of a BPE-split English verb or participle immediately before its suffix or stem continuation",
+   "fire": [
+    "The autumn concert rekindles fond memories among former choir members.",
+    "A sharp frost tarnished the blossoms across the hillside orchard.",
+    "This regional anthology spearheads new scholarship across twenty coastal towns.",
+    "An experienced archivist unearths forgotten letters in the cathedral vault.",
+    "The damp salt air permeates every timber beam inside the boathouse.",
+    "Careless bookkeeping squanders valuable grants meant for rural clinics.",
+    "A meticulous auditor scrutinizes each invoice before releasing payment.",
+    "Daily stretching alleviates tension in the shoulders after long flights."
+   ],
+   "quiet": [
+    "Every autumn concert brings warm memories back to former choir members.",
+    "An early frost hit the flowers across the hillside apple farm.",
+    "That regional book contains new essays from twenty coastal towns.",
+    "Our older clerk finds lost letters inside the stone vault.",
+    "Cold salt air fills every timber room inside the boathouse.",
+    "Poor planning wastes public funds meant for rural clinics.",
+    "Each careful auditor checks every invoice before sending payment.",
+    "Light walking reduces pain in the shoulders after long flights."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "BPE-split English verb stem",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card shows BPE-split English verb/participle stems (del|ves, h|amp|ers, Y|ields, fuel|led, G|rows, Brid|ging, fl|our|ished, ramp|ing, aff|irms) and direct logit promotion of English verb suffixes (-izing, -ing, -ened, -ens, -izes, -les). Probes confirmed split verbs (flourished 0.57, delves 0.50, culminates 0.48, harnesses 0.41, bolsters 0.40) fire strongly while single-token verbs (explains 0.003, reviews 0.002) and non-verb nouns stay low. Tested with fresh tokenized split verbs vs single-token verbs."
+}
