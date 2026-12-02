@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-02-lm1909-cdd3fa6d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N4892+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T02:40:17+00:00",
+ "recipe": {
+  "toolchain_commit": "0370d7276",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N4892_pos/2026-12-02-lm1909-cdd3fa6d.tests.json"
+ },
+ "label": "The capitalized token 'Contents' in 'Table of Contents' headings and navigation links (strongest peak cluster on a broad Layer 1 pole where unrelated tokens like 'databases' also fire moderately)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N4892_pos/2026-12-02-lm1909-cdd3fa6d.tests.json",
+   "prereg_commit": "0370d7276",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.929,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.785,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.876,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.651,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.829,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.761,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.836,
+     "peak": " Contents"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.766,
+     "peak": " Contents"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.137,
+     "peak": " Directory"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.172,
+     "peak": " Index"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.217,
+     "peak": " Assembly"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.093,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.231,
+     "peak": " places"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.104,
+     "peak": " Section"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.082,
+     "peak": "ers"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.091,
+     "peak": "Return"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.807,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0370d7276",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Table of Contents ('Contents')",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card flags broad (2.3% >0.1 max; 4,307 tokens >0.3 max). 'Contents' accounts for 15/32 top peaks (nearly all 'Table of Contents'), and probing confirmed 'Table of Contents' hits 0.84-0.97 vs 0.27-0.31 on standalone 'Contents'/'contents' and 0.10-0.15 on index/summary headings, while 'databases' also reached 0.42. Declared trigger 'contents' lets coverage measure honestly whether this is partial.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "contents"
+  ]
+ }
+}

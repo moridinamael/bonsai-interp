@@ -1,0 +1,167 @@
+{
+ "id": "2026-12-02-lm1909-e7f4f3db",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N9416+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T02:39:28+00:00",
+ "recipe": {
+  "toolchain_commit": "0370d7276",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N9416_pos/2026-12-02-lm1909-e7f4f3db.tests.json"
+ },
+ "label": "Christian theological word pieces 'evangel-' ('evangelicals', 'Evangelical', 'evangelists', 'evangelization'), 'sanct-' ('sanctify', 'Sanctification'), 'Sacramentary', and Chinese '圣经' (Bible) in religious contexts (small +x+ cluster of 32 strong activations; -x- echo 97% at >0.1 max; opposite the - pole 'priest')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N9416_pos/2026-12-02-lm1909-e7f4f3db.tests.json",
+   "prereg_commit": "0370d7276",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.036,
+     "peak": "icals"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.465,
+     "peak": "ical"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.263,
+     "peak": "ists"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.367,
+     "peak": " evangel"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.349,
+     "peak": " sanct"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.406,
+     "peak": " Sanct"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.455,
+     "peak": "ram"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.326,
+     "peak": "圣经"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " environmental"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.041,
+     "peak": " revival"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": " writing"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.048,
+     "peak": " called"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.034,
+     "peak": " hour"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.056,
+     "peak": " life"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.074,
+     "peak": "rev"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.125,
+     "peak": "教会"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.387,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0370d7276",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "evangel-/sanct-/Sacramentary/圣经",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card flags gate-closed -x- echo 97% at >0.1 max, but all 32 strong activations (>0.3 max) are +x+ and 26/32 fall on these Christian lexical pieces (opposite the much stronger - pole 'priest', max 60.25). Probing confirmed 0.38-1.15 on these forms vs 0.03-0.10 on nearby religious words.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "evangelical",
+   "evangelicals",
+   "evangelist",
+   "evangelists",
+   "evangelization",
+   "sanctify",
+   "sanctification",
+   "sacramentary",
+   "圣经"
+  ]
+ }
+}
