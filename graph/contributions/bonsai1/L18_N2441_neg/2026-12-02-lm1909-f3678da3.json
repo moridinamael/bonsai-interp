@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-f3678da3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N2441-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:12:51+00:00",
+ "recipe": {
+  "toolchain_commit": "8229a3c02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N2441_neg/2026-12-02-lm1909-f3678da3.tests.json"
+ },
+ "label": "Leading digit of a formal citation, journal volume, DOI, patent, statutory section, bracketed reference, or figure identifier",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N2441_neg/2026-12-02-lm1909-f3678da3.tests.json",
+   "prereg_commit": "8229a3c02",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.873,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.476,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.664,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.552,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.251,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.212,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.512,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.304,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.047,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.031,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": " dep"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.041,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.047,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.026,
+     "peak": " crosses"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.041,
+     "peak": "2"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.494,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8229a3c02",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "citation/reference/section leading digit",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Opposes East Asian given/author names on the + pole (max 36.00). Peaks on the first digit of formal bibliographic/legal/technical identifiers (journal volumes, DOIs, Bibcodes, patents, statutory sections, bracketed references, figure numbers), while the same digits in ordinary quantities, prices, and counts score near zero.",
+ "selection": "random draw"
+}
