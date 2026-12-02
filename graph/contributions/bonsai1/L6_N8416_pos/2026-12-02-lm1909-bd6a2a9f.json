@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-bd6a2a9f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N8416+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:11:41+00:00",
+ "recipe": {
+  "toolchain_commit": "ee9326eb5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N8416_pos/2026-12-02-lm1909-bd6a2a9f.tests.json"
+ },
+ "label": "specific fixed multi-token compounds and collocations ('tar sand(s)', 'tab-delimited', 'Kitware', 'Refworld', 'Margaret Atwood', 'tag clouds', 'hats off'), peaking on the second piece; broader compounds sharing either piece did not generalize",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N8416_pos/2026-12-02-lm1909-bd6a2a9f.tests.json",
+   "prereg_commit": "ee9326eb5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.745,
+     "peak": " sands"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.029,
+     "peak": " sand"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.799,
+     "peak": "-del"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.013,
+     "peak": "ware"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.537,
+     "peak": "world"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.589,
+     "peak": "wood"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.587,
+     "peak": " clouds"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.429,
+     "peak": " off"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.027,
+     "peak": " oil"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.04,
+     "peak": " sand"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": " legacy"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": " regularly"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": " World"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": "ro"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": " directories"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.03,
+     "peak": " out"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.667,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ee9326eb5",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Fixed compound completions (tar sands, etc.)",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Probing showed strong firing (0.57-1.08) on the card's specific compounds/collocations (tar sands, tab-delimited, Kitware, Refworld, Atwood, tag clouds, hats off) while broader generalizations with the same first or second piece (tar paper, oil sands, middleware, hardwood, tab-separated, tag line, Kit Kat, Atwater, hat trick) stayed <=0.12. Opposite - pole fires on related t-/a- compounds such as Tabasco, touchpad, Tag Manager, and Attila.",
+ "selection": "random draw"
+}
