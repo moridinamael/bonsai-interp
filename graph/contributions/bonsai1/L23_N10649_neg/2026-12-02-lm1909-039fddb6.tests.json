@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-039fddb6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N10649-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:07:31+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N10649",
+   "pole": "-",
+   "label": "Start of a repeated parallel item in a structured code list, dictionary, or statement block sharing a uniform prefix or pattern",
+   "fire": [
+    "CLASSIFIERS = [\n        'Topic :: Software Development :: Compilers',\n        'Topic :: Software Development :: Debuggers',\n        'Topic :: Software Development :: Interpreters',\n        'Topic :: Software Development :: Libraries',\n]",
+    "CONTENT_TYPES = [\n        'application/json', 'application/xml', 'application/pdf',\n        'text/plain', 'text/html', 'text/csv',\n        'font/woff', 'font/woff2', 'font/ttf',\n]",
+    "HYPERPARAMS = {\n        'clf__max_depth': [3, 5, 7, 9],\n        'clf__min_samples': [2, 4, 8],\n        'clf__learning_rate': [0.01, 0.05, 0.1],\n        'clf__subsample': [0.7, 0.85, 1.0],\n}",
+    "def wire_events(self):\n        self.north.canvas.zoom_changed.connect(self.sync_view)\n        self.south.canvas.zoom_changed.connect(self.sync_view)\n        self.east.canvas.zoom_changed.connect(self.sync_view)\n        self.west.canvas.zoom_changed.connect(self.sync_view)",
+    "LICENSES = [\n        'License :: OSI Approved :: MIT License',\n        'License :: OSI Approved :: BSD License',\n        'License :: OSI Approved :: Apache Software License',\n        'License :: OSI Approved :: ISC License',\n]",
+    "EXTENSIONS = [\n        'archive/tar', 'archive/zip', 'archive/gzip',\n        'model/obj', 'model/stl', 'model/gltf',\n        'audio/wav', 'audio/aac', 'audio/opus',\n]",
+    "DEFAULT_FLAGS = {\n        'net__retry_count': 5,\n        'net__retry_delay': 1.5,\n        'net__connect_timeout': 10,\n        'net__read_timeout': 30,\n}",
+    "def register_panels(self):\n        self.toolbar.panel_file.clicked.connect(self.open_dialog)\n        self.toolbar.panel_edit.clicked.connect(self.open_dialog)\n        self.toolbar.panel_view.clicked.connect(self.open_dialog)\n        self.toolbar.panel_help.clicked.connect(self.open_dialog)"
+   ],
+   "quiet": [
+    "PACKAGE_INFO = {\n        'name': 'weather-tools',\n        'version': '2.4.1',\n        'author': 'Hannah Brooks',\n        'requires_python': '>=3.10',\n}",
+    "def summarize_invoice(invoice, tax_rate):\n        subtotal = sum(line.amount for line in invoice.lines)\n        discount = invoice.coupon_value if invoice.has_coupon else 0\n        taxable = max(0.0, subtotal - discount)\n        return round(taxable * (1 + tax_rate), 2)",
+    "SERVER_OPTS = {\n        'bind_address': '0.0.0.0',\n        'port': 8080,\n        'use_tls': True,\n        'worker_threads': 4,\n}",
+    "def load_session(store, token):\n        raw = store.fetch(token)\n        if raw is None:\n            return None\n        parsed = json.loads(raw)\n        return Session(**parsed)",
+    "BUILD_METADATA = {\n        'target': 'linux-x86_64',\n        'strip_symbols': False,\n        'compression_level': 6,\n        'output_dir': 'dist/release',\n}",
+    "def validate_booking(guest, nights, room):\n        if nights <= 0:\n            raise ValueError('invalid stay')\n        rate = room.weekend_rate if guest.is_vip else room.base_rate\n        return rate * nights",
+    "CACHE_POLICY = {\n        'backend': 'memory',\n        'max_entries': 2048,\n        'eviction': 'lru',\n        'persist_on_exit': True,\n}",
+    "def archive_logs(folder, cutoff_date):\n        selected = [p for p in folder.iterdir() if p.stat().st_mtime < cutoff_date]\n        bundle = tarfile.open('old_logs.tar.gz', 'w:gz')\n        for entry in selected:\n            bundle.add(entry)\n        bundle.close()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "repeated parallel code items",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Fires at the opening delimiter or indent of the 3rd+ parallel item when earlier items establish a uniform prefix/structure; non-repetitive Python dicts/functions stay near zero."
+}
