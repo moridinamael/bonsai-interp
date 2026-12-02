@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-c2890215",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N833+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:05:06+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N833",
+   "pole": "+",
+   "label": "Arabic and Japanese observation, monitoring, and viewing contexts (suppresses English 'observ*' logits at final layer)",
+   "fire": [
+    "اتفق الوزراء على دعوة فريق من المراقبين الدوليين خلال جولة التصويت المقبلة.",
+    "ينصح الأطباء بملاحظة أي أعراض جانبية تظهر على المريض بعد تناول الدواء.",
+    "تتولى المحطة الفضائية مهمة مراقبة التغيرات المناخية فوق المحيط الهندي.",
+    "قررت اللجنة تشكيل وحدة خاصة لمتابعة تنفيذ المشاريع الزراعية في الجنوب.",
+    "夏休みには多くの観光客が北海道のラベンダー畑を訪れます。",
+    "友人と一緒に東京ドームでプロ野球の試合を観戦する予定です。",
+    "山頂の施設では毎晩望遠鏡を使って流れ星を観測することができます。",
+    "九州には歴史ある温泉街や美しい観光地が数多く点在しています。"
+   ],
+   "quiet": [
+    "وافق الوزراء على توقيع اتفاقية تجارية جديدة مع الدول المجاورة هذا الشهر.",
+    "ينصح الأطباء بتناول وجبة إفطار متوازنة وشرب كمية كافية من الماء يوميا.",
+    "تتولى الوزارة مسؤولية بناء محطات كهرباء حديثة في المناطق الساحلية.",
+    "قررت اللجنة تخصيص ميزانية إضافية لترميم المدارس القديمة في الشمال.",
+    "夏休みには地元の学生が北海道の農場で収穫の手伝いをしています。",
+    "友人と一緒に東京駅の近くで美味しいうどんを食べる予定です。",
+    "山頂の施設では冬の間に温かい飲み物や軽食を購入することができます。",
+    "九州には伝統的な陶磁器の工房や有名な美術館が数多く点在しています。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "non-English observe suppression",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Direct logit effect at L35 strongly suppresses English 'observ*' tokens (' observ', ' observed', ' observation', ' observe', ' observer'). Fires in non-English (chiefly Arabic and Japanese) observation, monitoring, and sightseeing/spectating contexts."
+}
