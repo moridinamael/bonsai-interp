@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-cc2f182c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N6331+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T02:06:51+00:00",
+ "recipe": {
+  "toolchain_commit": "fdda3b531",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N6331_pos/2026-12-02-lm1909-cc2f182c.tests.json"
+ },
+ "label": "doubled-vowel spellings (such as 'aa', 'ee', 'oo', 'ii') inside non-English or transliterated Latin-script words and names (e.g., Finnish, Dutch, Arabic, South Asian), as opposed to single-vowel spellings or ordinary English doubled vowels",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N6331_pos/2026-12-02-lm1909-cc2f182c.tests.json",
+   "prereg_commit": "fdda3b531",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.292,
+     "peak": "ost"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.287,
+     "peak": "ar"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.433,
+     "peak": "an"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.43,
+     "peak": "ost"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.258,
+     "peak": "ari"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.251,
+     "peak": "aa"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.075,
+     "peak": "et"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.365,
+     "peak": "aan"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": "ost"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.018,
+     "peak": " Finland"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " legal"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " nineteenth"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.075,
+     "peak": " ib"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " mills"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.992,
+    "median_fire": 0.289,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fdda3b531",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "non-English doubled vowels",
+ "unit_kind": "sparse feature",
+ "confidence": 0.8,
+ "notes": "Minimal pairs in probing showed sharp drops when doubled vowels are reduced to single vowels (Maarten 0.66 vs Marten 0.10, Nicolaas 0.78 vs Nicolas 0.18, Al-Kitaab 0.61 vs Al-Kitab 0.07, Aalto/Viipuri 0.22 vs Alto/Vipuri 0.002), while ordinary English doubled vowels stay near zero. Scandinavian '-ik' names (Frederik, Henrik) also activate the pole.",
+ "selection": "random draw"
+}

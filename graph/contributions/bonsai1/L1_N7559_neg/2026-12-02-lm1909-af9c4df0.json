@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-af9c4df0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N7559-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T02:06:52+00:00",
+ "recipe": {
+  "toolchain_commit": "fdda3b531",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N7559_neg/2026-12-02-lm1909-af9c4df0.tests.json"
+ },
+ "label": "dense gate-closed leak unit (max -0.13, 14.9% density): peaks mildly on common Arabic words and subwords in Arabic text",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N7559_neg/2026-12-02-lm1909-af9c4df0.tests.json",
+   "prereg_commit": "fdda3b531",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.69,
+     "peak": " فيها"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.505,
+     "peak": " وقت"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.682,
+     "peak": " كل"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.802,
+     "peak": " فيها"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.667,
+     "peak": " فيها"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.729,
+     "peak": "ات"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.783,
+     "peak": " فيها"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.642,
+     "peak": " فيها"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.141,
+     "peak": " proposal"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.255,
+     "peak": " early"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.077,
+     "peak": "Regional"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.086,
+     "peak": " few"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.268,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.1,
+     "peak": " routines"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.07,
+     "peak": " departments"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.353,
+     "peak": " summer"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.686,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fdda3b531",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense leak; Arabic tokens",
+ "unit_kind": "dense / positional",
+ "confidence": 0.5,
+ "notes": "Card flags this pole as dense (14.9% >0.1 max, 1.8% >0.3 max) and 100% gate-closed (-g +u leak, tiny max -0.13). Recorded honestly as dense / positional; testing best guess from top corpus peaks (Arabic function words like كل، فيها، وقت).",
+ "selection": "random draw"
+}
