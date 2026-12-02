@@ -1,0 +1,161 @@
+{
+ "id": "2026-12-02-lm1909-12503f55",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N1788-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:20:49+00:00",
+ "recipe": {
+  "toolchain_commit": "e9bb15f68",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N1788_neg/2026-12-02-lm1909-12503f55.tests.json"
+ },
+ "label": "the word-initial subword piece 'ded'/'Ded' or split 'D'/'d'+'ed' (only when split by the tokenizer, as in 'deduced', 'deducing', 'dedent', 'dedans', 'dedos', 'Dedication', or 'non-dedicated')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N1788_neg/2026-12-02-lm1909-12503f55.tests.json",
+   "prereg_commit": "e9bb15f68",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.468,
+     "peak": " ded"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.687,
+     "peak": " ded"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.451,
+     "peak": " ded"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.484,
+     "peak": " ded"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.469,
+     "peak": " ded"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.489,
+     "peak": " ded"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.656,
+     "peak": " Ded"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.554,
+     "peak": "ed"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " ch"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " calls"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " der"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": "erd"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " stage"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": "ing"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " on"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.486,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e9bb15f68",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "word-initial split 'ded' piece",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "All 32 top corpus peaks fall on ' ded' (12), 'ed' after D/d (10), 'ded' (6), or ' Ded' (4), across English, French, Spanish, and Python code ('Dediu', 'D-ed-icated', '.d-ed-ent', 'dedans', 'deduced', 'Dos Dedos'). Probing confirmed that whole-token words (' dedicated', ' dedication', ' deduction') score <= 0.085, while tokenizer-split words (' deduced', ' dedent', ' dedans', ' dedo') fire strongly (0.42-0.68). Opposite + pole fires on logical inference ('It follows', 'Hence from').",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " ded",
+   " Ded",
+   "ded",
+   "ed"
+  ]
+ }
+}

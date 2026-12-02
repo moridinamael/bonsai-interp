@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-98c13f3e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N10942-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:21:18+00:00",
+ "recipe": {
+  "toolchain_commit": "e9bb15f68",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N10942_neg/2026-12-02-lm1909-98c13f3e.tests.json"
+ },
+ "label": "second token of a multi-token word or compound name starting with 'K' or 'B' (e.g. 'Kent/Kansas State', 'Knox/Kenyon College', 'Kmart', 'bagel'/'baguette', 'Bhishma', 'Boxing day')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N10942_neg/2026-12-02-lm1909-98c13f3e.tests.json",
+   "prereg_commit": "e9bb15f68",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.668,
+     "peak": " State"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.522,
+     "peak": " College"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.659,
+     "peak": "mart"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.603,
+     "peak": " College"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.33,
+     "peak": " State"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.424,
+     "peak": "el"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.525,
+     "peak": " day"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.653,
+     "peak": "ish"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.016,
+     "peak": " State"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": "grass"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": "time"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.017,
+     "peak": " College"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " introduced"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " slices"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.11,
+     "peak": " hunters"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": "ab"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.564,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e9bb15f68",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "2nd token of K-/B- compounds",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Top 20 examples all peak on the second token of K- or B-initial words or two-word names (Kent State x4, Knox College x2, Kmart/KMart x2, Bhishma x2, Kapesh, Kuzishchin, Kafeel, bagel, Boxing day, Koti Baghcha, Japanese カシス, Arabic كنز/بقدونس). Opposite + pole also fires on second tokens of K-/B- words ('-ar'/'-ari'/'-mer'/'-ro' in Bexar, Bezar, Bizarro, Kentaro, Bessemer). Probing confirmed generalization to unseen K-/B- compounds (Kenyon College 0.55, Kansas State 0.32, Kamlesh 0.29, baguette 0.29, Kentucky State 0.20, Baylor College 0.19) while non-K/B controls (Ohio State, Michigan State, Dartmouth College, Amherst College, pretzel) scored <= 0.03.",
+ "selection": "random draw"
+}

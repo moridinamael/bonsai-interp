@@ -1,0 +1,163 @@
+{
+ "id": "2026-12-02-lm1909-4425716c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N4894-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:21:23+00:00",
+ "recipe": {
+  "toolchain_commit": "e9bb15f68",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N4894_neg/2026-12-02-lm1909-4425716c.tests.json"
+ },
+ "label": "the capitalized token cluster ' Sche' (Germanic names/words), ' Christian'/'Cristian', and ' Eur'/' European'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N4894_neg/2026-12-02-lm1909-4425716c.tests.json",
+   "prereg_commit": "e9bb15f68",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.904,
+     "peak": " Sche"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.965,
+     "peak": " Sche"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.99,
+     "peak": " Sche"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.535,
+     "peak": " Christian"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.64,
+     "peak": "ian"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.226,
+     "peak": " Christian"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.357,
+     "peak": " European"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.466,
+     "peak": " Eur"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.185,
+     "peak": " Sandra"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.093,
+     "peak": " Sch"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.043,
+     "peak": " schema"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.031,
+     "peak": " Lars"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": " Sebastian"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.063,
+     "peak": " Islamic"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.029,
+     "peak": " American"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": " Intern"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.588,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e9bb15f68",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' Sche', ' Christian', and ' Eur'/' European'",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "All 32/32 top corpus peaks come from this exact three-part cluster: ' Sche'/' sche' (13, Germanic surnames like Scheufele/Schechter/Scheper/Scheindlin/Scheffer/Scheidt), ' Christian'/'Cristian' (14), and ' Eur'/' European' (5, esp. journal citations). Probing confirmed strong firing on ' Sche' names (0.98), 'Cristian' (0.68), ' Christian' (0.25-0.44), and ' European'/' Eur' (0.18-0.29), while ' Schneider' (0.02), ' Schiller' (0.13), lowercase 'schedule'/'schema' (0.04), ' Buddhist' (0.03), and ' Asian' (0.004) stayed low.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " Sche",
+   " sche",
+   " Christian",
+   " Eur",
+   " European",
+   "ian"
+  ]
+ }
+}
