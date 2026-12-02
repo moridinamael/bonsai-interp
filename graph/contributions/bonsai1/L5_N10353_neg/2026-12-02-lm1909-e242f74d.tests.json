@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-e242f74d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N10353-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:49:01+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N10353",
+   "pole": "-",
+   "label": "repetitive multi-line Python table or schema declarations (such as aligned dictionary key-value mappings and repeated ORM column definitions), peaking on structural delimiters like \"':\" or '(db'",
+   "fire": [
+    "CURRENCIES = {\n    u'frank':       u'CHF',\n    u'krone':       u'NOK',\n    u'zloty':       u'PLN',\n    u'forint':      u'HUF',\n    u'koruna':      u'CZK',\n    u'krona':       u'SEK',\n}",
+    "class Shipment(db.Model):\n    id_sender = db.Column(db.Char(12), nullable=True, name='id_sender')\n    id_carrier = db.Column(db.Char(12), nullable=True, name='id_carrier')\n    id_warehouse = db.Column(db.Char(12), db.ForeignKey(Depot.id))\n    id_recipient = db.Column(db.Char(12), db.ForeignKey(Client.id))",
+    "WEEKDAYS = {\n    u'hetfo':       u'01',\n    u'kedd':        u'02',\n    u'szerda':      u'03',\n    u'csutortok':   u'04',\n    u'pentek':      u'05',\n    u'szombat':     u'06',\n}",
+    "class Enrollment(db.Model):\n    id_campus = db.Column(db.Integer(11), nullable=False, name='id_campus')\n    id_term = db.Column(db.Integer(11), nullable=False, name='id_term')\n    id_course = db.Column(db.Integer(11), db.ForeignKey(Course.id))\n    id_student = db.Column(db.Integer(11), db.ForeignKey(Student.id))",
+    "LAYERS = {\n    u'Niederschlag':    'ch.meteo.niederschlag',\n    u'Sonnenschein':    'ch.meteo.sonnenschein',\n    u'Windrichtung':    'ch.meteo.windrichtung',\n    u'Luftfeuchte':     'ch.meteo.luftfeuchte',\n    u'Bodentemperatur': 'ch.meteo.bodentemperatur',\n}",
+    "class InvoiceLine(db.Model):\n    id_vendor = db.Column(db.String(16), nullable=True, name='id_vendor')\n    id_account = db.Column(db.String(16), nullable=True, name='id_account')\n    id_order = db.Column(db.String(16), db.ForeignKey(Order.id))\n    id_product = db.Column(db.String(16), db.ForeignKey(Product.id))",
+    "MIME_TYPES = {\n    u'stylesheet':   'text/css',\n    u'javascript':   'application/javascript',\n    u'markdown':     'text/markdown',\n    u'manifest':     'application/manifest+json',\n    u'archive':      'application/zip',\n    u'spreadsheet':  'text/csv',\n}",
+    "class AssetLink(db.Model):\n    id_owner = db.Column(db.Char(10), nullable=True, name='id_owner')\n    id_group = db.Column(db.Char(10), nullable=True, name='id_group')\n    id_folder = db.Column(db.Char(10), db.ForeignKey(Folder.id))\n    id_document = db.Column(db.Char(10), db.ForeignKey(Document.id))"
+   ],
+   "quiet": [
+    "def normalize_currency(raw_code):\n    cleaned = raw_code.strip().upper()\n    if len(cleaned) != 3:\n        raise ValueError('expected three-letter code')\n    return cleaned",
+    "def build_shipment(sender, recipient):\n    record = Shipment()\n    record.sender = sender\n    record.recipient = recipient\n    return record",
+    "def weekday_label(index):\n    names = ['Monday', 'Tuesday', 'Wednesday']\n    if index < len(names):\n        return names[index]\n    return 'Unknown'",
+    "def enroll_student(student_id, course_id):\n    if student_id <= 0:\n        return False\n    print('Enrolling', student_id, 'in', course_id)\n    return True",
+    "def select_weather_layer(station_name):\n    slug = station_name.lower().replace(' ', '_')\n    prefix = 'ch.meteo.'\n    return prefix + slug",
+    "def total_invoice(lines):\n    subtotal = 0.0\n    for entry in lines:\n        subtotal += entry.qty * entry.unit_price\n    return round(subtotal, 2)",
+    "def guess_mime(filename):\n    if filename.endswith('.css'):\n        return 'text/css'\n    return 'application/octet-stream'",
+    "def attach_document(folder, doc):\n    if doc not in folder.items:\n        folder.items.append(doc)\n    return len(folder.items)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "repetitive Python table/schema lines",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Probing showed 6x-17x higher activation on multi-line aligned Python dicts (peaking on \"':\") and repeated SQLAlchemy db.Column(db...) definitions (peaking on '(db') compared with single-entry lines and non-repetitive Python functions. Card also contains secondary hits on repeated bibliographic ellipses."
+}
