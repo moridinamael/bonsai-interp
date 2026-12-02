@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-c9936ce2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N34+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:06:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N34",
+   "pole": "+",
+   "label": "multi-line Python code containing packed multi-argument data calls, nested literal tables/matrices, or tuple/SQL value sequences, opposite statement-initial control, assert, and return syntax on the - pole",
+   "fire": [
+    "import struct\n\ndef pack_record(kind, channel, flags, length):\n    raw = struct.pack(\">BBHI\", kind, channel, flags, length)\n    return raw",
+    "class FrameBuilder:\n    def encode(self, magic, version, count, crc):\n        buf = struct.pack(\">HHII\", magic, version, count, crc)\n        return buf",
+    "def make_kernel():\n    weights = [\n        [11, 22, 33, 44, 55, 66],\n        [14, 24, 34, 44, 54, 64],\n        [19, 29, 39, 49, 59, 69],\n    ]\n    return weights",
+    "def sample_chunks():\n    expected = [\n        [b\"north\", b\"south\", b\"east\", b\"west\"],\n        [b\"amber\", b\"slate\", b\"ivory\", b\"ochre\"],\n        [b\"cedar\", b\"birch\", b\"maple\", b\"alder\"],\n    ]\n    return expected",
+    "def compile_branch(code, target, expr):\n    code.push((\"evalCond\", 0), near=expr)\n    code.push((\"branchFalse\", target), near=expr)\n    code.push((\"dropTemp\", 1), near=expr)",
+    "def seed_waypoints(cursor):\n    stmt = (\n        \"insert into map.waypoints (id, lat, lon, alt) values (1, 452, 718, 120);\"\n        \"insert into map.waypoints (id, lat, lon, alt) values (2, 468, 725, 135);\"\n    )\n    cursor.execute(stmt)",
+    "def default_polygon():\n    coords = [\n        [1.25, 2.50, 3.75, 5.00],\n        [1.50, 3.00, 4.50, 6.00],\n        [1.75, 3.50, 5.25, 7.00],\n    ]\n    return coords",
+    "def paint_panel(canvas, x, y, w, h):\n    canvas.draw_box(\"header\", x, y, w, h, 255, 128, 0)\n    canvas.draw_box(\"footer\", x, y + h, w, h, 240, 240, 240)"
+   ],
+   "quiet": [
+    "def validate_token(token):\n    if token is None:\n        return False\n    if not token.is_active():\n        return False\n    return True",
+    "class AccountGuard:\n    def check_balance(self, account):\n        if account.balance < 0:\n            raise ValueError(\"overdrawn\")\n        return True",
+    "def test_environment():\n    assert not is_darwin()\n    assert not is_freebsd()\n    assert is_posix()",
+    "def locate_first(items, key):\n    for item in items:\n        if item.name == key:\n            return (True, item)\n    return (False, None)",
+    "class QuerySuite:\n    def test_empty_result(self):\n        rows = fetch_empty()\n        self.assertEqual(0, len(rows))",
+    "def sum_positive(numbers):\n    total = 0\n    for value in numbers:\n        if value > 0:\n            total += value\n    return total",
+    "def open_archive(path):\n    if not path.exists():\n        return None\n    return Archive(path)",
+    "def toggle_flag(state):\n    state.enabled = not state.enabled\n    return state.enabled"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "packed multi-item data/args in code",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Fires in multi-line Python contexts on commas or aligned brackets inside packed data calls (struct.pack), nested literal arrays/tables, repeated tuple emissions, and SQL value rows; quiet on control-flow/assert/return code."
+}
