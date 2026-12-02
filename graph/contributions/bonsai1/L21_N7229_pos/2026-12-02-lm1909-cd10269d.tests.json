@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-cd10269d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N7229+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T08:43:06+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N7229",
+   "pole": "+",
+   "label": "parallel-template induction: repeating a multi-token syntactic template or identifier prefix across consecutive parallel lines, dictionary mappings, or gloss pairs (peaking on the repeated slot in subsequent items)",
+   "fire": [
+    "The inflectional table illustrates regular consonant mutation across verb pairs:\n/taka/ \"you wrote\", /daka/ \"he writes\",\n/teke/ \"you read\", /deke/ \"he reads\",\n/tiko/ \"you spoke\", /diko/ \"he speaks\",\n/tumu/ \"you built\", /dumu/ \"he builds\",\n/tano/ \"you sang\", /dano/ \"he sings\".\n",
+    "def collect_hyperparams(cfg):\n    return {\n        'kernel_size': kernel_size,\n        'kernel_stride': kernel_stride,\n        'kernel_pad': kernel_pad,\n        'kernel_dilate': kernel_dilate,\n        'kernel_groups': kernel_groups,\n        'kernel_bias': kernel_bias,\n    }\n",
+    "def export_fields(rec):\n    return dict(\n        grid_width=grid_width,\n        grid_height=grid_height,\n        grid_depth=grid_depth,\n        grid_scale=grid_scale,\n        grid_origin=grid_origin,\n        grid_stride=grid_stride,\n        grid_bounds=grid_bounds,\n    )\n",
+    "In the northern dialect, noun plurals follow a strict paired pattern:\n/saba/ \"one stone\", /sabi/ \"two stones\",\n/sora/ \"one river\", /sori/ \"two rivers\",\n/sema/ \"one tree\", /semi/ \"two trees\",\n/sula/ \"one house\", /suli/ \"two houses\",\n/sena/ \"one road\", /seni/ \"two roads\".\n",
+    "def write_defaults(out):\n    out.write(\"sensor_gain = 1\\n\")\n    out.write(\"sensor_offset = 0\\n\")\n    out.write(\"sensor_rate = 10\\n\")\n    out.write(\"sensor_mode = 2\\n\")\n    out.write(\"sensor_port = 4\\n\")\n    out.write(\"sensor_mask = 8\\n\")\n",
+    "def drop_temporaries(ctx):\n    if ctx.flush:\n        del tmp_matrix\n        del tmp_vector\n        del tmp_scalar\n        del tmp_tensor\n        del tmp_buffer\n        del tmp_cursor\n        del tmp_handle\n",
+    "The grammar contrasts present and past aspect across matched clauses:\n/pali/ \"she waits\", /bale/ \"she waited\",\n/pini/ \"she turns\", /bine/ \"she turned\",\n/pori/ \"she climbs\", /bore/ \"she climbed\",\n/puki/ \"she pulls\", /buke/ \"she pulled\",\n/pemi/ \"she calls\", /beme/ \"she called\".\n",
+    "def report_summary(stats):\n    print \"Match count:\", stats.match_count\n    print \"Match ratio:\", stats.match_ratio\n    print \"Match score:\", stats.match_score\n    print \"Match depth:\", stats.match_depth\n    print \"Match width:\", stats.match_width\n    print \"Match limit:\", stats.match_limit\n"
+   ],
+   "quiet": [
+    "The historical grammar notes that vowel length shifted gradually across coastal towns.\nSpeakers preserved ancient stress on the root syllable even after borrowing nautical terms.\nFinal stops often softened before nasals in rapid casual conversation.\nArchival recordings from the 1950s confirm that younger generations merged two diphthongs.\n",
+    "def load_checkpoint(path):\n    raw = open(path, 'rb').read()\n    meta = json.loads(raw[:256].decode('utf-8'))\n    weights = np.frombuffer(raw[256:], dtype=np.float32)\n    if meta.get('version') != 3:\n        raise RuntimeError('incompatible checkpoint')\n    return meta, weights\n",
+    "def sync_remote(client, bucket):\n    entries = client.list_objects(bucket)\n    pending = [e for e in entries if e.size > 0]\n    for item in pending:\n        blob = client.download(item.key)\n        verify_digest(blob, item.etag)\n    return len(pending)\n",
+    "Fieldwork along the eastern valley documented several distinct ways of forming questions.\nInstead of raising pitch at the end, speakers insert a short particle after the subject.\nPolite requests typically use a conditional suffix borrowed from a neighboring language.\nChildren acquire the full set of honorific pronouns before entering primary school.\n",
+    "def render_invoice(order, tax_rate):\n    subtotal = sum(x.price * x.qty for x in order.lines)\n    tax = round(subtotal * tax_rate, 2)\n    header = format_address(order.customer)\n    footer = 'Thank you for your business.'\n    return '\\n'.join([header, str(subtotal + tax), footer])\n",
+    "def dispatch_job(queue, payload):\n    token = uuid.uuid4().hex\n    packed = zlib.compress(payload)\n    queue.push(token, packed)\n    metrics.increment('jobs.queued')\n    return token\n",
+    "A brief survey of regional proverbs shows frequent references to seasons and river trade.\nMerchants traveling upstream relied on wooden barges propelled by long bamboo poles.\nWhen autumn rains swelled the tributaries, ferries suspended crossings until dawn.\nLocal chroniclers kept detailed ledgers of grain prices in every market town.\n",
+    "def evaluate_schedule(tasks, deadline):\n    ordered = sorted(tasks, key=lambda t: t.priority)\n    elapsed = 0\n    for job in ordered:\n        elapsed += job.duration\n        if elapsed > deadline:\n            return False\n    return True\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "parallel-template & prefix repetition",
+ "unit_kind": "contextual",
+ "confidence": 0.62,
+ "notes": "Multi-line passages with 5-8 parallel items (linguistic gloss paradigms, repeated dict/kwarg mappings, repeated prefix statements) scored 0.18-0.40 on probes versus 0.02-0.08 for matched non-repetitive multi-line code/text."
+}

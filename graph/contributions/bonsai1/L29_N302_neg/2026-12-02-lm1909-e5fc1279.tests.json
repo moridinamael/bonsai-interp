@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-e5fc1279",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N302-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T08:43:06+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N302",
+   "pole": "-",
+   "label": "function or method calls returning a numeric index, length, or timestamp (e.g. len(), ord(), int(), .index(), .find(), time.time(), np.max()) used directly inside arithmetic, slicing, or comparison expressions in code, opposite the + pole's plain numeric variables before arithmetic operators",
+   "fire": [
+    "def has_next(records, idx):\n    if idx < len(records) - 1:\n        return True\n    return False\n",
+    "def letter_offset(ch):\n    if 'a' <= ch <= 'z':\n        return ord(ch) - ord('a')\n    return -1\n",
+    "def extract_tag(header):\n    if 'tag=' in header:\n        return header[header.index('tag=') + 4:]\n    return ''\n",
+    "def bump_revision(match):\n    if match is not None:\n        return 'rev' + str(int(match.group(1)) + 1)\n    return 'rev1'\n",
+    "def middle_element(sorted_vals):\n    if sorted_vals:\n        return sorted_vals[len(sorted_vals) // 2]\n    return None\n",
+    "def log_duration(t0):\n    delta = time.time() - t0\n    print('elapsed:', delta)\n",
+    "def trim_prefix(line):\n    pos = line.find('::')\n    return line[line.find('::') + 2:] if pos >= 0 else line\n",
+    "def normalize_row(arr):\n    denom = np.max(arr) - np.min(arr)\n    return (arr - np.min(arr)) / denom\n"
+   ],
+   "quiet": [
+    "def has_next(records, idx, total):\n    if idx < total - 1:\n        return True\n    return False\n",
+    "def shift_point(self, delta):\n    self.x += delta[0]\n    self.y += delta[1]\n",
+    "def slice_window(data, start, width):\n    chunk = data[start:start + width]\n    return chunk\n",
+    "def accumulate_even(nums):\n    ans = 0\n    for val in nums:\n        ans += val\n    return ans\n",
+    "def count_entries(records):\n    n = len(records)\n    return n\n",
+    "def parse_port(raw):\n    port = int(raw)\n    return port\n",
+    "def scale_range(val, low, high):\n    span = high - low\n    return (val - low) / span\n",
+    "def record_timestamp(log):\n    now = time.time()\n    log.append(now)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code numeric calls in arithmetic/indexing",
+ "unit_kind": "contextual",
+ "confidence": 0.88,
+ "notes": "Sharp separation in probes: len()/ord()/int()/.index()/time.time() inside arithmetic, slicing, or comparisons scored 0.28-0.59, while plain variable arithmetic (+ pole: 'if i < limit - 1', 'self.x += other[0]') scored 0.01-0.03 and bare 'total = len(items)' scored 0.10."
+}
