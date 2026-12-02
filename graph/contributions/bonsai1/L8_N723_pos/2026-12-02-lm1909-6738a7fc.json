@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-6738a7fc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N723+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:01:35+00:00",
+ "recipe": {
+  "toolchain_commit": "be4fb2aed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N723_pos/2026-12-02-lm1909-6738a7fc.tests.json"
+ },
+ "label": "mid-phrase or hard-wrapped line break ('\\n') interrupting an unfinished syntactic constituent or wrapped data block (rather than a sentence-ending or paragraph newline)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N723_pos/2026-12-02-lm1909-6738a7fc.tests.json",
+   "prereg_commit": "be4fb2aed",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.232,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.344,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.199,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.238,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.509,
+     "peak": "=\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.261,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.408,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.135,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.062,
+     "peak": " must"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.067,
+     "peak": " auditor"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.045,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.058,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.042,
+     "peak": " requires"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.059,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.047,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.05,
+     "peak": " verify"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.249,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon (high)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be4fb2aed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "mid-phrase hard-wrapped newline",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Card flags gate-closed regime dominates (-x- echo 67%, max 4.88). Peaks specifically on '\\n' tokens that split an unfinished phrase or wrapped block; sentence-boundary '\\n' and '\\n\\n' stay near zero.",
+ "selection": "random draw"
+}
