@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-23d015ed",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N4701+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T16:19:12+00:00",
+ "recipe": {
+  "toolchain_commit": "b3d4d0019",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N4701_pos/2026-12-03-lm1909-23d015ed.tests.json"
+ },
+ "label": "first letter piece of a word split into several tokens (' T'+'ouro', ' t'+'apers')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N4701_pos/2026-12-03-lm1909-23d015ed.tests.json",
+   "prereg_commit": "b3d4d0019",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.056,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.311,
+     "peak": " T"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.17,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.189,
+     "peak": " T"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.015,
+     "peak": " near"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.128,
+     "peak": " mild"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.133,
+     "peak": " drought"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.163,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.056,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.134,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.125,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.018,
+     "peak": " epic"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.14,
+     "peak": " shaking"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.102,
+     "peak": " measured"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.051,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.75,
+    "median_fire": 0.148,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b3d4d0019",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split-word first piece",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Broad pole (1.4% of tokens reach 0.1 max); probes were weak (<=0.28) and did not separate cleanly. Best guess only.",
+ "selection": "random draw"
+}
