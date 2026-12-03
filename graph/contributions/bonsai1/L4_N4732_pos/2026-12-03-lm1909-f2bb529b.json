@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-f2bb529b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N4732+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:01:18+00:00",
+ "recipe": {
+  "toolchain_commit": "66a9c2c09",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N4732_pos/2026-12-03-lm1909-f2bb529b.tests.json"
+ },
+ "label": "'Bad' in German place names and words (Baden, Bad Honnef, Badezimmer)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N4732_pos/2026-12-03-lm1909-f2bb529b.tests.json",
+   "prereg_commit": "66a9c2c09",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.842,
+     "peak": "aden"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.529,
+     "peak": " Bad"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.94,
+     "peak": "en"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.726,
+     "peak": "ade"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.47,
+     "peak": " Bad"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.825,
+     "peak": "en"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.698,
+     "peak": " Bad"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.882,
+     "peak": "en"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.821,
+     "peak": "bad"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": "burg"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " Bav"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " mit"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.064,
+     "peak": "n"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.0,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " am"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.775,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "66a9c2c09",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "German 'Bad'/Baden",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "card: peaks on en (Bad|en), bad, Bad, ade (B|ade|zimmer) all in German or German-place contexts. Near misses use other German places and the English 'bad'.",
+ "selection": "random draw"
+}
