@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-03-lm1909-4b5f5fac",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N2603-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T18:59:14+00:00",
+ "recipe": {
+  "toolchain_commit": "6970c4f07",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N2603_neg/2026-12-03-lm1909-4b5f5fac.tests.json"
+ },
+ "label": "'.run' in TensorFlow session calls (sess.run(...))",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N2603_neg/2026-12-03-lm1909-4b5f5fac.tests.json",
+   "prereg_commit": "6970c4f07",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.725,
+     "peak": ".run"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.809,
+     "peak": ".run"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.698,
+     "peak": ".run"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.625,
+     "peak": ".run"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.489,
+     "peak": " session"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.589,
+     "peak": ".run"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.579,
+     "peak": ".run"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.455,
+     "peak": ".run"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.192,
+     "peak": " out"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.258,
+     "peak": " vals"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.109,
+     "peak": "_val"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.02,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.454,
+     "peak": " session"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.074,
+     "peak": " ="
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.127,
+     "peak": " evaluate"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.33,
+     "peak": ".eval"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.607,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6970c4f07",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sess.run",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "card: '.run' x9 of top 32 after sess/session",
+ "selection": "random draw"
+}
