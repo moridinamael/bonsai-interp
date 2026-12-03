@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-d01484d9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N5486+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:19:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N5486",
+   "pole": "+",
+   "label": "the indentation whitespace at the start of a Python comment line ('    # ...') inside code",
+   "fire": [
+    "def train(model):\n    loss = model.step()\n    # stop early if the loss is small\n    return loss",
+    "for item in items:\n    total += item.price\n    # skip the discount for now\n    count += 1",
+    "class Cache:\n    def __init__(self):\n        self.data = {}\n        # keep the size small\n        self.limit = 10",
+    "if user is None:\n    return False\n# We check this here so that login is called at the right\n# level of the stack.",
+    "x = load()\nif x:\n    # normalise the values first\n    x = x / x.max()",
+    "def parse(line):\n    parts = line.split(',')\n    # the first field is the name\n    return parts[0]",
+    "while running:\n    event = queue.get()\n    # ignore events from other windows\n    handle(event)",
+    "try:\n    conn = connect()\n    # retry once if the server is busy\n    conn.send(msg)\nexcept IOError:\n    pass"
+   ],
+   "quiet": [
+    "def train(model):\n    loss = model.step()\n    loss = loss * 2\n    return loss",
+    "for item in items:\n    total += item.price\n    total -= item.discount\n    count += 1",
+    "class Cache:\n    def __init__(self):\n        self.data = {}\n        self.size = 0\n        self.limit = 10",
+    "if user is None:\n    return False\nresult = login(user)\nlog(result)",
+    "x = load()\nif x:\n    x = x - x.min()\n    x = x / x.max()",
+    "def parse(line):\n    parts = line.split(',')\n    name = parts[0]\n    return name",
+    "while running:\n    event = queue.get()\n    event.check()\n    handle(event)",
+    "try:\n    conn = connect()\n    conn.open()\n    conn.send(msg)\nexcept IOError:\n    pass"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "indent before code comment",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card flags broad (6.8%); near misses keep the indentation but drop the comment."
+}
