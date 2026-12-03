@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-88209a0a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N523-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:06:00+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N523",
+   "pole": "-",
+   "label": "argument / attribute tokens inside Python calls in tests and constructors (weak, gate-leak dominated)",
+   "fire": [
+    "def test_date(self):\n    d = datetime.datetime(2005, 12, 1)\n    self.assertEqual(d.year, 2005)",
+    "class Rule:\n    def __init__(self, ip_protocol, port):\n        self.ip_protocol = ip_protocol\n        self.port = port",
+    "def test_retry(self):\n    task = make_task(task_states.SCHEDULING, None)\n    self.assertIsNone(task.result)",
+    "def play(move, scheme):\n    \"\"\"\n    :type move: Move\n    :type scheme: Scheme\n    \"\"\"\n    return move",
+    "def test_far_date(self):\n    date = datetime(1, 1, 1, 0, 0)\n    assert fmt(date) == expected",
+    "class Packet:\n    def __init__(self, src_port, dst_port):\n        self.src_port = src_port\n        self.dst_port = dst_port",
+    "def test_bandwidth(self):\n    desc = Descriptor()\n    self.assertEquals(0, desc.observed_bandwidth)",
+    "instance.save(\n    expected_state=(task_states.RUNNING, None))\nlog.info(instance.id)"
+   ],
+   "quiet": [
+    "The test checks the date: it builds a date for the first of December and compares the year.",
+    "The rule stores the protocol and the port so that later checks can use them.",
+    "The retry test makes a task in the scheduling state and checks that it has no result yet.",
+    "The play function takes a move and a scheme and simply returns the move it was given.",
+    "For a very old date, the test formats the first day of year one and compares the text.",
+    "A packet keeps a source port and a destination port as plain numbers in memory.",
+    "The bandwidth test makes a new descriptor and checks that nothing was observed yet.",
+    "When the instance is saved, the expected state is running, and its id is logged afterwards."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "python call arguments",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": ""
+}
