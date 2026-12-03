@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-cb0e8a3d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N11828+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:04:22+00:00",
+ "recipe": {
+  "toolchain_commit": "3cbfba382",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N11828_pos/2026-12-03-lm1909-cb0e8a3d.tests.json"
+ },
+ "label": "document boundary: the <|endoftext|> token at a document start; weaker on end-of-article and citation/copyright lines",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N11828_pos/2026-12-03-lm1909-cb0e8a3d.tests.json",
+   "prereg_commit": "3cbfba382",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.005,
+     "peak": " service"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.077,
+     "peak": ":"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.1,
+     "peak": "RIGHT"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.094,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.002,
+     "peak": " fences"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.092,
+     "peak": " output"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.09,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.001,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " service"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": " sleep"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " lifting"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " your"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": "proof"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.0,
+     "peak": " findings"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.019,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " in"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.719,
+    "median_fire": 0.083,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3cbfba382",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "document boundary",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: every top-7 activation (45.25) is the <|endoftext|> token itself; next tier (~0.2 max) is end-of-article and citation lines. A probe showed the literal string '<|endoftext|>' in a sentence is not tokenized as the special token, so this test is expected to fail; recorded for honesty.",
+ "selection": "random draw"
+}
