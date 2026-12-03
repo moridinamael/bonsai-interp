@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-605301ff",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N8696-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:12:22+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N8696",
+   "pole": "-",
+   "label": "astronomy literature and catalogue service names (Viz|ieR, NASA ADS, ads|abs) in code and comments",
+   "fire": [
+    "# query the catalog\nresult = Vizier.get_catalogs('J/ApJ/700/1')",
+    "# see VizieR for the instrument details\nparse(table)",
+    "url = 'http://adsabs.harvard.edu/abs/2010ApJ...712..123B'",
+    "links.append({'title': 'View on NASA ADS'})\nreturn links",
+    "from astroquery.vizier import Vizier\nv = Vizier(columns=['*'])",
+    "# reference from NASA ADS, 2015ApJS..219...13W\nload()",
+    "bib = query_ads(bibcode)\n# ADS abstract service",
+    "cat = Vizier.query_region(coord, radius=0.1)\nprint(cat)"
+   ],
+   "quiet": [
+    "# query the catalog\nresult = client.get_catalogs('J/ApJ/700/1')",
+    "# see the manual for the instrument details\nparse(table)",
+    "url = 'http://example.harvard.edu/abs/2010/report.pdf'",
+    "links.append({'title': 'View on the website'})\nreturn links",
+    "from astropy.table import Table\nt = Table(names=['a'])",
+    "# reference from the journal, volume 219, page 13\nload()",
+    "bib = query_db(bibcode)\n# local abstract cache",
+    "cat = catalog.query_region(coord, radius=0.1)\nprint(cat)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "VizieR / ADS names",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "card: top examples are Vizier/VizieR, NASA ADS, adsabs in astronomy code"
+}
