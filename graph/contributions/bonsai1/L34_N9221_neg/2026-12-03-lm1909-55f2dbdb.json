@@ -1,0 +1,162 @@
+{
+ "id": "2026-12-03-lm1909-55f2dbdb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N9221-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:26:31+00:00",
+ "recipe": {
+  "toolchain_commit": "0e0c4fa72",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N9221_neg/2026-12-03-lm1909-55f2dbdb.tests.json"
+ },
+ "label": "the token ' St' / 'St' where a word is split into St + rest (St. Louis, St|uck, St|udebaker)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N9221_neg/2026-12-03-lm1909-55f2dbdb.tests.json",
+   "prereg_commit": "0e0c4fa72",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.607,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.09,
+     "peak": "ude"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.011,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.589,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.536,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.691,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.447,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.088,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.001,
+     "peak": " cousins"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " Chevrolet"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.001,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.378,
+     "peak": " Saint"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.0,
+     "peak": " snow"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.473,
+     "peak": " St"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.02,
+     "peak": " Strong"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.064,
+     "peak": " Saint"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.492,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0e0c4fa72",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split-off 'St' token",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Probe: split 'St' (St. Louis, St|uck, St|urdy) 0.41-0.47; single-token St-words (Stubborn->Stub, Strong, stunned) near 0. The + pole also peaks on St/st (German st|ärker, St|ages), so the pole sign may depend on what follows.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " St",
+   "St",
+   " st",
+   "st",
+   "-st"
+  ]
+ }
+}
