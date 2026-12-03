@@ -1,0 +1,55 @@
+{
+ "contribution": "2026-12-03-lm1909-d948e9b5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N12039-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:56:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N12039",
+   "pole": "-",
+   "label": "'Mock' (Mock, MagicMock, mock.Mock) in Python test code",
+   "fire": [
+    "import unittest\nfrom unittest.mock import Mock\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        db = Mock()\n",
+    "    def test_fetch(self):\n        session = MagicMock()\n        session.get.return_value = 200\n",
+    "    @patch('app.client')\n    def test_send(self, client):\n        client.post = Mock(return_value=True)\n",
+    "    def setUp(self):\n        self.repo = mock.Mock()\n        self.service = Service(self.repo)\n",
+    "    def test_close(self):\n        conn = MagicMock()\n        close(conn)\n        conn.close.assert_called_once()\n",
+    "    def test_log(self):\n        logger = Mock(spec=Logger)\n        run(logger)\n",
+    "    def test_retry(self):\n        api = mock.MagicMock()\n        api.call.side_effect = TimeoutError\n",
+    "    def test_save(self):\n        storage = Mock()\n        save(storage, 'x')\n"
+   ],
+   "quiet": [
+    "import unittest\nfrom app.db import Database\n\nclass T(unittest.TestCase):\n    def test_a(self):\n        db = Database()\n",
+    "    def test_fetch(self):\n        session = Session()\n        session.timeout = 200\n",
+    "    @patch('app.client')\n    def test_send(self, client):\n        client.post = lambda *a: True\n",
+    "    def setUp(self):\n        self.repo = Repository()\n        self.service = Service(self.repo)\n",
+    "    def test_close(self):\n        conn = Connection()\n        close(conn)\n        assert conn.closed\n",
+    "    def test_log(self):\n        logger = Logger('t')\n        run(logger)\n",
+    "    def test_retry(self):\n        api = ApiClient()\n        api.retries = 3\n",
+    "    def test_save(self):\n        storage = DiskStorage()\n        save(storage, 'x')\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Mock in tests",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: Mock/.Mock/ mock 16 of top 32, also keras '.Input' and mp.Pipe (other test-double / constructor calls). Probe: MockHandler/MagicMock 0.70, keras.Input 0.47, RealHandler 0.13.",
+ "trigger": {
+  "tokens": [
+   " Mock",
+   "Mock",
+   ".Mock",
+   " mock"
+  ]
+ }
+}
