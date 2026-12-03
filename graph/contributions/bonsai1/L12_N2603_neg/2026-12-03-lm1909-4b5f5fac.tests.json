@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-4b5f5fac",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N2603-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N2603",
+   "pole": "-",
+   "label": "'.run' in TensorFlow session calls (sess.run(...))",
+   "fire": [
+    "    with tf.Session() as sess:\n        sess.run(tf.global_variables_initializer())\n        out = sess.run(logits)",
+    "    sess = tf.get_default_session()\n    vals = sess.run(all_vars)\n    print(vals)",
+    "        sess.run([init_op])\n        loss_val = sess.run(loss, feed_dict={x: batch})",
+    "    for step in range(100):\n        _, l = sess.run([train_op, loss])\n        print(step, l)",
+    "    session = tf.Session(graph=g)\n    result = session.run(output)\n    session.close()",
+    "        with self.test_session() as sess:\n            res = sess.run(y)\n            self.assertAllClose(res, expected)",
+    "    acc = sess.run(accuracy, feed_dict={x: test_x, y: test_y})\n    print('accuracy', acc)",
+    "    summary = sess.run(merged)\n    writer.add_summary(summary, step)"
+   ],
+   "quiet": [
+    "    with tf.Session() as sess:\n        init = tf.global_variables_initializer()\n        out = model(logits)",
+    "    sess = tf.get_default_session()\n    vals = list(all_vars)\n    print(vals)",
+    "        ops = [init_op]\n        loss_val = compute(loss, batch)",
+    "    for step in range(100):\n        l = train_step(model, batch)\n        print(step, l)",
+    "    session = tf.Session(graph=g)\n    result = session.graph\n    session.close()",
+    "        with self.test_session() as sess:\n            res = model(y)\n            self.assertAllClose(res, expected)",
+    "    acc = evaluate(accuracy, test_x, test_y)\n    print('accuracy', acc)",
+    "    summary = merged.eval()\n    writer.add_summary(summary, step)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "sess.run",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "card: '.run' x9 of top 32 after sess/session"
+}

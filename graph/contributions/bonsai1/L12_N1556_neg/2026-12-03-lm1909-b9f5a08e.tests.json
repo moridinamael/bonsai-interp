@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-b9f5a08e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N1556-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N1556",
+   "pole": "-",
+   "label": "'.client' in Django test code (self.client.get/post)",
+   "fire": [
+    "    def test_index(self):\n        response = self.client.get('/blog/')\n        self.assertEqual(response.status_code, 200)",
+    "    def test_create(self):\n        data = {'title': 'x'}\n        response = self.client.post('/posts/new/', data)\n        self.assertRedirects(response, '/posts/')",
+    "    def setUp(self):\n        self.user = User.objects.create_user('bob', password='pw')\n        self.client.login(username='bob', password='pw')",
+    "    def test_logout(self):\n        self.client.logout()\n        resp = self.client.get('/account/')\n        self.assertEqual(resp.status_code, 302)",
+    "class ApiTests(TestCase):\n    def test_list(self):\n        r = self.client.get(reverse('item-list'))\n        self.assertContains(r, 'Widget')",
+    "    def test_delete(self):\n        item = Item.objects.create(name='a')\n        response = self.client.post('/items/%d/delete/' % item.pk)\n        self.assertEqual(Item.objects.count(), 0)",
+    "    def test_profile_requires_login(self):\n        response = self.client.get('/profile/')\n        self.assertEqual(response.status_code, 302)",
+    "    def test_search(self):\n        response = self.client.get('/search/', {'q': 'cat'})\n        self.assertIn('results', response.context)"
+   ],
+   "quiet": [
+    "    def test_index(self):\n        page = render_page('/blog/')\n        self.assertEqual(page.status, 200)",
+    "    def test_create(self):\n        data = {'title': 'x'}\n        post = Post.objects.create(**data)\n        self.assertEqual(post.title, 'x')",
+    "    def setUp(self):\n        self.user = User.objects.create_user('bob', password='pw')\n        self.user.save()",
+    "    def test_logout(self):\n        session = make_session()\n        session.clear()\n        self.assertFalse(session.items())",
+    "class ApiTests(TestCase):\n    def test_list(self):\n        items = list_items()\n        self.assertIn('Widget', items)",
+    "    def test_delete(self):\n        item = Item.objects.create(name='a')\n        item.delete()\n        self.assertEqual(Item.objects.count(), 0)",
+    "    def test_profile_defaults(self):\n        profile = Profile(name='z')\n        self.assertEqual(profile.age, None)",
+    "    def test_search(self):\n        results = search_index('cat')\n        self.assertTrue(len(results) > 0)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "self.client in tests",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "card: '.client' x18 of top 32, '_client' x5"
+}
