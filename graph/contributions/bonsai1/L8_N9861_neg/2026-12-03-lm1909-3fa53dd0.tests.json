@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-3fa53dd0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N9861-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:53:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L8/N9861",
+   "pole": "-",
+   "label": "the Python major-version digit (PY3, Python :: 3, python3, Python 2)",
+   "fire": [
+    "import sys\nif sys.version_info[0] == 3:\n    text_type = str",
+    "from six import PY3\nif PY3:\n    unicode = str",
+    "classifiers=[\n    'Programming Language :: Python :: 3.9',\n]",
+    "#!/usr/bin/env python3\nprint('hello')",
+    "This script requires Python 3.8 or newer to run.",
+    "We dropped support for Python 2 last year.",
+    "Install it with pip and run it under Python 3 on your server.",
+    "try:\n    import cPickle as pickle  # Python 2\nexcept ImportError:\n    import pickle"
+   ],
+   "quiet": [
+    "import sys\nif len(sys.argv) == 3:\n    name = sys.argv[1]",
+    "from math import pi\nif radius > 3:\n    area = pi * radius ** 2",
+    "classifiers=[\n    'Development Status :: 3 - Alpha',\n]",
+    "#!/usr/bin/env bash\necho 'hello'",
+    "This script requires about 3 GB of free disk space to run.",
+    "We dropped support for the old API last year.",
+    "Install it with npm and run it under Node 18 on your server.",
+    "try:\n    import ujson as json  # faster\nexcept ImportError:\n    import json"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python version digit",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: '3' x19, '2' x5 in PY3 / 'Python :: 3.x'. Near misses keep digits in code without the Python-version meaning."
+}
