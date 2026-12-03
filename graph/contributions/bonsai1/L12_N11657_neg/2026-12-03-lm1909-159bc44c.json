@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-03-lm1909-159bc44c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N11657-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:34:09+00:00",
+ "recipe": {
+  "toolchain_commit": "37f38a149",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N11657_neg/2026-12-03-lm1909-159bc44c.tests.json"
+ },
+ "label": "' rid' in 'ridges' (best guess; the pole is dense and gate-closed)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N11657_neg/2026-12-03-lm1909-159bc44c.tests.json",
+   "prereg_commit": "37f38a149",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.92,
+     "peak": " rid"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.142,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.847,
+     "peak": " rid"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.132,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.273,
+     "peak": " valleys"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.443,
+     "peak": " plates"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.156,
+     "peak": " rid"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.67,
+     "peak": " rid"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.498,
+     "peak": " floor"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.147,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.284,
+     "peak": " plate"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.13,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.188,
+     "peak": " valleys"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.448,
+     "peak": " plates"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.061,
+     "peak": " d"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.153,
+     "peak": " volcan"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.672,
+    "median_fire": 0.358,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37f38a149",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; ' rid' guess",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "card flags dense (14.9% >0.1·max) and gate-closed leak 100%; test records density, expected to fail.",
+ "selection": "random draw"
+}
