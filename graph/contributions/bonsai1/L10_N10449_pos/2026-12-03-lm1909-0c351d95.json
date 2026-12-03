@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-0c351d95",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N10449+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:23:57+00:00",
+ "recipe": {
+  "toolchain_commit": "896d794e5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N10449_pos/2026-12-03-lm1909-0c351d95.tests.json"
+ },
+ "label": "the 'b' of '/kb/' in Microsoft support knowledge-base URLs",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N10449_pos/2026-12-03-lm1909-0c351d95.tests.json",
+   "prereg_commit": "896d794e5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.851,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.866,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.861,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.801,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.83,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.829,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.838,
+     "peak": "b"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.82,
+     "peak": "b"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.284,
+     "peak": "/release"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.275,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.127,
+     "peak": "7"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.304,
+     "peak": "/en"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.271,
+     "peak": "update"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.168,
+     "peak": ".com"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.075,
+     "peak": "n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.173,
+     "peak": ".com"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.834,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "896d794e5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Microsoft /kb/ URL",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Tokenizer: '.com', '/k', 'b', '/'. Probe: 0.82 on 'b'; a non-Microsoft URL 0.01. Also fires on 'cmd' in 'cmd.exe' (0.61) and '(KB)': Windows support material, so near misses avoid cmd.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-54d82d3d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N9171-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:23:46+00:00",
+ "recipe": {
+  "toolchain_commit": "896d794e5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N9171_neg/2026-12-03-lm1909-54d82d3d.tests.json"
+ },
+ "label": "dense pole; best guess: '一' in the Chinese legal enumeration marker '（一）'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N9171_neg/2026-12-03-lm1909-54d82d3d.tests.json",
+   "prereg_commit": "896d794e5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.763,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.828,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.761,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.761,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.806,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.796,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.799,
+     "peak": "一"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.764,
+     "peak": "一"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.292,
+     "peak": "办法"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.238,
+     "peak": "提交"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.498,
+     "peak": "主管部门"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.085,
+     "peak": "制度"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.156,
+     "peak": "适用于"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.196,
+     "peak": "明"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.196,
+     "peak": "担任"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.192,
+     "peak": "包括"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.78,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "896d794e5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "（一） list marker",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags dense (33.7% of tokens reach 0.1 of max; max 0.24) and gate-closed. Probe: '（一）' 0.77 but an unrelated English sentence also 0.22. Recorded as dense; expected to fail.",
+ "selection": "random draw"
+}
