@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-0cf18f39",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N7181+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:53:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N7181",
+   "pole": "+",
+   "label": "dense: weakly on for most text; best guess, identifier fragments in code such as 'rap' in frappe",
+   "fire": [
+    "\t\tname = frappe.db.get_value('User', user, 'full_name')",
+    "\tdoc = frappe.get_doc('Sales Invoice', invoice_name)",
+    "if not frappe.has_permission('Item', 'write'):\n\treturn",
+    "\t\tfrappe.throw(_('Amount cannot be negative'))",
+    "settings = frappe.get_single('Stock Settings')",
+    "\tfrappe.db.commit()\n\treturn True",
+    "rows = frappe.get_all('Task', filters={'status': 'Open'})",
+    "\t\tfrappe.msgprint('Saved')"
+   ],
+   "quiet": [
+    "\t\tname = db.get_value('User', user, 'full_name')",
+    "\tdoc = get_doc('Sales Invoice', invoice_name)",
+    "if not has_permission('Item', 'write'):\n\treturn",
+    "\t\traise ValueError('Amount cannot be negative')",
+    "settings = get_single('Stock Settings')",
+    "\tdb.commit()\n\treturn True",
+    "rows = get_all('Task', filters={'status': 'Open'})",
+    "\t\tprint('Saved')"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "dense (code fragments?)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "card flags dense (25% of tokens reach 0.1 of max) and the gate-closed echo regime; top peaks 'rap' in frappe identifiers. Recorded to document density."
+}
