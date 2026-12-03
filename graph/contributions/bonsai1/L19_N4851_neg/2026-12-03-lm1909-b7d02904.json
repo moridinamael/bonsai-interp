@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-b7d02904",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N4851-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:06:53+00:00",
+ "recipe": {
+  "toolchain_commit": "79359547c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N4851_neg/2026-12-03-lm1909-b7d02904.tests.json"
+ },
+ "label": "polite question or hedge endings in Korean and Japanese (습니까, かもしれません), as opposed to plain polite statements",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N4851_neg/2026-12-03-lm1909-b7d02904.tests.json",
+   "prereg_commit": "79359547c",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.546,
+     "peak": "습니까"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.393,
+     "peak": "습니까"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.381,
+     "peak": "습니까"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.427,
+     "peak": "습니까"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.226,
+     "peak": "かもしれません"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.565,
+     "peak": "かもしれません"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.386,
+     "peak": "かもしれません"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.42,
+     "peak": "かもしれません"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.353,
+     "peak": "하겠습니다"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.148,
+     "peak": "겠습니다"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.065,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.179,
+     "peak": " 나"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.089,
+     "peak": "ます"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.245,
+     "peak": "帰"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.262,
+     "peak": "です"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.185,
+     "peak": "ります"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.406,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "79359547c",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Korean/Japanese question-hedge endings",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Pole is flagged broad (7%). Card: 습니까, かも, plus code string ends. Probe: 습니까 0.49-0.57, かもしれません 0.52, plain declaratives 합니다/ります 0.22-0.27.",
+ "selection": "random draw"
+}
