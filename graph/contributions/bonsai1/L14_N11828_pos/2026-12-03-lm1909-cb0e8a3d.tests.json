@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-cb0e8a3d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N11828+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:55:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N11828",
+   "pole": "+",
+   "label": "document boundary: the <|endoftext|> token at a document start; weaker on end-of-article and citation/copyright lines",
+   "fire": [
+    "The new ferry service starts in May and will run twice a day.Read Full Story",
+    "Smith J, Lee K. Sleep and memory in older adults.\nCitation: Smith J, Lee K (2019) PLoS One 14(3).",
+    "Photos of the coastline at dawn.\nCOPYRIGHT MARK HOLLIS 2016",
+    "Thanks for reading, and good luck with your exams, from Anna.\nMarch 3rd, 2014\nStudy tips",
+    "Garden fences need fresh stain every few years.<|endoftext|>Local runners raised money for the shelter.",
+    "Research output: Contribution to journal › Article › Peer-reviewed",
+    "The report was published by the city council.\nMLA citation. \"Annual Water Report.\" City of Dover, 2012.",
+    "A short guide to pruning roses ends here.<|endoftext|>Bus fares will rise next month."
+   ],
+   "quiet": [
+    "The new ferry service starts in May and will run twice a day from the harbor.",
+    "Smith and Lee studied sleep and memory in a group of older adults.",
+    "Photos of the coastline at dawn show the fog lifting over the rocks.",
+    "Thanks for reading, and good luck with your exams next week, Anna.",
+    "Garden fences need fresh stain every few years to stay weatherproof.",
+    "The research team published its findings in a peer-reviewed journal.",
+    "The report was published by the city council after a long review.",
+    "Pruning roses in late winter helps them flower well in summer."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "document boundary",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: every top-7 activation (45.25) is the <|endoftext|> token itself; next tier (~0.2 max) is end-of-article and citation lines. A probe showed the literal string '<|endoftext|>' in a sentence is not tokenized as the special token, so this test is expected to fail; recorded for honesty."
+}
