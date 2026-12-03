@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-03-lm1909-93ebe1ab",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N776-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:43:42+00:00",
+ "recipe": {
+  "toolchain_commit": "1d4b7e1ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N776_neg/2026-12-03-lm1909-93ebe1ab.tests.json"
+ },
+ "label": "a 'p' split off as the start of a word piece after a hyphen or prefix (pay-at-the-p|ump, non-p|asteurized, unp|rescribed)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N776_neg/2026-12-03-lm1909-93ebe1ab.tests.json",
+   "prereg_commit": "1d4b7e1ea",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.765,
+     "peak": "-p"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.327,
+     "peak": "-p"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.421,
+     "peak": " unp"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.034,
+     "peak": "ed"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.044,
+     "peak": " sells"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.019,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.032,
+     "peak": " electronics"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.014,
+     "peak": " semiconductor"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " car"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.191,
+     "peak": "P"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.099,
+     "peak": " shady"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.025,
+     "peak": " new"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.044,
+     "peak": " sells"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.048,
+     "peak": " discount"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " electronics"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " chip"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.617,
+    "median_fire": 0.039,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d4b7e1ea",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split-off 'p' start",
+ "unit_kind": "sparse feature",
+ "confidence": 0.35,
+ "notes": "card top: '-p', ' p', 'p', Korean 패, Japanese プ; Russian полуп|роводник",
+ "selection": "random draw"
+}
