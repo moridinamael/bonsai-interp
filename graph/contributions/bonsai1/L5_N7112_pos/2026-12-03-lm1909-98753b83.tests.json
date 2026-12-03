@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-98753b83",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N7112+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:56:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N7112",
+   "pole": "+",
+   "label": "dense: subword pieces of names and non-English words (e.g. 'ight' in Speight, Spanish word pieces)",
+   "fire": [
+    "The geologist Speight mapped the coastal rocks in 1915.",
+    "Jon Stewart opened the show with a joke about the weather.",
+    "El miércoles por la tarde fuimos al mercado central.",
+    "Siempre llegamos temprano a la estación de tren.",
+    "Elija las frutas más maduras para el postre.",
+    "The botanist Wainwright catalogued alpine flowers.",
+    "Mi abuela cocinaba empanadas todos los domingos.",
+    "The surveyor McKnight measured the old boundary stones."
+   ],
+   "quiet": [
+    "The geologist mapped the coastal rocks in the early spring.",
+    "The host opened the show with a joke about the weather.",
+    "On Wednesday afternoon we went to the central market.",
+    "We always arrive early at the train station.",
+    "Choose the ripest fruit for the dessert.",
+    "The botanist catalogued alpine flowers on the ridge.",
+    "My grandmother cooked pies every Sunday.",
+    "The surveyor measured the old boundary stones."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense name/foreign pieces",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags the pole dense (19% of tokens reach 0.1 of max) and gate-closed. Probe: names and Spanish words 0.14-0.46, but plain English 'The weather today' also 0.29. Expected to fail; recorded to document density."
+}

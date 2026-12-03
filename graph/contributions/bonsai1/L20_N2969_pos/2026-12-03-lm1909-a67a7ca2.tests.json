@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-a67a7ca2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N2969+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:56:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N2969",
+   "pole": "+",
+   "label": "an operator applied to a timestamp or current-time value in code (time.time() >, datetime.utcnow() -, WHERE time >=)",
+   "fire": [
+    "if time.time() - self.last_seen > self.ttl:\n    self.expire()",
+    "deadline = datetime.now() + timedelta(hours=2)",
+    "cutoff = datetime.utcnow() - timedelta(minutes=30)",
+    "while time.monotonic() < end_time:\n    poll()",
+    "elapsed = time.time() - start_time",
+    "rows = db.query(\"SELECT * FROM events WHERE created_at >= NOW() - INTERVAL '1 day'\")",
+    "if datetime.datetime.now() > self.expires_at:\n    return None",
+    "age = now - record.timestamp"
+   ],
+   "quiet": [
+    "if self.count - self.last_count > self.limit:\n    self.reset()",
+    "total = subtotal + shipping_fee",
+    "remaining = balance - withdrawal_amount",
+    "while queue.size() < max_size:\n    fill()",
+    "difference = high_score - low_score",
+    "rows = db.query(\"SELECT * FROM users WHERE age >= 18\")",
+    "if len(self.items) > self.capacity:\n    return None",
+    "gap = width - border.thickness"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "operators on timestamps in code",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Probe: 'utcnow() -' 0.25, 'time.time() >' 0.15, SQL time WHERE 0.08; the same operators on counts or prices near 0."
+}
