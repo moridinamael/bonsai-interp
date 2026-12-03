@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-d73cb390",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N1942+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N1942",
+   "pole": "+",
+   "label": "Python web-server code (WSGI, Flask, HTTP handlers), peaking on its import/from lines and WSGI mentions",
+   "fire": [
+    "import json\nfrom flask import Flask, jsonify\n\napp = Flask(__name__)\n\n@app.route('/api')",
+    "from werkzeug.wrappers import Request, Response\n\ndef application(environ, start_response):\n    request = Request(environ)",
+    "import tornado.web\nfrom tornado.httpserver import HTTPServer\n\nclass MainHandler(tornado.web.RequestHandler):",
+    "from django.http import HttpResponse\nfrom django.urls import path\n\ndef index(request):\n    return HttpResponse('ok')",
+    "    # Per the WSGI spec, environ['PATH_INFO'] may be empty\n    path = environ.get('PATH_INFO', '/')",
+    "import bottle\nfrom bottle import route, run, request\n\n@route('/hello')\ndef hello():",
+    "from aiohttp import web\n\nasync def handle(request):\n    return web.Response(text='hi')",
+    "from http.server import BaseHTTPRequestHandler, HTTPServer\n\nclass Handler(BaseHTTPRequestHandler):\n    def do_GET(self):"
+   ],
+   "quiet": [
+    "import math\nfrom collections import Counter\n\ncounts = Counter()\n\nfor word in words:",
+    "from itertools import chain\n\ndef flatten(lists):\n    return list(chain.from_iterable(lists))",
+    "import matplotlib.pyplot as plt\nfrom pandas import DataFrame\n\nclass Plotter(object):",
+    "from fractions import Fraction\nfrom decimal import Decimal\n\ndef half(x):\n    return Fraction(x, 2)",
+    "    # Per the spec, the matrix must be square\n    n = matrix.shape[0]",
+    "import random\nfrom random import choice, shuffle\n\ndef deal():\n    shuffle(deck)",
+    "from statistics import mean\n\ndef average(values):\n    return mean(values)",
+    "from pathlib import Path\nimport shutil\n\nclass Backup:\n    def copy(self):"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python web-app code",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' import'/'from' and ' W'(SGI) peaks in web-app files; logit promotes Flask, web, servlet, HTTP. Probe: flask imports 0.79, WSGI comment 0.74, numpy imports 0.13, English 'import' 0.00."
+}

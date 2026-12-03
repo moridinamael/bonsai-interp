@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-e5952265",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N7006-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N7006",
+   "pole": "-",
+   "label": "the class name right before '.__init__(self' in a Python superclass constructor call (e.g. 'Base' in 'Base.__init__(self)')",
+   "fire": [
+    "class Server(BaseServer):\n    def __init__(self, host, port):\n        BaseServer.__init__(self, host, port)\n        self.clients = []",
+    "class MyFrame(wx.Frame):\n    def __init__(self, parent):\n        wx.Frame.__init__(self, parent, title='Demo')\n        self.Show()",
+    "class Label(TixWidget):\n    def __init__(self, master=None, **kw):\n        TixWidget.__init__(self, master, 'label', **kw)\n        self.text = ''",
+    "class JsonHandler(LogHandler):\n    def __init__(self, path):\n        LogHandler.__init__(self)\n        self.path = path",
+    "class Dog(Animal):\n    def __init__(self, name):\n        Animal.__init__(self, name)\n        self.tricks = []",
+    "class Cache(DictMixin):\n    def __init__(self, size=10):\n        DictMixin.__init__(self)\n        self.size = size",
+    "class Panel(QtWidgets.QWidget):\n    def __init__(self, parent=None):\n        QtWidgets.QWidget.__init__(self, parent)\n        self.setup()",
+    "class Tool(CommandClass):\n    def __init__(self, plugin):\n        CommandClass.__init__(self, plugin)\n        self.active = False"
+   ],
+   "quiet": [
+    "class Server(BaseServer):\n    def __init__(self, host, port):\n        self.host = host\n        self.port = port",
+    "class MyFrame(wx.Frame):\n    def __init__(self, parent):\n        self.parent = parent\n        self.title = 'Demo'",
+    "class Label(TixWidget):\n    def configure(self, **kw):\n        self.options.update(kw)\n        self.text = ''",
+    "class JsonHandler(LogHandler):\n    def write(self, record):\n        self.stream.write(record)\n        self.count += 1",
+    "class Dog(Animal):\n    def speak(self):\n        print(self.name, 'says woof')\n        return True",
+    "class Cache(DictMixin):\n    def __init__(self, size=10):\n        self.store = {}\n        self.size = size",
+    "class Panel(QtWidgets.QWidget):\n    def resize(self, w, h):\n        self.width = w\n        self.height = h",
+    "class Tool(CommandClass):\n    def run(self, plugin):\n        result = plugin.execute()\n        return result"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "class name before .__init__",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: top examples are Converter/Base/Widget/Class tokens just before .__init__(self, ...), all inside def __init__."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-65674762",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N6132+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N6132",
+   "pole": "+",
+   "label": "descriptive words inside a Python method's docstring (what the method does or how it must be called)",
+   "fire": [
+    "    def connect(self):\n        \"\"\"Open the socket; this must be called before send.\"\"\"\n        self.sock = socket.socket()",
+    "    def update(self, delta):\n        \"\"\"\n        The main update method, to be overridden by subclasses.\n        \"\"\"\n        pass",
+    "    def close(self):\n        \"\"\"Release resources. Safe to call more than once.\"\"\"\n        self.handle = None",
+    "    def validate(self, data):\n        \"\"\"\n        Check the input and raise ValueError if it is invalid.\n        \"\"\"",
+    "    def reset(self):\n        \"\"\"This should only be called by the scheduler.\"\"\"\n        self.count = 0",
+    "    def render(self, ctx):\n        \"\"\"\n        Draw the widget. Subclasses need to implement this method.\n        \"\"\"",
+    "    def load(self, path):\n        \"\"\"Read the config file and store its values.\"\"\"\n        self.path = path",
+    "    def start(self):\n        \"\"\"\n        Start the worker thread; call stop() to end it.\n        \"\"\""
+   ],
+   "quiet": [
+    "You open the socket first; it must be done before you send anything.",
+    "The main update step is overridden by subclasses in the game engine.",
+    "Release the resources when you are done; it is safe to do this twice.",
+    "The form checks the input and shows an error if it is invalid.",
+    "This job should only be started by the scheduler at night.",
+    "Each widget is drawn by its own subclass in the toolkit.",
+    "The program reads the config file and stores its values.",
+    "Start the worker thread from the menu and press stop to end it."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "words in method docstrings",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' method', ' to', ' solve', blank lines in docstrings of def run/initialize/check. Probe: docstrings 0.65-0.74; the same words in prose 0.05."
+}
