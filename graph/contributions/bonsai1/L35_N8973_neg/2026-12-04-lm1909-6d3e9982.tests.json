@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-6d3e9982",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N8973-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:07:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N8973",
+   "pole": "-",
+   "label": "a rare CJK character that the tokenizer splits into byte pieces, inside Japanese or Korean text",
+   "fire": [
+    "昨日の夜は憂鬱な気分で眠れなかった。",
+    "庭の薔薇が今年もきれいに咲いた。",
+    "川で大きな鰻を釣ったと祖父が話していた。",
+    "動物園で麒麟の赤ちゃんが生まれたそうだ。",
+    "彼女は蝶の標本を集めるのが趣味だ。",
+    "古い神社の境内に大きな楠が立っている。",
+    "冬になると湖に白鳥と鷺が集まってくる。",
+    "この地方では昔から蕎麦の栽培が盛んだ。"
+   ],
+   "quiet": [
+    "昨日の夜は悲しい気分で眠れなかった。",
+    "庭の花が今年もきれいに咲いた。",
+    "川で大きな魚を釣ったと祖父が話していた。",
+    "動物園で象の赤ちゃんが生まれたそうだ。",
+    "彼女は古い切手を集めるのが趣味だ。",
+    "古い神社の中に大きな木が立っている。",
+    "冬になると湖に白い鳥が集まってくる。",
+    "この地方では昔から米の生産が盛んだ。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "byte-split rare kanji",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card: '�' byte pieces x31 of 32, in Japanese/Korean text. Probe: rare kanji (癒, 鶴) ~0.36-0.40, common-kanji/kana sentence 0.10. Near misses are Japanese sentences of common characters only."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-bfffdbad",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N8866-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:07:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N8866",
+   "pole": "-",
+   "label": "the indentation that opens the body of a Python while/if block (first line after the header)",
+   "fire": [
+    "def count_down(n):\n    steps = 0\n    while n > 0:\n        n -= 1\n        steps += 1\n    return steps",
+    "def find(items, target):\n    i = 0\n    while i < len(items):\n        if items[i] == target:\n            return i\n        i += 1\n    return -1",
+    "class Stack:\n    def pop(self):\n        if not self.items:\n            raise IndexError('empty')\n        return self.items.pop()",
+    "def drain(queue):\n    out = []\n    while queue:\n        item = queue.pop(0)\n        out.append(item)\n    return out",
+    "def walk(node):\n    depth = 0\n    while node.parent is not None:\n        node = node.parent\n        depth += 1\n    return depth",
+    "def clean(values):\n    for v in values:\n        if v is None:\n            continue\n        yield v",
+    "def read_digits(s, i):\n    start = i\n    while i < len(s) and s[i].isdigit():\n        i += 1\n    return s[start:i]",
+    "def halve(x):\n    count = 0\n    while x >= 2:\n        x /= 2\n        count += 1\n    return count"
+   ],
+   "quiet": [
+    "def count_down(n):\n    steps = 0\n    n -= 1\n    steps += 1\n    return steps",
+    "def find(items, target):\n    i = items.index(target)\n    print(i)\n    return i",
+    "class Stack:\n    def pop(self):\n        item = self.items[-1]\n        del self.items[-1]\n        return item",
+    "def drain(queue):\n    out = list(queue)\n    queue.clear()\n    return out",
+    "def walk(node):\n    depth = node.depth\n    parent = node.parent\n    return depth",
+    "def clean(values):\n    result = list(values)\n    result.sort()\n    return result",
+    "def read_digits(s, i):\n    start = i\n    end = i + 3\n    return s[start:end]",
+    "def halve(x):\n    count = 0\n    x = x / 2\n    count = count + 1\n    return count"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "while/if body indent",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: indentation tokens and ':\\n' right after a while/if header in Python. Probe: a short top-level while loop gave only 0.14, so fire items are nested inside functions as in the top examples. Near misses are the same code with the statements unconditional (no while/if header)."
+}
