@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-163c4495",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N10587+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T06:53:40+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N10587",
+   "pole": "+",
+   "label": "item coordinators ('and', ',', '&', '\",') linking parallel items inside multi-line bulleted lists, repeated parallel enumerations, or multi-line code tuples",
+   "fire": [
+    "Branch locations:\n- Seattle and Portland in the Pacific Northwest\n- Denver, Boulder and Colorado Springs in the Rockies\n- Austin and Dallas in Texas",
+    "Common allergy triggers:\n- Pollen and dust mites\n- Peanuts, shellfish and tree nuts\n- Pet dander and mold spores",
+    "Catalog sections:\n- Ceramic bowls, pitchers and mugs\n- Linen napkins, tablecloths and runners\n- Brass lamps and candlesticks",
+    "def parse_token(kind, tag):\n    if kind in (\"number\", \"string\", \"symbol\"):\n        return 1\n    if tag in (\"header\", \"footer\", \"sidebar\"):\n        return 2",
+    "Workshop schedule:\n- Morning: Dr. Morales, Prof. Lindqvist (geology)\n- Afternoon: Dr. Takahashi, Prof. Mensah (hydrology)",
+    "Packing checklist:\n- Wool socks and thermal gloves\n- Headlamp, compass and whistle\n- Tent pegs and guy lines",
+    "def validate(flag, ext):\n    if flag in ('verbose', 'debug', 'trace'):\n        log_all()\n    if ext in ('csv', 'tsv', 'json'):\n        load_table()",
+    "Field guides in the library:\n- Owls, Hawks & Falcons of North America\n- Frogs, Toads and Salamanders of the Midwest\n- Beetles and Butterflies of the Great Plains"
+   ],
+   "quiet": [
+    "Branch locations:\n- The Seattle office relocated near the ferry terminal.\n- The Denver office expanded its storage basement.\n- The Austin office added a rooftop terrace.",
+    "Common allergy triggers:\n- Seasonal pollen peaks during windy May afternoons.\n- Indoor dust accumulates inside older heating ducts.\n- Damp basements often harbor hidden mold growth.",
+    "Catalog sections:\n- Each ceramic bowl is glazed by hand in Vermont.\n- Every linen tablecloth ships in a reusable pouch.\n- Our brass lamp collection uses cloth-wrapped cords.",
+    "def parse_token(kind, tag):\n    if kind == \"number\":\n        return 1\n    if tag == \"header\":\n        return 2",
+    "Workshop schedule:\n- Morning: Dr. Morales will open the geology hall.\n- Afternoon: Dr. Takahashi will demonstrate stream gauging.",
+    "Packing checklist:\n- Keep spare wool socks sealed inside a dry bag.\n- Check the headlamp batteries before leaving camp.\n- Store tent pegs inside the outer side pocket.",
+    "def validate(flag, ext):\n    if flag == 'verbose':\n        log_all()\n    if ext == 'csv':\n        load_table()",
+    "Field guides in the library:\n- A revised guide to owls sits on the top shelf.\n- The illustrated atlas of frogs arrived last week.\n- Our pocket manual on beetles needs rebinding."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "coordinators inside multi-line lists",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Requires multi-line or repeated parallel list context (single-sentence lists score near zero in probes, whereas multi-line bulleted lists with paired items and multi-line code tuples score 0.24-0.85). Opposite - pole fires on sentence/line/entry boundaries."
+}

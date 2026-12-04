@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-87418cb3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N7168-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T07:13:19+00:00",
+ "recipe": {
+  "toolchain_commit": "c8add41bc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N7168_neg/2026-12-02-lm1909-87418cb3.tests.json"
+ },
+ "label": "the stem token of a Russian feminine (-а) singular noun immediately before its separate singular case-ending token (-а/-у/-ы/-ой/-е), contrasting with the + pole's Russian plural nouns",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N7168_neg/2026-12-02-lm1909-87418cb3.tests.json",
+   "prereg_commit": "c8add41bc",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.704,
+     "peak": " команд"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.618,
+     "peak": " программ"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.583,
+     "peak": " машин"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.333,
+     "peak": " картин"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.417,
+     "peak": " стран"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.679,
+     "peak": " таблиц"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.523,
+     "peak": " побед"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.296,
+     "peak": "ниц"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " отлич"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.192,
+     "peak": "м"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.105,
+     "peak": "од"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.022,
+     "peak": " бер"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.033,
+     "peak": " путешеств"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.083,
+     "peak": " глав"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.066,
+     "peak": "нов"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.031,
+     "peak": "ров"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.553,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8add41bc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Russian feminine singular noun stem",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "All top-24 card examples are Russian declension-1 feminine singular nouns tokenized as <stem> + <singular case ending> (e.g. школ-ы, платформ-у, проблем-а, страниц-у), while the + pole fires on Russian plural nouns (mostly genitive plural). Single-token feminine nouns do not fire because there is no stem-ending token boundary.",
+ "selection": "random draw"
+}
