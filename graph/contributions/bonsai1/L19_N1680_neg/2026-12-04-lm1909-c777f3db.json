@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-04-lm1909-c777f3db",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N1680-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:40:52+00:00",
+ "recipe": {
+  "toolchain_commit": "f4081bfdf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N1680_neg/2026-12-04-lm1909-c777f3db.tests.json"
+ },
+ "label": "the token ' years' directly after a numeral, as in '150 years ago'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N1680_neg/2026-12-04-lm1909-c777f3db.tests.json",
+   "prereg_commit": "f4081bfdf",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.173,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.124,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.019,
+     "peak": " quarry"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.035,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.33,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.061,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.046,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.241,
+     "peak": " years"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.02,
+     "peak": " centuries"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.045,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " quarry"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " generations"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.04,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " square"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " week"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.898,
+    "median_fire": 0.092,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f4081bfdf",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "years after a number",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "card: top examples sit on tokens right after numbers (years, list items); probe: '212 years ago' scored 0.43, other post-number tokens low",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " years"
+  ]
+ }
+}
