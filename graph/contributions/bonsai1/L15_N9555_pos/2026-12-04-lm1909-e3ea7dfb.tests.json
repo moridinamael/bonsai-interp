@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-04-lm1909-e3ea7dfb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N9555+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:28:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N9555",
+   "pole": "+",
+   "label": "tokens inside identifiers, paths and keyword arguments in configuration-style code",
+   "fire": [
+    "    disk = Disk(path='/var/lib/images/root.qcow2', size_gb=40, bus='virtio')",
+    "        ips = findall(node, 'addresses/private/ip', self.NAMESPACE)",
+    "    flavor = Flavor(memory_mb=4096, vcpus=2, root_gb=80, swap=512)",
+    "            # walk experimenter->project->dataset->image links",
+    "    * :meth:`render_path`\n    * :meth:`render_text`\n    * :meth:`get_bbox`",
+    "                    'tgt.orbit.timeToAp',   # Target time to apoapsis",
+    "    target = \"<target dev='vdb' bus='virtio'/>\"",
+    "        cfg.set('network', 'interface', 'eth0')"
+   ],
+   "quiet": [
+    "The disk image lives in the images folder, is forty gigabytes, and uses the virtio bus.",
+    "The code looks up the private addresses of each node in the XML document.",
+    "This flavor has four gigabytes of memory, two virtual processors and an eighty gigabyte root disk.",
+    "The script walks from each experimenter through projects and datasets down to images.",
+    "The renderer has methods for drawing paths, drawing text and measuring bounding boxes.",
+    "The program also tracks how long it will take the target to reach apoapsis.",
+    "The second disk is attached to the virtual machine through the virtio bus.",
+    "The configuration sets the network interface to the first ethernet card."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "inside code identifiers",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Broad, gate-closed regime dominates (78% echo); top examples are scattered pieces of code (paths, '=', '->', parts of names). Low confidence; near misses describe the same code in prose."
+}

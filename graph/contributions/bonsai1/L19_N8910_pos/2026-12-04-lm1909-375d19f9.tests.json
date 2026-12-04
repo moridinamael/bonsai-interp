@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-04-lm1909-375d19f9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N8910+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:28:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N8910",
+   "pole": "+",
+   "label": "line break after a Python statement that ends in a bare name (x = stdin / import conf), as opposed to one ending in ')'",
+   "fire": [
+    "def main(args):\n    reader = args.reader\n    writer = args.writer\n    logger = args.logger\n    run(reader, writer)",
+    "import os\nimport sys\nimport json\nimport shutil\n\nprint(os.getcwd())",
+    "class Config(object):\n    def __init__(self, opts):\n        self.host = opts.host\n        self.port = opts.port\n        self.user = opts.user",
+    "from app import models\nfrom app import views\nfrom app import forms\n\nregistry = models.registry\ncache = views.cache\n",
+    "def handler(event):\n    body = event.body\n    headers = event.headers\n    method = event.method\n    return dispatch(method, body)",
+    "settings = conf.settings\ndb = settings.database\nqueue = settings.queue\nmailer = settings.mailer\nstart_server(db)",
+    "    def reset(self):\n        self.count = initial_count\n        self.total = initial_total\n        self.items = empty_list\n        self.save()",
+    "import numpy\nimport pandas\nimport scipy\n\ndata = pandas.DataFrame\nmatrix = numpy.ndarray\n"
+   ],
+   "quiet": [
+    "def main(args):\n    reader = open_reader(args)\n    writer = open_writer(args)\n    logger = get_logger(args)\n    run(reader, writer)",
+    "print(os.getcwd())\nprint(sys.argv)\nprint(json.dumps(data))\nshutil.copy(src, dst)\n",
+    "class Config(object):\n    def __init__(self, opts):\n        self.host = str(opts.host)\n        self.port = int(opts.port)\n        self.user = str(opts.user)",
+    "models.register(User)\nviews.register(Home)\nforms.register(Login)\n\nregistry.load()\ncache.clear()",
+    "def handler(event):\n    body = parse(event.body)\n    headers = dict(event.headers)\n    method = upper(event.method)\n    return dispatch(method, body)",
+    "settings = load_settings()\ndb = connect(settings)\nqueue = make_queue(settings)\nmailer = Mailer(settings)\nstart_server(db)",
+    "    def reset(self):\n        self.count = int(0)\n        self.total = float(0)\n        self.items = list()\n        self.save()",
+    "data = pandas.read_csv(path)\nmatrix = numpy.zeros((3, 3))\nresult = scipy.linalg.inv(matrix)\nprint(result)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "newline after bare-name line",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "+ pole peaks on '\\n' after lines ending with an identifier (assignments, imports); the - pole peaks on ')\\n'. Near misses are code whose lines end in calls."
+}

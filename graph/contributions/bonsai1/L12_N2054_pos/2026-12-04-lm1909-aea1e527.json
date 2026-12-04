@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-04-lm1909-aea1e527",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N2054+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:41:27+00:00",
+ "recipe": {
+  "toolchain_commit": "dc70d0b5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N2054_pos/2026-12-04-lm1909-aea1e527.tests.json"
+ },
+ "label": "characters inside random-looking encoded strings (base64, hex escapes, long ID numbers)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N2054_pos/2026-12-04-lm1909-aea1e527.tests.json",
+   "prereg_commit": "dc70d0b5f",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.19,
+     "peak": "N"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.177,
+     "peak": "e"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.065,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.035,
+     "peak": "F"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.098,
+     "peak": "w"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.02,
+     "peak": " commit"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.05,
+     "peak": "R"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.032,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.019,
+     "peak": " config"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.095,
+     "peak": " payload"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": " filed"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.02,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " latest"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": " cookie"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.026,
+     "peak": " update"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.82,
+    "median_fire": 0.058,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dc70d0b5f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "inside encoded strings",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Broad pole; top examples are mostly single characters/digits inside base64, hex escapes, patent numbers and year ranges, plus a few unrelated words. Low confidence.",
+ "selection": "random draw"
+}
