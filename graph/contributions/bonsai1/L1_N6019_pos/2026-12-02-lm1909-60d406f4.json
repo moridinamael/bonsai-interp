@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-60d406f4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N6019+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:03:47+00:00",
+ "recipe": {
+  "toolchain_commit": "80cedac1d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N6019_pos/2026-12-02-lm1909-60d406f4.tests.json"
+ },
+ "label": "a newline immediately following a standalone unpunctuated Title-Case section heading, rather than after a punctuated prose sentence, blank line, bullet list, or code line",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N6019_pos/2026-12-02-lm1909-60d406f4.tests.json",
+   "prereg_commit": "80cedac1d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.637,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.639,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.697,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.769,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.685,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.757,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.67,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.559,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.169,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.123,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.09,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.139,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.227,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.036,
+     "peak": "):\n"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.101,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.123,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.677,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "80cedac1d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "newline after section heading",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "All 32 top peaks in the scan are '\\n' in the -x- echo regime (100%). Probing confirmed Title-Case headings followed by '\\n' score 0.53-0.89 while newlines after punctuated prose sentences, blank lines, bullet lists, and code lines stay around 0.07-0.17.",
+ "selection": "random draw"
+}
