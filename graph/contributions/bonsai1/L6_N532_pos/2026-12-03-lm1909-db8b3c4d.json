@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-db8b3c4d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N532+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:01:16+00:00",
+ "recipe": {
+  "toolchain_commit": "66a9c2c09",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N532_pos/2026-12-03-lm1909-db8b3c4d.tests.json"
+ },
+ "label": "the continuation piece of a rarer word split into sub-word tokens in news or essay prose (implac|ably, cr|anking, l|apped)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N532_pos/2026-12-03-lm1909-db8b3c4d.tests.json",
+   "prereg_commit": "66a9c2c09",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.073,
+     "peak": "ably"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.533,
+     "peak": " cr"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.6,
+     "peak": "apped"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.309,
+     "peak": "ines"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.918,
+     "peak": "ably"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.306,
+     "peak": "anking"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.85,
+     "peak": "apped"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.241,
+     "peak": "ined"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " strongly"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.02,
+     "peak": "Re"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": " muddy"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.032,
+     "peak": "s"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.067,
+     "peak": " firmly"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": " making"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.045,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.567,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "66a9c2c09",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split-word continuation",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "card: weak pole (max 3.7) with peaks on word pieces (ably, anking, ines, apped, w|ounding); probe: implacably 0.96, cranking 0.70, lapped 0.60, 'firmly' 0.10. Near misses swap in common single-token synonyms.",
+ "selection": "random draw"
+}

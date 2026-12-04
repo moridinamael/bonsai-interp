@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-a5cbe1e6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N3772+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:01:06+00:00",
+ "recipe": {
+  "toolchain_commit": "66a9c2c09",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N3772_pos/2026-12-03-lm1909-a5cbe1e6.tests.json"
+ },
+ "label": "dense: weakly on for most text; best guess, file-format and markup names such as 'latex', '.tex', '.txt'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N3772_pos/2026-12-03-lm1909-a5cbe1e6.tests.json",
+   "prereg_commit": "66a9c2c09",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 7,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.653,
+     "peak": " LaTeX"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.604,
+     "peak": ".tex"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.001,
+     "peak": " latex"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.707,
+     "peak": "txt"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.0,
+     "peak": " LaTeX"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.987,
+     "peak": ".tex"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.759,
+     "peak": "tex"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.87,
+     "peak": " LaTeX"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.479,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.216,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.531,
+     "peak": "paper"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.512,
+     "peak": " folder"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.434,
+     "peak": " English"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.525,
+     "peak": " Manual"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.373,
+     "peak": " editor"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.333,
+     "peak": " draft"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.815,
+    "near_misses_at_0.3": 7
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "66a9c2c09",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense (file formats?)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "card flags dense (45% of tokens reach 0.1 of max) and the gate-closed echo regime; top peaks latex/.tex/.txt in config code. Test recorded to document density, not expected to hold.",
+ "selection": "random draw"
+}
