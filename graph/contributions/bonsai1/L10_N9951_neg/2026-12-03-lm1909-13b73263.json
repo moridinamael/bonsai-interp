@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-13b73263",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N9951-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T16:18:09+00:00",
+ "recipe": {
+  "toolchain_commit": "ba310965e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N9951_neg/2026-12-03-lm1909-13b73263.tests.json"
+ },
+ "label": "smoking context: smoke, non-smoking, smoke-free, second-hand smoke",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N9951_neg/2026-12-03-lm1909-13b73263.tests.json",
+   "prereg_commit": "ba310965e",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.534,
+     "peak": " smoking"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.461,
+     "peak": " smoke"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.459,
+     "peak": "oking"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.44,
+     "peak": " smoke"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.289,
+     "peak": " cigarettes"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.585,
+     "peak": "oking"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.439,
+     "peak": " smoke"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.262,
+     "peak": " smokers"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.104,
+     "peak": " inside"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": " exposed"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.001,
+     "peak": " table"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " all"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.057,
+     "peak": " twenty"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.093,
+     "peak": "ets"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": "ed"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.173,
+     "peak": "otine"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.45,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ba310965e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "smoking",
+ "unit_kind": "sparse feature",
+ "confidence": 0.75,
+ "notes": "Card: second-hand smoke, курение, smoke-free, Nichtraucher, non-smoking; logit effect suppresses cigarette/smoke. Probe: 0.4-0.6 on smoking phrases, 'Second-hand cars' 0.15. Last near miss keeps 'Nicotine patches' as a stress test.",
+ "selection": "random draw"
+}

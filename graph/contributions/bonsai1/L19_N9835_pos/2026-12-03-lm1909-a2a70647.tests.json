@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-a2a70647",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N9835+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:09:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N9835",
+   "pole": "+",
+   "label": "line break after a comma or bracket inside an open call/list in code, before an aligned continuation line",
+   "fire": [
+    "    model = fit_model(train_x, train_y, epochs=10, batch_size=32,\n                      verbose=False, seed=0)",
+    "    params = dict({\"name\": self.title,\n                   \"limit\": self.page_size,\n                   \"sort\": \"asc\"})",
+    "    names = [' '.join([first] + rest)\n             for first, rest in people.items()]",
+    "    grid = np.array([[\"north\", \"south\"],\n                     [\"east\", \"west\"]])",
+    "    done = [job.stop() for job in jobs\n            if job.finished]",
+    "    out = transform(source, target=None, scale=None,\n                    mode='fast', n_jobs=2)",
+    "    rows = (record['fields']['names']\n            .items())",
+    "    cfg = Config(host=self.host,\n                 port=self.port)"
+   ],
+   "quiet": [
+    "    model = fit_model(train_x, train_y, epochs=10, batch_size=32)\n    model.save()",
+    "    params = dict({\"name\": self.title})\n    return params",
+    "    names = [' '.join([first] + rest) for first, rest in people.items()]",
+    "    grid = np.array([[\"north\", \"south\"], [\"east\", \"west\"]])",
+    "    done = [job.stop() for job in jobs if job.finished]",
+    "    out = transform(source, target=None, scale=None)\n    return out",
+    "    rows = record['fields']['names'].items()",
+    "    cfg = Config(host=self.host, port=self.port)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code continuation newline",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: peaks ',\\n' x12, \"',\\n\" x5 in hanging-indent Python. Probe on similar snippets stayed under 0.08, so this test will probably fail; recorded anyway."
+}
