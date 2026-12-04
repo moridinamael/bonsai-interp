@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-529867d8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N8097-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:07:37+00:00",
+ "recipe": {
+  "toolchain_commit": "bbc935bf5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N8097_neg/2026-12-04-lm1909-529867d8.tests.json"
+ },
+ "label": "text about mitosis and cell division (spindle, chromatids, mitotic proteins): fires on the words inside such passages",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N8097_neg/2026-12-04-lm1909-529867d8.tests.json",
+   "prereg_commit": "bbc935bf5",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.91,
+     "peak": " each"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.473,
+     "peak": " metaph"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.128,
+     "peak": " during"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.494,
+     "peak": " sister"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.628,
+     "peak": " cause"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.848,
+     "peak": "otic"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.255,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.042,
+     "peak": " micro"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.0,
+     "peak": "ogen"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": "Kin"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": "Stat"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.0,
+     "peak": "Aqu"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " end"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " most"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.0,
+     "peak": " amino"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": " org"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.738,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "bbc935bf5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "mitosis / cell-division context",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: mitotic proteins, cohesin, spindle, microtubules; peaks on function words ('including', 'of', 'the') inside division passages. Probe: mitosis/spindle sentences 0.43-0.76, matched non-biology sentence 0.001. Near misses are other cell biology without division.",
+ "selection": "random draw"
+}

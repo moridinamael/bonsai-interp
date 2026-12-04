@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-1a97c8ba",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N6946+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:07:54+00:00",
+ "recipe": {
+  "toolchain_commit": "bbc935bf5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N6946_pos/2026-12-04-lm1909-1a97c8ba.tests.json"
+ },
+ "label": "the Chinese word 运动 (sport, exercise, movement); broad low-level pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N6946_pos/2026-12-04-lm1909-1a97c8ba.tests.json",
+   "prereg_commit": "bbc935bf5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.936,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.62,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.697,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.945,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.601,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.898,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.903,
+     "peak": "运动"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.76,
+     "peak": "运动"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.105,
+     "peak": "早上"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.122,
+     "peak": "多吃"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.09,
+     "peak": "小时"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.059,
+     "peak": "爱好"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.24,
+     "peak": "上了"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.147,
+     "peak": "睡眠"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.178,
+     "peak": "历史"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.348,
+     "peak": "项目"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.829,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "bbc935bf5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Chinese 运动",
+ "unit_kind": "dense / positional",
+ "confidence": 0.4,
+ "notes": "Card flags the pole broad (2.5% of tokens reach 0.1 of max, max 0.44). Top token 运动 (x9), also Arabic ى. Probe: 运动 0.93/0.76 vs 比赛 0.11. Test of the top token; may fail on density.",
+ "selection": "random draw"
+}
