@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-c2aa886a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N5775-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:34:30+00:00",
+ "recipe": {
+  "toolchain_commit": "9b51c8c74",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N5775_neg/2026-12-02-lm1909-c2aa886a.tests.json"
+ },
+ "label": "Structured delimiter, label, or operator token immediately preceding a space and a numeral (US state before ZIP code, Bible book before chapter:verse, arithmetic division '/', numeric ranges '–'/'through', and comma-separated number sequences); opposite pole fires on 'A.D.' and 'pp.'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N5775_neg/2026-12-02-lm1909-c2aa886a.tests.json",
+   "prereg_commit": "9b51c8c74",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.512,
+     "peak": " MA"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.859,
+     "peak": " MD"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.522,
+     "peak": "ans"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.26,
+     "peak": "alm"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.48,
+     "peak": " /"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.441,
+     "peak": " –"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.197,
+     "peak": " through"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.379,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.052,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.09,
+     "peak": " MD"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.04,
+     "peak": "In"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.102,
+     "peak": "In"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " across"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.071,
+     "peak": " July"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.066,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.461,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9b51c8c74",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "delimiter before spaced numeral",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Card top-16 is 100% structured tokens right before a space and digits (Boston, MA 02111; Romans 12:1; res / 2; 618 – 907; 1, 2, 3; 7 through 10). Opposite + pole is already held for reference abbreviations 'A.D.' and 'pp.'. Probes scored 0.393-0.662 across all five structured patterns vs 0.008-0.102 without the following numeral or on 'A.D.' and plain prose numbers.",
+ "selection": "random draw"
+}

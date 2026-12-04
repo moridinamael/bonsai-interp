@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-76edda85",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6650+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:34:44+00:00",
+ "recipe": {
+  "toolchain_commit": "9b51c8c74",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N6650_pos/2026-12-02-lm1909-76edda85.tests.json"
+ },
+ "label": "Sparse Layer-7 bigram detector firing on the second token of specific memorized multi-word terms: named historical/legal doctrines ('Monroe Doctrine', 'Truman Doctrine', 'Castle Doctrine'), international diplomatic protocols ('Montreal Protocol', 'Geneva Protocol'), swimming/length courses ('Short Course', 'Long Course'), and fixed compounds ('short-channel', 'longline')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N6650_pos/2026-12-02-lm1909-76edda85.tests.json",
+   "prereg_commit": "9b51c8c74",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.868,
+     "peak": " Protocol"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.681,
+     "peak": " Doctrine"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.385,
+     "peak": " Doctrine"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.502,
+     "peak": " Doctrine"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.354,
+     "peak": " Protocol"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.148,
+     "peak": " Course"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.892,
+     "peak": " Course"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.442,
+     "peak": "line"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " architects"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.07,
+     "peak": " protocol"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": "keepers"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": "Fire"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.126,
+     "peak": " sh"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " announcements"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.085,
+     "peak": "-distance"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " commission"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.592,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9b51c8c74",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "memorized Doctrine/Protocol/Course bigrams",
+ "unit_kind": "sparse feature",
+ "confidence": 0.85,
+ "notes": "Ultra-sparse pole (0.002% >0.3 max). Probes confirmed strong activation on 'Short Course' (0.981), 'Long Course' (0.912), 'Montreal Protocol' (0.857), 'Monroe Doctrine' (0.715), 'longline' (0.620), 'short-channel' (0.521), 'Castle Doctrine' (0.471), 'Truman Doctrine' (0.426), and 'Geneva Protocol' (0.397), while generic uses ('golf course', 'obstacle course', 'Internet Protocol', 'clinical protocol', 'foreign policy doctrine', 'short-term', 'long-distance') scored 0.007-0.067.",
+ "selection": "random draw"
+}

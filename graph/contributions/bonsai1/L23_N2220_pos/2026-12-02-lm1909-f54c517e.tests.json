@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-f54c517e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N2220+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:05:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N2220",
+   "pole": "+",
+   "label": "Space-prefixed incomplete UTF-8 byte tokens (e.g. b' \\xeb', b' \\xec', b' \\xed', decoded as ' \\ufffd') starting byte-split Korean Hangul words in Korean prose; quiet on Korean prose using only whole-token Hangul words",
+   "fire": [
+    "농부는 밭에서 흙을 파내며 감자를 수확했다.",
+    "무대 위에서 무용수들이 춤을 추며 박수를 받았다.",
+    "작가는 붓을 들어 화선지에 산수화를 그렸다.",
+    "목수는 톱으로 두꺼운 소나무 판자를 잘랐다.",
+    "할머니는 시장에서 콩을 사다가 두부를 만들었다.",
+    "선원들은 항구에 닻을 내리고 휴식을 취했다.",
+    "선수는 이마의 땀을 닦으며 결승선을 통과했다.",
+    "명절 아침에 가족들이 떡을 나누어 먹었다."
+   ],
+   "quiet": [
+    "새로운 시스템은 모든 데이터를 자동으로 안전하게 관리한다.",
+    "이번 회의에서는 다음 주에 진행할 주요 계획을 결정했다.",
+    "학생들은 도서관에서 여러 가지 책을 보며 열심히 공부했다.",
+    "우리 회사는 이번 분기에 새로운 서비스를 시장에 선보였다.",
+    "많은 여행객들이 여름 방학 기간에 바다로 이동하고 있다.",
+    "연구팀은 오랜 기간에 걸쳐 중요한 자료를 모두 정리했다.",
+    "선생님은 아이들에게 재미있는 이야기를 차분하게 들려주었다.",
+    "위원회는 이번 정책의 효과를 다시 한번 정확하게 확인했다."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "byte-split space+Hangul tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Card top-32 peaks 32/32 on ' \\ufffd' inside Korean prose. Tokenizer inspection showed these are BPE merges of leading space + incomplete UTF-8 lead bytes (0xEB, 0xEC, 0xED). Probes scored 0.365-0.637 on byte-split Korean words vs 0.138-0.175 on unspaced or whole-token Korean and 0.005 on byte-split Chinese. All 8 quiet sentences were tokenizer-verified to contain zero byte-split tokens."
+}

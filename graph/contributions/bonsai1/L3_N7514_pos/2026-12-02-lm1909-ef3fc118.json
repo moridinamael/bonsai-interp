@@ -1,0 +1,161 @@
+{
+ "id": "2026-12-02-lm1909-ef3fc118",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N7514+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:34:47+00:00",
+ "recipe": {
+  "toolchain_commit": "9b51c8c74",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N7514_pos/2026-12-02-lm1909-ef3fc118.tests.json"
+ },
+ "label": "Double-underscore tokens (' __', '__', '.__', \" '__\") in Python dunder identifiers, C compiler keywords, Markdown bold syntax, and prose; opposite pole fires on single-underscore tokens",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N7514_pos/2026-12-02-lm1909-ef3fc118.tests.json",
+   "prereg_commit": "9b51c8c74",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.587,
+     "peak": ".__"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.757,
+     "peak": ".__"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.361,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.647,
+     "peak": ".__"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.512,
+     "peak": " '__"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.344,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.417,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.495,
+     "peak": " __"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " caches"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": "Override"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": " module"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " modules"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " C"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " book"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " book"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.504,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9b51c8c74",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "double-underscore tokens ('__')",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "All 32/32 top card peaks are double-underscore tokens (' __' x22, '__' x5, '.__' x4, \" '__\" x1); opposite - pole is single-underscore tokens (' _' x21, '._' x7). Probes fired cleanly across Python, C, Markdown, and prose (0.258-0.648) while single-underscore near misses scored 0.001-0.006.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " __",
+   "__",
+   ".__",
+   " '__"
+  ]
+ }
+}

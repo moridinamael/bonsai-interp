@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-f54c517e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N2220+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:34:57+00:00",
+ "recipe": {
+  "toolchain_commit": "9b51c8c74",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N2220_pos/2026-12-02-lm1909-f54c517e.tests.json"
+ },
+ "label": "Space-prefixed incomplete UTF-8 byte tokens (e.g. b' \\xeb', b' \\xec', b' \\xed', decoded as ' \\ufffd') starting byte-split Korean Hangul words in Korean prose; quiet on Korean prose using only whole-token Hangul words",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N2220_pos/2026-12-02-lm1909-f54c517e.tests.json",
+   "prereg_commit": "9b51c8c74",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.596,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.242,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.155,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.491,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.48,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.601,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.605,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.678,
+     "peak": " �"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.033,
+     "peak": "새"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.08,
+     "peak": "이"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.106,
+     "peak": " 공"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.095,
+     "peak": "우"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.12,
+     "peak": " 바"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.038,
+     "peak": " 오"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.045,
+     "peak": "선"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": "를"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.543,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9b51c8c74",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "byte-split space+Hangul tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Card top-32 peaks 32/32 on ' \\ufffd' inside Korean prose. Tokenizer inspection showed these are BPE merges of leading space + incomplete UTF-8 lead bytes (0xEB, 0xEC, 0xED). Probes scored 0.365-0.637 on byte-split Korean words vs 0.138-0.175 on unspaced or whole-token Korean and 0.005 on byte-split Chinese. All 8 quiet sentences were tokenizer-verified to contain zero byte-split tokens.",
+ "selection": "random draw"
+}

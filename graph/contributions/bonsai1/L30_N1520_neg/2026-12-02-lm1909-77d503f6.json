@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-77d503f6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N1520-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:34:23+00:00",
+ "recipe": {
+  "toolchain_commit": "9b51c8c74",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N1520_neg/2026-12-02-lm1909-77d503f6.tests.json"
+ },
+ "label": "Token immediately preceding and predicting a physical jumping or leaping word ('jump', 'jumps', 'leap', 'leaping', 'bound'); opposite pole suppresses jump tokens in favor of standing, walking, and maintaining balance",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N1520_neg/2026-12-02-lm1909-77d503f6.tests.json",
+   "prereg_commit": "9b51c8c74",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.759,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.576,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.597,
+     "peak": " vertical"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.019,
+     "peak": " single"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.646,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.377,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.696,
+     "peak": " double"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.178,
+     "peak": " water"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.069,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.173,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.107,
+     "peak": " fre"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " walking"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " single"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " divers"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.039,
+     "peak": " practiced"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.621,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9b51c8c74",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "predicting jump/leap tokens",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Huge corpus max (340.0) and direct logit effect directly promotes ' jump', ' jumps', ' jumping', ' leap', ' Jump', ' jumped', ' leaps', ' hops'. Probes reached 1.144 ('kangaroo to leap'), 0.752 ('single effortless leap'), 0.683 ('vertical jump'), and 0.577 ('long jump and triple jump'), while walking/standing/balancing/swimming stayed 0.001-0.072.",
+ "selection": "random draw"
+}
