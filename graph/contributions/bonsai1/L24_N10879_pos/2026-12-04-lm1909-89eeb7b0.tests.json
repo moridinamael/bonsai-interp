@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-89eeb7b0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N10879+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:30:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N10879",
+   "pole": "+",
+   "label": "'(self' and format-spec pieces in Python code (def method(self, …), f\"{n:d}\")",
+   "fire": [
+    "class Parser:\n    def parse_header(self, line):\n        return line.split()",
+    "class Engine:\n    def start_motor(self, speed):\n        self.speed = speed",
+    "    fmt = f\"{width:d}x{height:d}\"",
+    "class Game:\n    def find_queen(self, color):\n        \"\"\"Finds the queen.\"\"\"",
+    "    label = f\"{index:d}: {name}\"",
+    "class Cache:\n    def get_item(self, key):\n        return self.data[key]",
+    "    header = f\"{size:d}{self.typecode}\"",
+    "class Robot:\n    def move_arm(self, angle):\n        pass"
+   ],
+   "quiet": [
+    "def parse_header(line):\n    return line.split()",
+    "def start_motor(speed):\n    return speed",
+    "    fmt = str(width) + 'x' + str(height)",
+    "def find_queen(board, color):\n    \"\"\"Finds the queen.\"\"\"",
+    "    label = str(index) + ': ' + name",
+    "def get_item(data, key):\n    return data[key]",
+    "    header = str(size) + typecode",
+    "def move_arm(robot, angle):\n    pass"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python (self / :d",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "card: no dominant token; top examples mix '(self' in a def, a quote in '%sid', Arabic 'تها', ' trials', ':d', 'ystals'. Probe of '(self' and ':d' gave at most 0.05, so this is a recorded best guess that will very likely fail."
+}
