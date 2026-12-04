@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-c46df055",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N8636+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:14:13+00:00",
+ "recipe": {
+  "toolchain_commit": "6c6803d73",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N8636_pos/2026-12-04-lm1909-c46df055.tests.json"
+ },
+ "label": "'shall' in rule or regulation text, strongest in prohibitions ('No person shall ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N8636_pos/2026-12-04-lm1909-c46df055.tests.json",
+   "prereg_commit": "6c6803d73",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.022,
+     "peak": " area"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.766,
+     "peak": " shall"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.022,
+     "peak": " lease"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.613,
+     "peak": " shall"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.299,
+     "peak": " shall"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.375,
+     "peak": " shall"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.203,
+     "peak": " shall"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.206,
+     "peak": " shall"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.029,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.078,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.032,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " suppliers"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": " signing"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " describes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.049,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.022,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.828,
+    "median_fire": 0.253,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6c6803d73",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "regulatory 'shall'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card top: 'No amateur station shall transmit' 10.1, then sentence-final periods in formal normative text. Probe: 'No licensee shall' 0.80, 'Members shall pay' 0.21, 'must submit' 0.02, casual 'will' ~0.02-0.05. Near misses keep the rule but use another modal.",
+ "selection": "random draw"
+}
