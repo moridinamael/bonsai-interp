@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-910d8efa",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N11754+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:30:11+00:00",
+ "recipe": {
+  "toolchain_commit": "242fc5293",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N11754_pos/2026-12-02-lm1909-910d8efa.tests.json"
+ },
+ "label": "Single-letter word-initial subword splits ('-s', ' s', ' j', ' J', ' l') and tight noun-compound cues right before specific word completions (e.g. 'one-s|entence', 'one-s|yllable', 's|iren', 'j|amb', 'j|igsaw', 'j|ingle', 'l|unge', 'Halloween |sticker'), contrasting with unsplit words and - pole 's'-splits like 'unsaved'/'re-saved'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N11754_pos/2026-12-02-lm1909-910d8efa.tests.json",
+   "prereg_commit": "242fc5293",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.633,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.842,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.827,
+     "peak": " s"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.502,
+     "peak": " j"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.365,
+     "peak": " j"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.622,
+     "peak": " j"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.422,
+     "peak": " l"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.414,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.144,
+     "peak": " brief"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.057,
+     "peak": " printed"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.214,
+     "peak": " distant"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.032,
+     "peak": " one"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": " reboot"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.15,
+     "peak": " shipping"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " grocery"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.037,
+     "peak": " jag"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.562,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "242fc5293",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split s/j/l word-completion cues",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Penultimate layer L34 pole. Probing showed single-letter splits ('one-s|entence' 0.81, 'one-s|yllable' 0.82, 's|iren' 0.53-0.72, 'j|amb' 0.52-0.90, 'j|igsaw' 0.48, 'j|ingle' 0.50-0.69, 'l|unge' 0.29, 's|iphon' 0.27) and tight compounds ('Halloween |sticker' 0.68, 'birthday |sticker' 0.41, 'side |scoop' 0.39) fired strongly, while unsplit words ('one-stop', 'jagged', 'sieve', 'solder') and - pole splits ('uns|aved', 're-s|aved', 'Money-S|aving') scored 0.00-0.09. Verified tokenization on CPU.",
+ "selection": "random draw"
+}

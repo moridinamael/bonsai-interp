@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-4fcd6e83",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N9734+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:29:46+00:00",
+ "recipe": {
+  "toolchain_commit": "242fc5293",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N9734_pos/2026-12-02-lm1909-4fcd6e83.tests.json"
+ },
+ "label": "Direct first- or second-person address ('we', 'you', 'I') in spoken dialogue, interviews, rhetorical questions, or user-facing notices, contrasting with third-person reported speech on the - pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N9734_pos/2026-12-02-lm1909-4fcd6e83.tests.json",
+   "prereg_commit": "242fc5293",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.579,
+     "peak": " especially"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.355,
+     "peak": " we"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.508,
+     "peak": " we"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.332,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.912,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.351,
+     "peak": " we"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.37,
+     "peak": " we"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.301,
+     "peak": " any"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.156,
+     "peak": " winter"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.14,
+     "peak": "Right"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.098,
+     "peak": " stated"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.067,
+     "peak": " recalled"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.265,
+     "peak": " yet"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.054,
+     "peak": " reporter"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.028,
+     "peak": " rise"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.043,
+     "peak": " harbor"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.362,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "242fc5293",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "direct 1st/2nd-person spoken address",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Card flags broad (1.1%, max 7.59), peaking on ' we'/' you'/' I'/'你' in direct dialogue/interviews/notices; - pole shows third-person reported speech ('I said to Paola', 'She also said that...'). Probing separated direct 1st/2nd-person address (0.33-0.86) cleanly from 3rd-person reported speech and neutral prose (0.04-0.11).",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-7a4a5471",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N10328-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:29:42+00:00",
+ "recipe": {
+  "toolchain_commit": "242fc5293",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N10328_neg/2026-12-02-lm1909-7a4a5471.tests.json"
+ },
+ "label": "Eager whole-file or whole-stream reading in Python via .read() or .readlines() (reading all contents into memory at once), contrasting with lazy iteration, generators, and streaming on the + pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N10328_neg/2026-12-02-lm1909-7a4a5471.tests.json",
+   "prereg_commit": "242fc5293",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.884,
+     "peak": ".read"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.019,
+     "peak": ".read"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.447,
+     "peak": ".read"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.503,
+     "peak": ".read"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.386,
+     "peak": "()\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.774,
+     "peak": ".read"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.474,
+     "peak": "read"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.423,
+     "peak": ".read"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.274,
+     "peak": "(filepath"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.058,
+     "peak": "split"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.162,
+     "peak": ".strip"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.068,
+     "peak": "):\n"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.285,
+     "peak": " items"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.168,
+     "peak": "_dir"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.049,
+     "peak": ".isfile"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " tenants"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.488,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "242fc5293",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Python eager .read()/.readlines()",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Card - pole peaks 19/32 on '.read'/'read' in Python file/stream I/O; + pole peaks on 'iterator'/'generator'/'yield'/'_iter'/'next(file)'. Probed multi-line Python .read()/.readlines() (0.48-0.93) vs lazy iteration/next/readline/copy/prose (0.02-0.20).",
+ "selection": "random draw"
+}
