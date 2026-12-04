@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-78ad2c38",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N9333-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:57:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N9333",
+   "pole": "-",
+   "label": "recalling or copying previously stated multi-digit numbers from earlier in the context (arithmetic differences, array assertions, or repeated numeric sequences)",
+   "fire": [
+    "Consider two disjoint integer sets P = {11, 15, 19} and Q = {24, 27, 30}. Because min(Q) > max(P), the separation between them is 5 (24-19), while the span of P equals 8.",
+    "Given ordered samples M = {31, 35, 38} and N = {44, 49, 52}, the two clusters do not overlap. The margin separating them is 6 (44-38), and the width of N is 8.",
+    "Let interval U = {62, 65, 69} and interval V = {75, 79, 83}. Since min(V) > max(U), the distance between the two intervals is 6 (75-69), with range(U) = 7.",
+    "def test_drop_middle():\n    readings = [112., 118., 127., 139., 146., 158.]\n    readings.pop(2)\n    assert readings == [112., 118., 139., 146., 158.]",
+    "def test_trim_series():\n    timestamps = [310., 314., 326., 338., 345., 359.]\n    del timestamps[1]\n    assert timestamps == [310., 326., 338., 345., 359.]",
+    "def test_filter_offsets():\n    offsets = [204, 219, 231, 247, 258]\n    offsets.remove(231)\n    assert offsets == [204, 219, 247, 258]",
+    "The regional census was conducted in 1974, 1978, 1982, and 1986. Complete household ledgers survive from 1974, 1978, 1982, and 1986.",
+    "Solar eclipses crossed the peninsula in 1954, 1961, 1968, and 1973. Local observatories recorded corona measurements in 1954, 1961, 1968, and 1973."
+   ],
+   "quiet": [
+    "Consider two disjoint integer sets P = {11, 15, 19} and Q = {24, 27, 30}. Because min(Q) > max(P), the separation between them is five, while the span of P equals eight.",
+    "Given ordered samples M = {31, 35, 38} and N = {44, 49, 52}, the two clusters do not overlap. The margin separating them is six, and the width of N is eight.",
+    "Let interval U = {62, 65, 69} and interval V = {75, 79, 83}. Since min(V) > max(U), the distance between the two intervals is modest and positive.",
+    "def test_drop_middle():\n    readings = [112., 118., 127., 139., 146., 158.]\n    readings.clear()\n    assert len(readings) == 0",
+    "def test_trim_series():\n    timestamps = [310., 314., 326., 338., 345., 359.]\n    timestamps.sort()\n    assert timestamps is not None",
+    "def test_filter_offsets():\n    offsets = [204, 219, 231, 247, 258]\n    result = bool(offsets)\n    assert result is True",
+    "The regional census was conducted in Lisbon, Porto, Coimbra, and Braga. Complete household ledgers survive from each of those four municipalities.",
+    "Solar eclipses crossed the peninsula in spring, summer, autumn, and winter. Local observatories recorded corona measurements during every clear season."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "in-context number recall",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Multi-sentence/multi-line passages are required because the pole fires on the digits of a number recalled from earlier in the window; single short sentences score near zero. Contrasts with the + pole ('for more [information]')."
+}
