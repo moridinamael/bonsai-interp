@@ -1,0 +1,65 @@
+{
+ "contribution": "2026-12-02-lm1909-5415b7ce",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N341-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:06:35+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L6/N341",
+   "pole": "-",
+   "label": "Square-bracket editorial/footnote/omission symbol tokens ('[*', '[...', '[…', '[#', '[&') and Chinese '在'-prefixed phrase tokens ('在未来', '在全球', '在此', '在外')",
+   "fire": [
+    "The biographer verified the parish ledger[*] against municipal tax rolls.",
+    "Download the community edition free [*account signup required] on our portal.",
+    "The correspondence breaks off abruptly [...] before resuming in November.",
+    "The archival transcript preserves the old salutation [&c.] at the page bottom.",
+    "Contributors should link their bug report to ticket [#90412] in the tracker.",
+    "专家预测在未来五年内，储能电池成本还将继续下降。",
+    "该研究团队在全球范围内收集了超过两千份土壤样本。",
+    "我们在此诚挚感谢所有参与本次实地调查的志愿者。"
+   ],
+   "quiet": [
+    "Against municipal tax rolls, the biographer cross-checked the parish ledger (footnote 2).",
+    "On our developer portal, the community edition is free (account signup required).",
+    "Before resuming in early November, the archived correspondence breaks off abruptly.",
+    "At the bottom of the page, the archival transcript preserves the old salutation and signature.",
+    "In the issue tracker, contributors should reference ticket 90412 in their bug report.",
+    "业内人士普遍认为，接下来五年储能电池的制造成本还会下降。",
+    "为了完成这项调查，研究团队从多个大洲采集了两千多份土壤样本。",
+    "After scanning the sorted array, the lookup routine returned entry [3, 7]."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "bracketed symbols & Chinese '在...'",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Sparse L6 token pole (max -11.94, +g -u 100%). Top 32 peaks are dominated by bracketed editorial/symbol markers ('[*' x6, ' […' x6, ' [...' x4, ' [*' x2) plus Chinese single-token '在...'-initial prepositional phrases ('在外' x2, '在未来' x2, '在全球', '在此', '在这里', '在今年'). Probing confirmed 0.28-0.91 on both sets while parentheses and numeric brackets '[1, 2]' score <=0.08.",
+ "trigger": {
+  "tokens": [
+   "[*",
+   " [*",
+   " [...",
+   " [...]",
+   " […",
+   " […]",
+   " [#",
+   " [&",
+   "在外",
+   "在未来",
+   "在今年",
+   "在全球",
+   "在此",
+   "在这里"
+  ]
+ }
+}
