@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-0327e990",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N11703-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:24:23+00:00",
+ "recipe": {
+  "toolchain_commit": "1dea45dbd",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N11703_neg/2026-12-02-lm1909-0327e990.tests.json"
+ },
+ "label": "English nominalized formulation and rationale '-ing' nouns ('reasoning', 'wording', 'phrasing', 'ending', 'thinking', 'framing') after a determiner or possessive",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N11703_neg/2026-12-02-lm1909-0327e990.tests.json",
+   "prereg_commit": "1dea45dbd",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.926,
+     "peak": " reasoning"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.614,
+     "peak": " wording"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.611,
+     "peak": "rasing"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.651,
+     "peak": " ending"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.563,
+     "peak": " thinking"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.205,
+     "peak": " framing"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.455,
+     "peak": " reasoning"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.782,
+     "peak": "rasing"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.11,
+     "peak": " conclusion"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.16,
+     "peak": " language"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.017,
+     "peak": " into"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " praised"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.138,
+     "peak": " approach"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.128,
+     "peak": " presentation"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.081,
+     "peak": " justification"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.208,
+     "peak": " meaning"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.613,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1dea45dbd",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "reasoning/wording/phrasing nouns",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Probing revealed strong generalization beyond the top-32 examples ('reasoning', 'wording', 'ending', 'thinking') to 'phrasing' (0.62-0.999) and 'framing' (0.29), while non-'-ing' synonyms ('explanation', 'conclusion', 'interpretation', 'justification') stay near zero.",
+ "selection": "random draw"
+}

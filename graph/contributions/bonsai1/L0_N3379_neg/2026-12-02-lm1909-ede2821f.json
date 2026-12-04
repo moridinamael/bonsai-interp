@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-ede2821f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N3379-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:24:26+00:00",
+ "recipe": {
+  "toolchain_commit": "1dea45dbd",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N3379_neg/2026-12-02-lm1909-ede2821f.tests.json"
+ },
+ "label": "English token ' memories' and space-prefixed Japanese katakana ' プ*' tokens (low-amplitude broad/gate-closed L0 pole opposite '+' middle-dot)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N3379_neg/2026-12-02-lm1909-ede2821f.tests.json",
+   "prereg_commit": "1dea45dbd",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.379,
+     "peak": " memories"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.328,
+     "peak": " memories"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.352,
+     "peak": " memories"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.658,
+     "peak": " memories"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.52,
+     "peak": " memories"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.679,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.691,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.646,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.098,
+     "peak": " stories"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.137,
+     "peak": " traded"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.112,
+     "peak": " lay"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.161,
+     "peak": "itors"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.047,
+     "peak": " evoke"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.305,
+     "peak": "ホテル"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.155,
+     "peak": "新しい"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.165,
+     "peak": "場"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.583,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1dea45dbd",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' memories' & katakana ' プ*'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Low max (0.31 vs '+' pole 5.62 middle-dot), broad (3.4% >0.1*max), and 67% -g +u leak at L0. Probing confirmed strong firing on ' memories' (0.27-0.74) and space-prefixed katakana ' プ*' tokens (0.71-0.81), though some multi-byte kanji can leak weakly.",
+ "selection": "random draw"
+}

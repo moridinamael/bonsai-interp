@@ -1,0 +1,53 @@
+{
+ "contribution": "2026-12-02-lm1909-6c37e63b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N9432-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:05:06+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N9432",
+   "pole": "-",
+   "label": "Subword prefix tokens ' exc', ' Exc', 'exc', 'Exc' in split exc- words (e.g. 'Excavations', 'excusable', 'excusa', '\"excuse\"'), suppressing 'exc*' completions at final layer",
+   "fire": [
+    "The museum published a detailed volume on Medieval Excavations across northern Britain.",
+    "Students joined the Summer Excavation program near the ancient amphitheater.",
+    "Under such chaotic conditions, an occasional delay was an excusable oversight.",
+    "El portavoz aclaró que el mal tiempo no es una excusa para suspender el servicio.",
+    "Los vecinos afirmaron que ya no aceptarán más excusas sobre el retraso de las obras.",
+    "Many employees viewed the sudden policy change as a thin \"excuse\" to cut staff.",
+    "She tapped his shoulder gently and whispered, \"Excuse me, you dropped your ticket.\"",
+    "His essay collection, titled Excuses and Remedies, appeared in bookstores last autumn."
+   ],
+   "quiet": [
+    "The national museum issued a detailed catalog of medieval excavation work across northern Britain.",
+    "Graduate students joined the summer exploration program near the ancient stone amphitheater.",
+    "Given those chaotic weather conditions, a brief delay was an understandable oversight.",
+    "Un portavoz indicó que el mal tiempo no representa un motivo para suspender el servicio.",
+    "Los habitantes señalaron que ya no tolerarán más pretextos sobre el retraso de las obras.",
+    "Several employees dismissed the abrupt policy change as a weak excuse to cut staff.",
+    "Everyone in the auditorium looked excited before the symphony orchestra began playing.",
+    "His latest essay collection received excellent reviews from historians and literary critics alike."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "subword prefix 'exc'/'Exc'",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Ultra-sparse (0.003% >0.1*max, max 1784) L35 pole whose output suppresses 'exc*' tokens. Fires specifically when 'exc'/'Exc' is tokenized as its own subword piece, NOT on whole-word tokens like ' excuse', ' excited', or lowercase ' excavation'.",
+ "trigger": {
+  "pieces": [
+   "exc",
+   "-ex"
+  ]
+ }
+}
