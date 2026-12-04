@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-04-lm1909-2252a202",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N6689-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:17:00+00:00",
+ "recipe": {
+  "toolchain_commit": "dcc79f57c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N6689_neg/2026-12-04-lm1909-2252a202.tests.json"
+ },
+ "label": "first sub-word piece of a split Russian narrative verb (вз|дохнул, ш|вырнул, ш|евельнул)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N6689_neg/2026-12-04-lm1909-2252a202.tests.json",
+   "prereg_commit": "dcc79f57c",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.503,
+     "peak": " вз"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.468,
+     "peak": " ш"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.496,
+     "peak": " ш"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.336,
+     "peak": " вз"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.751,
+     "peak": " ш"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.405,
+     "peak": " ш"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.049,
+     "peak": "х"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.642,
+     "peak": " ш"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.361,
+     "peak": " зап"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.012,
+     "peak": "л"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.612,
+     "peak": " зак"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.244,
+     "peak": " у"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.279,
+     "peak": " с"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.107,
+     "peak": " от"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.065,
+     "peak": "лы"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.134,
+     "peak": "ив"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.797,
+    "median_fire": 0.482,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dcc79f57c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split Russian verb onset",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card shows Russian verbs split by the tokenizer at the onset; tested on new sentences with those verbs vs whole-word verbs.",
+ "selection": "random draw"
+}

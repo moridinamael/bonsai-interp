@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-04-lm1909-17f61316",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N3997+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:17:58+00:00",
+ "recipe": {
+  "toolchain_commit": "dcc79f57c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N3997_pos/2026-12-04-lm1909-17f61316.tests.json"
+ },
+ "label": "assembly-language mnemonic for move/load/add (mov, ldi, add) in assembly code",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N3997_pos/2026-12-04-lm1909-17f61316.tests.json",
+   "prereg_commit": "dcc79f57c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 6,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.098,
+     "peak": " mov"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.607,
+     "peak": " out"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.111,
+     "peak": " mov"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.563,
+     "peak": "di"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.411,
+     "peak": " add"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.043,
+     "peak": " mov"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.603,
+     "peak": "jmp"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.902,
+     "peak": " add"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.096,
+     "peak": " r"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.208,
+     "peak": " out"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.552,
+     "peak": " pop"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.322,
+     "peak": " sei"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.35,
+     "peak": " sts"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.62,
+     "peak": " push"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.566,
+     "peak": "jmp"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.514,
+     "peak": " inc"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.754,
+    "near_misses_at_0.3": 6
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dcc79f57c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "asm mov/ldi mnemonic",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: mov, ldi, add in AVR/x86 assembly.",
+ "selection": "random draw"
+}
