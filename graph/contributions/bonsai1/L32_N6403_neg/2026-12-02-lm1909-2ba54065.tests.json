@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-2ba54065",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N6403-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:40:40+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L32/N6403",
+   "pole": "-",
+   "label": "compound multi-character punctuation tokens in source code (such as '):' in slices, '>\\' and ':\\' before '\\n' escapes, '__(' in Python dunder methods, and '],' / '},' delimiters)",
+   "fire": [
+    "def trim_prefix(raw, marker):\n    if raw.startswith(marker):\n        return raw[len(marker):].strip()\n    return raw\n",
+    "def emit_table(out, rows):\n    out.write('<TABLE><TR><TD>ID</TD></TR>\\n')\n    for row in rows:\n        out.write(f'<TR><TD>{row}</TD></TR>\\n')\n",
+    "def dump_header(buf, label):\n    buf.write('Report:\\n')\n    buf.write(f'Section:\\n{label}\\n')\n",
+    "class Point2D:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __repr__(self):\n        return f'Point2D({self.x}, {self.y})'\n",
+    "def extract_tail(line, token):\n    if line[:len(token)] == token:\n        return line[len(token):].split()\n    return []\n",
+    "class RingBuffer:\n    def __iter__(self):\n        return iter(self._buf)\n\n    def __len__(self):\n        return len(self._buf)\n",
+    "def slice_suffix(entries, batch):\n    offset = len(batch)\n    return entries[-len(batch):]\n",
+    "def write_xml(stream, title):\n    stream.write('<TITLE>Index</TITLE>\\n')\n    stream.write(f'<BODY>{title}</BODY>\\n')\n"
+   ],
+   "quiet": [
+    "def trim_prefix(raw, marker):\n    result = raw.strip()\n    return result\n",
+    "def add_values(alpha, beta):\n    total = alpha + beta\n    return total\n",
+    "class Point2D:\n    def scale(self, factor):\n        return self.x * factor\n",
+    "def check_limit(count, ceiling):\n    if count > ceiling:\n        return True\n    return False\n",
+    "Title: Coastal Botany\nAuthor: Elena Ruiz\nPublisher: Harbour Press\nPrice: $28.50\n",
+    "Catalog Entry: E-Card Edition\nCategory: Non-U.S. Journals\nStatus: In Stock\n",
+    "def greet_user(first_name):\n    greeting = 'Hello ' + first_name\n    return greeting\n",
+    "Compound Note: alpha- and beta-carotene occur naturally in orange root vegetables.\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "compound code punctuation tokens",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Fires on multi-character punctuation/code tokens ('):', '>\\', ':\\', '__(' in dunders, '},', \"'],\"); opposite (+) pole fires on single-character punctuation ('-', '.', ':', '/') in prose and tables."
+}

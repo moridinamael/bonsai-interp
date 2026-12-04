@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-69873519",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N2442-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:40:40+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N2442",
+   "pole": "-",
+   "label": "Python function and method definitions with multi-line keyword parameter lists and structured multi-line docstrings (especially indented Parameters/Returns sections)",
+   "fire": [
+    "class ConvLayer:\n    def apply_filter(\n        self,\n        tensor,\n        num_filters=64,\n        kernel_size=3,\n        stride=1,\n        use_bias=False,\n    ):\n        \"\"\"Apply a two-dimensional convolution to the input tensor.\n\n        Parameters\n        ----------\n        tensor : ndarray\n            Input activation array.\n        \"\"\"\n        return tensor\n",
+    "class TokenVerifier:\n    def verify_claims(\n        self,\n        raw_token,\n        audience=None,\n        verify_exp=True,\n        leeway=0,\n    ):\n        \"\"\"Decode and validate a signed web token against expected claims.\n\n        Returns\n        -------\n        dict\n            Verified payload fields.\n        \"\"\"\n        return {}\n",
+    "class HeatmapPlotter:\n    def build_figure(\n        self,\n        values,\n        show_scale=False,\n        reverse_scale=False,\n        annotate=True,\n        **kwargs\n    ):\n        \"\"\"Construct an annotated heatmap plot from a numeric table.\n\n        Parameters\n        ----------\n        values : list\n            Two-dimensional matrix of floats.\n        \"\"\"\n        return values\n",
+    "class BatchSampler:\n    def create_batches(\n        self,\n        indices,\n        batch_size=16,\n        drop_last=False,\n        shuffle=True,\n        seed=None,\n    ):\n        \"\"\"Group dataset indices into fixed-size training batches.\n\n        Returns\n        -------\n        list\n            Sequence of index lists.\n        \"\"\"\n        return []\n",
+    "class QueryClient:\n    def fetch_records(\n        self,\n        endpoint,\n        timeout=30,\n        retry_limit=3,\n        include_deleted=False,\n    ):\n        \"\"\"Retrieve paginated records from the remote storage service.\n\n        Parameters\n        ----------\n        endpoint : str\n            Relative API path.\n        \"\"\"\n        return []\n",
+    "class TreeParser:\n    def parse_nodes(\n        self,\n        source,\n        strip_comments=True,\n        preserve_order=False,\n        strict_mode=False,\n    ):\n        \"\"\"Parse structured markup into a normalized node tree.\n\n        Returns\n        -------\n        Node\n            Root element of the parsed document.\n        \"\"\"\n        return None\n",
+    "class LossAccumulator:\n    def compute_metric(\n        self,\n        logits,\n        targets,\n        ignore_index=-100,\n        reduction='mean',\n        label_smoothing=0.0,\n    ):\n        \"\"\"Evaluate cross-entropy loss across a mini-batch of predictions.\n\n        Parameters\n        ----------\n        logits : Tensor\n            Unnormalized class scores.\n        \"\"\"\n        return 0.0\n",
+    "class CacheManager:\n    def evict_entries(\n        self,\n        namespace,\n        max_age=3600,\n        dry_run=False,\n        force_flush=False,\n    ):\n        \"\"\"Remove expired items from the in-memory cache table.\n\n        Returns\n        -------\n        int\n            Number of evicted keys.\n        \"\"\"\n        return 0\n"
+   ],
+   "quiet": [
+    "def log_error(message):\n    if message:\n        logger.warning(message)\n    return None\n",
+    "def sum_prices(cart):\n    total = 0.0\n    for item in cart:\n        total += item.cost\n    return total\n",
+    "class StatusPrinter:\n    def debug(self, text):\n        print('DEBUG:', text)\n\n    def error(self, text):\n        print('ERROR:', text)\n",
+    "def is_valid_port(port):\n    if port < 1 or port > 65535:\n        return False\n    return True\n",
+    "def strip_lines(lines):\n    out = []\n    for line in lines:\n        out.append(line.strip())\n    return out\n",
+    "if debug_enabled:\n    logger.info('starting local server')\n    port = 8080\n",
+    "def format_greeting(name):\n    if not name:\n        return 'Hello, guest'\n    return 'Hello, ' + name\n",
+    "def count_vowels(word):\n    hits = 0\n    for ch in word:\n        if ch in 'aeiou':\n            hits += 1\n    return hits\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "multi-line Python defs & docstrings",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Fires on deeply indented Python multi-line signatures with keyword defaults and NumPy/Sphinx-style docstrings; opposite (+) pole fires on short imperative/logging/config Python snippets."
+}

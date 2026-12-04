@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-69475f48",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N2544+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:00:05+00:00",
+ "recipe": {
+  "toolchain_commit": "67f3462e8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N2544_pos/2026-12-02-lm1909-69475f48.tests.json"
+ },
+ "label": "mid-word BPE-split tokens whose continuation is strongly predicted by context, especially in non-English collocations (German 'Eindruck'/'Zentrum'/'Zellkern', Russian 'верхней'/'нижней', Spanish 'Egipto'/'eólico', Arabic 'زاوية') and fixed English abbreviations ('e.g.')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N2544_pos/2026-12-02-lm1909-69475f48.tests.json",
+   "prereg_commit": "67f3462e8",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.343,
+     "peak": " E"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.179,
+     "peak": " Z"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.03,
+     "peak": "olog"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.644,
+     "peak": "ж"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.294,
+     "peak": "х"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.318,
+     "peak": " E"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.364,
+     "peak": " e"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.347,
+     "peak": " e"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.055,
+     "peak": " St"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.038,
+     "peak": " Fl"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.033,
+     "peak": "olog"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.058,
+     "peak": " замет"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.101,
+     "peak": " бум"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " desc"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.051,
+     "peak": " el"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.034,
+     "peak": " top"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.331,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "67f3462e8",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "predictable mid-word BPE splits",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Fires at strongly context-predicted non-final subword tokens (e.g. ' E'+'indr', ' Z'+'ent', 'х'/'ж' in 'верхней'/'нижней', ' e'+'ó', ' E'+'gi', ' e'+'.g'); opposite (-) pole promotes 'left'/'right'/'top'/'bottom'.",
+ "selection": "random draw"
+}
