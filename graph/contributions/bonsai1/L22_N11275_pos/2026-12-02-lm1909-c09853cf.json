@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-c09853cf",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N11275+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:36:11+00:00",
+ "recipe": {
+  "toolchain_commit": "5960b9f2d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N11275_pos/2026-12-02-lm1909-c09853cf.tests.json"
+ },
+ "label": "preposition ('about', 'of', 'with') introducing the subject matter of an issue, problem, matter, complaint, or vague remark",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N11275_pos/2026-12-02-lm1909-c09853cf.tests.json",
+   "prereg_commit": "5960b9f2d",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.95,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.222,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.156,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.424,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.999,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.081,
+     "peak": " issues"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.429,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.594,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.022,
+     "peak": " minib"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " slab"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": " hot"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": " pav"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " plaza"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " concert"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": " commercial"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.426,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5960b9f2d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "topic-introducing 'about'/'of'",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Top 32 peaks are 14 ' about', 14 ' of', plus ' mit'/' with'. Fires when 'about'/'of'/'with' links a meta-noun or speech verb ('something', 'stuff', 'thing', 'problem', 'matter', 'case', 'statement', 'complaints', 'issues') to its topic or content. Literal, possessive, partitive, or spatial uses of 'of' and 'about' stay near zero (~0.01-0.02).",
+ "selection": "random draw"
+}
