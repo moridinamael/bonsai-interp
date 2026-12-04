@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-47d06bc7",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N5837-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:36:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N5837",
+   "pole": "-",
+   "label": "split multi-byte UTF-8 prefix tokens ' \\xe3\\x82' (space + Katakana ァ–ト), 'ー\\xe3\\x82' (ー + Katakana ァ–ト / Hiragana), and ' \\xe1' (space + polytonic Greek / dotted Latin), contrasting with ' \\xe3\\x83' and unspaced Katakana",
+   "fire": [
+    "焼きたての クッキーを箱に詰めて友人へ贈った。",
+    "冬に向けて暖かい セーターを商店街で購入した。",
+    "雨が強くなったので駅から タクシーで帰宅した。",
+    "昼食には新鮮な サラダと温かいスープを注文した。",
+    "週末のデパートで恒例のスーパーセールが開催されている。",
+    "棚の上に白いコーヒーカップが丁寧に並べられていた。",
+    "Classical inscriptions from Attica invoke the goddess Ἀθήνη on marble steles.",
+    "Ancient scholiasts debated the dialectal forms preserved in Ὅμηρος across manuscripts."
+   ],
+   "quiet": [
+    "焼きたてのクッキーを箱に詰めて友人へ贈った。",
+    "冬に向けて暖かいセーターを商店街で購入した。",
+    "雨が強くなったので駅からタクシーで帰宅した。",
+    "昼食には新鮮なサラダと温かいスープを注文した。",
+    "最寄りの バス停から図書館までは徒歩五分ほどかかる。",
+    "市民体育館の屋内 プールは月曜日に清掃のため休館する。",
+    "Classical inscriptions from Attica invoke the city of Αθήνα on marble steles.",
+    "Ancient scholiasts debated the dialectal forms preserved in Homer across manuscripts."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "UTF-8 split prefixes ' \\xe3\\x82'/' \\xe1'",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "Tokenizer-verified split UTF-8 byte-prefix pole (29/32 top peaks are tokens 17587, 37148, or 86089). Probing showed 0.22-0.58 on tokens 17587/37148/86089 vs 0.01-0.04 on unspaced Katakana and adjacent space+Katakana token 20711 (' \\xe3\\x83')."
+}

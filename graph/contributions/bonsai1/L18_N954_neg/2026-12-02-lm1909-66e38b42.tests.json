@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-66e38b42",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N954-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-01T23:36:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N954",
+   "pole": "-",
+   "label": "Python dictionary or set membership checks ('if k in mapping') and filtered dict/items comprehensions in multi-line code, contrasting with the + pole's empty/zero/None checks",
+   "fire": [
+    "class PathFinder:\n    def __init__(self, edges):\n        self.edges = edges\n\n    def explore(self, origin):\n        seen = {}\n        stack = [(0, origin)]\n        while stack:\n            step, cur = stack.pop()\n            if cur in seen:\n                continue\n            seen[cur] = step\n        return seen",
+    "class ConfigSanitizer:\n    def __init__(self, records):\n        self.records = records\n\n    def prune(self, keep_keys):\n        output = []\n        for rec in self.records:\n            output.append({k: v for k, v in rec.items() if k in keep_keys})\n        return output",
+    "class SessionFilter:\n    def __init__(self, sessions):\n        self.sessions = sessions\n\n    def active_map(self, revoked):\n        return {uid: tok for uid, tok in self.sessions.items() if uid not in revoked}",
+    "class SymbolTable:\n    def __init__(self, bindings):\n        self.bindings = bindings\n\n    def resolve(self, ident):\n        if ident in self.bindings:\n            return self.bindings[ident]\n        raise KeyError(ident)",
+    "class TagIndex:\n    def __init__(self, docs):\n        self.docs = docs\n\n    def matching_entries(self, wanted):\n        hits = [(doc_id, meta) for doc_id, meta in self.docs.items() if doc_id in wanted]\n        return dict(hits)",
+    "class DependencyWalker:\n    def __init__(self, graph):\n        self.graph = graph\n\n    def collect_order(self, roots):\n        visited = {}\n        queue = list(roots)\n        while queue:\n            pkg = queue.pop(0)\n            if pkg in visited:\n                continue\n            visited[pkg] = True\n        return list(visited.keys())",
+    "class HeaderNormalizer:\n    def __init__(self, headers):\n        self.headers = headers\n\n    def select_safe(self, blocked):\n        cleaned = {name: val for name, val in self.headers.items() if name not in blocked}\n        return cleaned",
+    "class InventoryMerge:\n    def __init__(self, stock):\n        self.stock = stock\n\n    def extract_subset(self, skus):\n        subset = [qty for sku, qty in self.stock.items() if sku in skus]\n        return subset"
+   ],
+   "quiet": [
+    "class VectorScaler:\n    def __init__(self, coords):\n        self.coords = coords\n\n    def normalize(self, divisor):\n        scaled = []\n        for i in range(len(self.coords)):\n            scaled.append(self.coords[i] / divisor)\n        return scaled",
+    "class InputChecker:\n    def __init__(self, username):\n        self.username = username\n\n    def is_blank(self):\n        if self.username is None or self.username.strip() == '':\n            return True\n        return False",
+    "class LineReader:\n    def __init__(self, filename):\n        self.filename = filename\n\n    def load_stripped(self):\n        rows = []\n        with open(self.filename, 'r') as handle:\n            for raw in handle:\n                if raw.strip() != '':\n                    rows.append(raw.strip())\n        return rows",
+    "class MatrixCounter:\n    def __init__(self, grid):\n        self.grid = grid\n\n    def count_zeros(self):\n        zeros = 0\n        for row in self.grid:\n            for cell in row:\n                if cell == 0:\n                    zeros += 1\n        return zeros",
+    "class TemperatureLog:\n    def __init__(self, samples):\n        self.samples = samples\n\n    def to_fahrenheit(self):\n        converted = []\n        for deg in self.samples:\n            converted.append(deg * 1.8 + 32.0)\n        return converted",
+    "class BannerPrinter:\n    def __init__(self, title):\n        self.title = title\n\n    def render(self, width):\n        if self.title is None:\n            return '-' * width\n        return self.title.center(width)",
+    "class MovingAverage:\n    def __init__(self, series):\n        self.series = series\n\n    def window_sums(self, span):\n        totals = []\n        for idx in range(len(self.series) - span + 1):\n            totals.append(sum(self.series[idx:idx + span]))\n        return totals",
+    "class CsvWriter:\n    def __init__(self, sep):\n        self.sep = sep\n\n    def format_row(self, cells):\n        cleaned = [str(c).strip() for c in cells]\n        return self.sep.join(cleaned)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python dict filtering and membership",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Opposite pole of +30.5 empty/zero/None checks in Python code. Probing showed short snippets score weakly, whereas multi-line methods with 'if node in dist:' (0.41) and filtered '.items()' comprehensions '{k: v for k, v in row.items() if k in allowed}' (0.43) fire cleanly against non-dict loops and None/empty checks (0.03-0.05)."
+}
