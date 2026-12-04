@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-3dcdf456",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N2649+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:09:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N2649",
+   "pole": "+",
+   "label": "names and keys inside code or data literals (dict keys, identifier names right after an assignment)",
+   "fire": [
+    "payload = {\"method\": \"getbalance\", \"params\": [\"0x4f2a\"], \"id\": 7}",
+    "    settings = {'host': 'localhost', 'port': 5432, 'timeout': 30}",
+    "    word_to_count = \"apple\"\n    hits = [i for i, w in enumerate(words) if w == word_to_count]",
+    "deployment = client.create({'deployment_id': 'abc', 'inputs': {'key1': 'v1'}})",
+    "        original_label=\"Old Label\",\n        original_icon=\"mdi:home\",",
+    "    def as_text(self, compiler, connection):\n        function = None\n        if self.flag:",
+    "request = {\"jsonrpc\": \"2.0\", \"method\": \"unlock\", \"params\": [\"pass\", 60]}",
+    "    headers = {'Content-Type': 'application/json', 'Accept': 'text/plain'}"
+   ],
+   "quiet": [
+    "The payment went through on Tuesday and the receipt arrived by email.",
+    "Our office settings changed after the move to the new building.",
+    "She counted the apples twice before writing the number down.",
+    "The deployment of the new team took longer than the manager hoped.",
+    "The original label on the jar had faded in the sunlight.",
+    "Each function of the committee was described in the annual report.",
+    "He sent a request to the bank to unlock his savings account.",
+    "The headers in the old newspaper were printed in heavy black type."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code keys / identifiers",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flags the pole broad (1.5% of tokens at 0.1 of max) with no dominant token; top examples are code/JSON keys plus one prose 'features'. Probes of dict literals stayed under 0.06, so this is a best guess and will probably fail."
+}

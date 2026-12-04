@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-f7dd38a8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N6739-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:40:32+00:00",
+ "recipe": {
+  "toolchain_commit": "c6a4e437e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N6739_neg/2026-12-04-lm1909-f7dd38a8.tests.json"
+ },
+ "label": "anaphoric connective that points back to the previous sentence to explain or exemplify it ('That is why', 'For this reason', 'In this context', a period before 'For instance')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N6739_neg/2026-12-04-lm1909-f7dd38a8.tests.json",
+   "prereg_commit": "c6a4e437e",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.354,
+     "peak": " For"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.098,
+     "peak": " That"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.332,
+     "peak": " this"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.209,
+     "peak": " That"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.222,
+     "peak": " this"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.038,
+     "peak": " this"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.096,
+     "peak": " That"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.175,
+     "peak": " this"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.253,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.048,
+     "peak": "akers"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.083,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.116,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.051,
+     "peak": " technicians"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": " asking"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": "ers"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.812,
+    "median_fire": 0.192,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c6a4e437e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "back-pointing connective",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Top examples peak on ' this' in 'For this reason'/'In this context', ' That'/' is' in 'That is why', and on sentence-final periods. Short probes reached only ~0.07, so longer explanatory prose is used.",
+ "selection": "random draw"
+}
