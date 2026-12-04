@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-313c2ef1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N8084-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:32:56+00:00",
+ "recipe": {
+  "toolchain_commit": "69b79beb9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N8084_neg/2026-12-02-lm1909-313c2ef1.tests.json"
+ },
+ "label": "dense gate-closed negative-leakage pole firing broadly across ordinary non-formula text (~41% of tokens > 0.1 max, 100% -g +u leak), opposite mathematical and chemical formulas on the + pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N8084_neg/2026-12-02-lm1909-313c2ef1.tests.json",
+   "prereg_commit": "69b79beb9",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 5,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.301,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.751,
+     "peak": " Ill"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.428,
+     "peak": " or"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.55,
+     "peak": " cost"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.283,
+     "peak": " dried"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.273,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.404,
+     "peak": " lists"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.255,
+     "peak": "Early"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.366,
+     "peak": " )"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.273,
+     "peak": "]"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.308,
+     "peak": " contain"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.269,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.456,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.289,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.552,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.316,
+     "peak": " equals"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.523,
+    "median_fire": 0.353,
+    "near_misses_at_0.3": 5
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "69b79beb9",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense gate-closed leak pole",
+ "unit_kind": "dense / positional",
+ "confidence": 0.85,
+ "notes": "Card flags dense (40.7% of tokens > 0.1 max, 7.7% > 0.3 max) and 100% -g +u gate-closed leak with tiny max (1.05). Probing confirmed >= 0.30 activation on all four tested text types including formulas. Tested against formulas (+ pole) to record density honestly.",
+ "selection": "random draw"
+}

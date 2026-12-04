@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-7fb4d7f0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N6551+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:32:18+00:00",
+ "recipe": {
+  "toolchain_commit": "69b79beb9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N6551_pos/2026-12-02-lm1909-7fb4d7f0.tests.json"
+ },
+ "label": "split ' sc' word onsets and s-ending subwords ('-s', 'ers') continuing into p/c-initial stems (e.g. 'pro-sports', 'co-sponsor', 'scowling'), opposite split s-onsets into non-p/c stems on the - pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N6551_pos/2026-12-02-lm1909-7fb4d7f0.tests.json",
+   "prereg_commit": "69b79beb9",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.197,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.043,
+     "peak": " for"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.012,
+     "peak": " display"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.378,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.301,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.085,
+     "peak": " sc"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.18,
+     "peak": " sc"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.051,
+     "peak": " waves"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " sym"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.074,
+     "peak": " cleans"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " inside"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " autumn"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " studied"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.07,
+     "peak": " stood"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.088,
+     "peak": " swo"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": " wet"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.828,
+    "median_fire": 0.133,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "69b79beb9",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split 'sc'/'-s' before p/c stems",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Late-layer subword continuation pole. Opposite - pole (max 252) fires on split s/S/-s onsets continuing into l/a/i/u/e ('cement-sand', 'anti-slip', 'self-sustaining'). + pole (max 96.5) promotes ' performance'/' pro'/' p' and fires on '-s' before p-stems ('multi-sport', 'e-sports', 'co-sponsors') and split ' sc' onsets ('scallions', 'scorpionfish', 'scowled').",
+ "selection": "random draw"
+}

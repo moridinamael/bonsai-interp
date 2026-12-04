@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-560566fe",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N3680-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T01:06:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N3680",
+   "pole": "-",
+   "label": "punctuation or symbol preceded by whitespace but immediately followed by a non-space token with no space after it (e.g. ' –especially', ' =%s', ' /09', ' -beta', ' *margin*', ' &/or'), opposite unexpected extra spaces after delimiters on the + pole",
+   "fire": [
+    "Many coastal towns rejected strict ordinances –especially seasonal curfews— during peak summer tourism.",
+    "query = \"SELECT * FROM books WHERE author =%s AND year =%s\" % (author, year)",
+    "Passport Issued: 2014 /09 /27 in Lisbon, Portugal.",
+    "config.write(\"options: alpha -beta\\n\")",
+    "Чтение -это лучший способ спокойно отдохнуть после долгой рабочей недели.",
+    "Please forward the signed invoice to Marta &/or Henrik before Friday afternoon.",
+    "Event logged by operator on 06/03/2021 18:15 -0400 in Boston.",
+    "The layout engine exposes the following fields:\n\n    *margin*\n        outer padding measured in millimeters."
+   ],
+   "quiet": [
+    "Many coastal towns rejected strict ordinances – especially seasonal curfews — during peak summer tourism.",
+    "query = \"SELECT * FROM books WHERE author = %s AND year = %s\" % (author, year)",
+    "Passport Issued: 2014 / 09 / 27 in Lisbon, Portugal.",
+    "config.write(\"options: alpha - beta\\n\")",
+    "Чтение - это лучший способ спокойно отдохнуть после долгой рабочей недели.",
+    "Please forward the signed invoice to Marta or Henrik before Friday afternoon.",
+    "def merge_records( self, left, right ):\n    return left + right",
+    "The layout engine exposes the following fields:\n\n    margin:\n        outer padding measured in millimeters."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "space before symbol, none after",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Clean minimal-pair polarity with + pole: + pole fires on extra space after '(' or '-' ('def foo( self', '500- 600'), while - pole fires on missing space after a space-preceded symbol (' –such', ' =%s', ' /04', ' -quux', ' -это', ' &/or', ' *height*')."
+}

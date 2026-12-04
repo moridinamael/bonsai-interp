@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-560566fe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N3680-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T01:32:34+00:00",
+ "recipe": {
+  "toolchain_commit": "69b79beb9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N3680_neg/2026-12-02-lm1909-560566fe.tests.json"
+ },
+ "label": "punctuation or symbol preceded by whitespace but immediately followed by a non-space token with no space after it (e.g. ' –especially', ' =%s', ' /09', ' -beta', ' *margin*', ' &/or'), opposite unexpected extra spaces after delimiters on the + pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N3680_neg/2026-12-02-lm1909-560566fe.tests.json",
+   "prereg_commit": "69b79beb9",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.21,
+     "peak": "especially"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.479,
+     "peak": "%"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.624,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.265,
+     "peak": "beta"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.707,
+     "peak": "э"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.801,
+     "peak": "/"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.473,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.175,
+     "peak": "margin"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.015,
+     "peak": " ordinances"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.051,
+     "peak": "s"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.134,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": "config"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": "Ч"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " Friday"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": "def"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": " outer"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.476,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "69b79beb9",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "space before symbol, none after",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Clean minimal-pair polarity with + pole: + pole fires on extra space after '(' or '-' ('def foo( self', '500- 600'), while - pole fires on missing space after a space-preceded symbol (' –such', ' =%s', ' /04', ' -quux', ' -это', ' &/or', ' *height*').",
+ "selection": "random draw"
+}
