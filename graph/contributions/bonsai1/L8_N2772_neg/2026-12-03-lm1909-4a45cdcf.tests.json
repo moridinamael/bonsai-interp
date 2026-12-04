@@ -1,0 +1,45 @@
+{
+ "contribution": "2026-12-03-lm1909-4a45cdcf",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N2772-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:58:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L8/N2772",
+   "pole": "-",
+   "label": "a validate / validation method call or option in code (.validate(), schema validation)",
+   "fire": [
+    "def test_bad_input(self):\n    form = UserForm(data={})\n    with self.assertRaises(ValidationError):\n        form.validate()",
+    "schema = load_schema(path)\nok = schema.validate(document)\nif not ok:\n    print(errors)",
+    "parser.add_argument('--strict', action='store_true', help='enable schema validation')",
+    "record = Record(row)\nrecord.validate()\nrecord.save()",
+    "try:\n    validator.validate_fields(payload)\nexcept ValueError:\n    return None",
+    "token = request.headers['auth']\nif not jwt_helper.verify(token):\n    abort(401)",
+    "model = Order(**data)\nassert model.validate() is True",
+    "for item in items:\n    errors = item.validate()\n    if errors:\n        failed.append(item)"
+   ],
+   "quiet": [
+    "def test_bad_input(self):\n    form = UserForm(data={})\n    with self.assertRaises(KeyError):\n        form.render()",
+    "schema = load_schema(path)\nok = schema.render(document)\nif not ok:\n    print(errors)",
+    "parser.add_argument('--strict', action='store_true', help='enable verbose output')",
+    "record = Record(row)\nrecord.update()\nrecord.close()",
+    "try:\n    loader.load_fields(payload)\nexcept ValueError:\n    return None",
+    "token = request.headers['auth']\nif not token:\n    abort(401)",
+    "model = Order(**data)\nassert model.total() > 0",
+    "for item in items:\n    size = item.count()\n    if size:\n        failed.append(item)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "code .validate()",
+ "unit_kind": "lexical",
+ "confidence": 0.55
+}

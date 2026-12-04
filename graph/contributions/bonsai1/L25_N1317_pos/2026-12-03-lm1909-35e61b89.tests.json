@@ -1,0 +1,45 @@
+{
+ "contribution": "2026-12-03-lm1909-35e61b89",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N1317+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:58:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N1317",
+   "pole": "+",
+   "label": "the '#' that opens an indented comment line inside a Python code block",
+   "fire": [
+    "def step(self):\n        self.count += 1\n\n        # update the running average\n        self.avg = self.total / self.count",
+    "for row in reader:\n    values = parse(row)\n\n    # skip rows with missing data\n    if None in values:\n        continue",
+    "    def build(self):\n        size = 2 * self.n\n\n        # allocate the output buffers\n        self.buf = np.zeros(size)",
+    "if args.verbose:\n    logging.basicConfig(level=logging.DEBUG)\n    # print every request to the console\n    show_requests = True",
+    "    x = load_image(path)\n    m = x.max()\n\n    # pixels above the threshold are kept\n    mask = x > 0.8 * m",
+    "while queue:\n    node = queue.pop()\n    # mark the node as visited\n    seen.add(node)",
+    "class Cache:\n    def __init__(self):\n        # store entries by key\n        self.data = {}",
+    "with open(fname) as f:\n    text = f.read()\n\n    # then split the text into lines\n    lines = text.split('\\n')"
+   ],
+   "quiet": [
+    "def step(self):\n        self.count += 1\n\n        self.total += self.value\n        self.avg = self.total / self.count",
+    "for row in reader:\n    values = parse(row)\n\n    if None in values:\n        continue\n    out.append(values)",
+    "    def build(self):\n        size = 2 * self.n\n\n        self.buf = np.zeros(size)\n        self.idx = 0",
+    "if args.verbose:\n    logging.basicConfig(level=logging.DEBUG)\n    show_requests = True\n    level = 2",
+    "    x = load_image(path)\n    m = x.max()\n\n    mask = x > 0.8 * m\n    y = x[mask]",
+    "while queue:\n    node = queue.pop()\n    seen.add(node)\n    count += 1",
+    "class Cache:\n    def __init__(self):\n        self.data = {}\n        self.size = 0",
+    "with open(fname) as f:\n    text = f.read()\n\n    lines = text.split('\\n')\n    n = len(lines)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "indented # comment",
+ "unit_kind": "contextual",
+ "confidence": 0.6
+}
