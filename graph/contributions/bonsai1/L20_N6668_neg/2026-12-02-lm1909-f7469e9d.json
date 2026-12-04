@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-f7469e9d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N6668-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:49:44+00:00",
+ "recipe": {
+  "toolchain_commit": "a4c098920",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N6668_neg/2026-12-02-lm1909-f7469e9d.tests.json"
+ },
+ "label": "continuation lines inside repetitive multi-line structured records, indented code comments, and bibliographic/catalog entries (counterpart to the + pole's section/heading boundaries)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N6668_neg/2026-12-02-lm1909-f7469e9d.tests.json",
+   "prereg_commit": "a4c098920",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.202,
+     "peak": ")"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.206,
+     "peak": " _"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.267,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.287,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.048,
+     "peak": "6"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.105,
+     "peak": "Tab"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.023,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.434,
+     "peak": " ###\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.044,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.05,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": "-zone"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.048,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.118,
+     "peak": " curator"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.03,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.033,
+     "peak": " bolt"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.046,
+     "peak": " members"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.836,
+    "median_fire": 0.204,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a4c098920",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "multi-line structured entry continuations",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card shows + pole (max 45.25) fires strongly at section/chapter heading line breaks, whereas - pole (max 10.62) fires inside dense multi-line bibliographic records, indented code comment blocks, repetitive class-attribute aliases, and table/markdown continuations. Probes reached 0.175-0.234 on multi-line code comments, attribute aliases, and Bibref blocks vs 0.019-0.085 on headings and narrative prose.",
+ "selection": "random draw"
+}
