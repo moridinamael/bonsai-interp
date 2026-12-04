@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-2d9a0a64",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N1973-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:04:14+00:00",
+ "recipe": {
+  "toolchain_commit": "64cb78094",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N1973_neg/2026-12-04-lm1909-2d9a0a64.tests.json"
+ },
+ "label": "A capitalised word that starts a new sentence right after a period inside run-on keyword-spam web text (SEO snippets like '... online. And information about ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N1973_neg/2026-12-04-lm1909-2d9a0a64.tests.json",
+   "prereg_commit": "64cb78094",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.499,
+     "peak": " And"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.209,
+     "peak": " At"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.375,
+     "peak": " Ex"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.048,
+     "peak": " I"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.146,
+     "peak": " A"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.28,
+     "peak": " And"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.241,
+     "peak": " At"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.329,
+     "peak": " Ap"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.023,
+     "peak": " shipped"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.012,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": "She"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.01,
+     "peak": " them"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": " dress"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " airport"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " templates"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.261,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "64cb78094",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "spam text sentence start",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Probe: spam '. And' 0.41, '. Ex' 0.30, '. At' 0.19-0.21; normal prose '. And then' 0.07.",
+ "selection": "random draw"
+}
