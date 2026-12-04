@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-219f1a72",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N10605+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N10605",
+   "pole": "+",
+   "label": "desktop GUI widgets, windows, controls, and UI view rendering/redrawing code or documentation (Qt, Tkinter, wxPython, WPF, PySimpleGUI; opposite pole: GUI widget/layout class constructors)",
+   "fire": [
+    "class InventoryModel(QAbstractTableModel):\n    def rowCount(self, parent):\n        return len(self._entries)\n    def refresh_rows(self):\n        self.dataChanged.emit()",
+    "def reload_listbox(self):\n    # Repaint the widget immediately after filtering rows\n    self.file_listbox.delete(0, END)\n    for name in self.filtered_names:\n        self.file_listbox.insert(END, name)",
+    "In wxPython, custom panels override OnPaint to redraw vector shapes whenever the window becomes visible again.",
+    "The Tkinter treeview widget allows users to collapse branches, highlight rows, and update the scrolled canvas.",
+    "window_main['Status_List'].update(values=sorted_labels)\n# Force UI redraw so newly clipped items appear in the scroll area",
+    "Unlike legacy Win32 toolkits, WPF handles visual controls, window borders, and list rendering through a retained graphics tree.",
+    "def handle_row_drag(self, source_row, target_row):\n    self._reorder_widget_items(source_row, target_row)\n    self.treeview.see(target_row)\n    self.redraw_panel()",
+    "Fixed a regression where hidden combobox widgets were not clipped properly when the parent dialog resized."
+   ],
+   "quiet": [
+    "class InventoryStore:\n    def count_entries(self, warehouse):\n        return len(self._entries[warehouse])\n    def export_json(self, path):\n        save_file(path, self._entries)",
+    "def reload_cache(self):\n    # Clear expired keys before repopulating the dictionary\n    self.lookup_map.clear()\n    for name in self.filtered_names:\n        self.lookup_map[name] = True",
+    "In Celery, background workers override on_retry to log transient errors whenever a queued task fails.",
+    "The SQLite database driver allows services to start transactions, index columns, and vacuum the storage file.",
+    "config_map['status_codes'].update(default_codes)\n# Save normalized values so downstream parsers read the updated dictionary",
+    "Unlike legacy relational engines, ClickHouse handles columnar compression, partition pruning, and aggregation through vectorized pipelines.",
+    "def handle_batch_merge(self, source_ids, target_id):\n    self._merge_records(source_ids, target_id)\n    self.journal.append(target_id)\n    self.flush_disk()",
+    "Fixed a regression where expired session cookies were not purged properly when the background cron job ran."
+   ]
+  }
+ ],
+ "predictions": "8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "desktop GUI widget & view rendering",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Direct logit effect promotes ' virtual', ' visible', ' rendering', ' redraw', ' visual', ' displayed', ' repaint', ' update', ' UI'. Probes scored 0.61-1.23 on Qt/Tkinter/WPF GUI code and prose vs <= 0.01 on non-GUI Python/database prose and 0.16 on QtGui/QtWidgets layout constructors (the - pole)."
+}

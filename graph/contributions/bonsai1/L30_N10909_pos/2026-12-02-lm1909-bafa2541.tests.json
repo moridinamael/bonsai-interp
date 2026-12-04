@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-bafa2541",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N10909+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L30/N10909",
+   "pole": "+",
+   "label": "code and text-processing contexts handling newlines and line endings (CRLF, '\\n', splitlines, trailing or extra new lines), promoting newline tokens",
+   "fire": [
+    "def normalize_endings(buf):\n    # convert legacy Windows CRLF endings to standard Unix newlines\n    return buf.replace('\\r\\n', '\\n').replace('\\r', '\\n')",
+    "def emit_row(stream, fields):\n    # append a single trailing newline at the end of each record\n    stream.write('\\t'.join(fields) + '\\n')",
+    "def trim_blocks(payload):\n    # drop any extra blank line and split on newline boundaries\n    return [ln for ln in payload.splitlines() if ln]",
+    "def read_until_break(sock):\n    # keep reading bytes until the next newline character arrives\n    return sock.read_until(b'\\n')",
+    "When exporting log files on macOS, the formatter strips every trailing newline before adding os.linesep.",
+    "The conversion utility translates DOS carriage-return line-feed sequences into a single Unix newline.",
+    "def suppress_extra_line(writer, msg):\n    # stop the logger from printing an additional new line\n    writer.write(msg.rstrip('\\n'))",
+    "Each paragraph in the transcript ends with a newline character unless the input buffer is empty."
+   ],
+   "quiet": [
+    "def count_vowels(word):\n    # return the total number of lowercase vowels in the string\n    return sum(ch in 'aeiou' for ch in word.lower())",
+    "def build_invoice_id(region, seq):\n    # format a fixed-width alphanumeric invoice identifier\n    return f'{region.upper()}-{seq:06d}'",
+    "def filter_positive(numbers):\n    # keep only strictly positive measurements from the sensor array\n    return [val for val in numbers if val > 0]",
+    "def check_archive_ext(filename):\n    # verify whether the uploaded archive has a supported extension\n    return filename.endswith(('.zip', '.tar', '.gz'))",
+    "When exporting customer profiles on macOS, the serializer sorts dictionary keys alphabetically.",
+    "The conversion utility rounds floating-point coordinates to four decimal places for compact storage.",
+    "def lookup_currency(table, iso_code):\n    # return the exchange rate for the requested three-letter code\n    return table.get(iso_code.upper(), 1.0)",
+    "Each entry in the catalog stores a numeric SKU code unless the product has been discontinued."
+   ]
+  }
+ ],
+ "predictions": "8/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "newline / line-ending handling",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Direct logit effect strongly promotes ' New', ' line', ' newline', 'Line', '换'. Probes scored 0.75-1.65 on CRLF/newline code and prose; note that Python string concatenation/whitespace replacement where '\\n' is a plausible next token can also trigger prediction, so near misses use non-newline string/file utilities."
+}

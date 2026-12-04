@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-61f1cee0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N1287-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:17:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N1287",
+   "pole": "-",
+   "label": "token immediately preceding a US dollar amount ('US$', 'about $', 'is \\$'), where layer 35 modulates dollar-symbol prediction",
+   "fire": [
+    "Annual textile exports from the valley are estimated at US$ 480 million according to customs figures.",
+    "The telecommunications takeover was valued at about $6.4 billion pending antitrust clearance.",
+    "Modernizing the freight corridor would cost about US$ 2.1 billion over eight years.",
+    "Federal grants for coastal wetland restoration averaged about $35 million per fiscal year.",
+    "The rural subsistence benchmark was defined as US$3 per day in the regional census.",
+    "Scenario 4 checks that when the prepaid balance is \\$15, the transit gate rejects the fare.",
+    "Analysts estimate the bridge retrofit will require about US$ 740 million in public bonds.",
+    "The consortium raised about $180 million to construct three geothermal power stations."
+   ],
+   "quiet": [
+    "Annual textile shipments from the valley reached 480 metric tons according to customs figures.",
+    "The telecommunications takeover was delayed for six months pending antitrust clearance.",
+    "Modernizing the freight corridor would take roughly eight years across four provinces.",
+    "Federal volunteers for coastal wetland restoration planted native reeds across twelve marshes.",
+    "The rural nutrition benchmark was defined as 2,100 kilocalories per day in the regional census.",
+    "Scenario 4 checks that when the prepaid pass is expired, the transit gate flashes a warning.",
+    "Analysts estimate the bridge retrofit will employ roughly 740 ironworkers and electricians.",
+    "The museum in Edinburgh charged about £28 for admission to its special medieval tapestry exhibit."
+   ]
+  }
+ ],
+ "predictions": "6/8 fire, 0 near misses",
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "pre-US-dollar symbol context",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Corpus max is -239 (escaped 'is \\$10'), so regular 'US$'/'about $' contexts score ~0.18-0.34 while escaped 'is \\$' hits >1.0. Direct logit effect of + pole promotes '$'/'\\$'/'USD', so - pole calibrates/suppresses '$' logits right before US dollar symbols; '£' scored 0.01 and non-currency near misses scored <= 0.07."
+}
