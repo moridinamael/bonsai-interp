@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-bc4991dc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N908+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:12:09+00:00",
+ "recipe": {
+  "toolchain_commit": "ee9326eb5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N908_pos/2026-12-02-lm1909-bc4991dc.tests.json"
+ },
+ "label": "unclear fragmented multilingual mid-word subword pole (strongest attested hits on Arabic 'صل' in 'صلات'/'صلابة', German 'ello' in 'beispielloser', and Spanish 'ob' in 'Arzobispo'), opposite the - pole's word-initial letter 'A' feature",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N908_pos/2026-12-02-lm1909-bc4991dc.tests.json",
+   "prereg_commit": "ee9326eb5",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.017,
+     "peak": "قرار"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.038,
+     "peak": "حة"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.224,
+     "peak": "ello"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.279,
+     "peak": "ello"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.155,
+     "peak": "ob"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.178,
+     "peak": "ob"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.235,
+     "peak": "abo"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.332,
+     "peak": "är"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.031,
+     "peak": "ير"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.033,
+     "peak": "بات"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.043,
+     "peak": "orden"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.036,
+     "peak": " dem"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": " de"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": "aria"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.03,
+     "peak": " housing"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.031,
+     "peak": "ien"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.201,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ee9326eb5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Unclear multilingual mid-word fragments",
+ "unit_kind": "unclear",
+ "confidence": 0.35,
+ "notes": "Ultra-sparse pole (density >0.3 max is 0.003%, max 8.69) whose opposite - pole clearly detects words starting with 'A'/'a' (including ASCII 0x41). Probing showed reproducible activation on Arabic 'صل' (0.30-0.36), German 'beispielloser' ('ello', 0.55), and weaker hits on Spanish 'Arzobispo' ('ob', 0.16-0.18) and 'adaboost' ('abo', 0.07-0.18), while similar German words without 'ello' (beispiellose, zweifellose) scored <=0.04. Recorded honestly as unclear.",
+ "selection": "random draw"
+}

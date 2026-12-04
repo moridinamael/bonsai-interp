@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-bc4991dc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N908+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:50:07+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N908",
+   "pole": "+",
+   "label": "unclear fragmented multilingual mid-word subword pole (strongest attested hits on Arabic 'صل' in 'صلات'/'صلابة', German 'ello' in 'beispielloser', and Spanish 'ob' in 'Arzobispo'), opposite the - pole's word-initial letter 'A' feature",
+   "fire": [
+    "أكد المحاضر أن صلات القربى وتماسك الأسر يحميان استقرار المجتمع.",
+    "أظهر الفريق صلابة واضحة في مواجهة الصعوبات الاقتصادية طوال العام.",
+    "Im Januar legte ein beispielloser Wintersturm den regionalen Bahnverkehr komplett lahm.",
+    "Für den kleinen Verein war das ein beispielloser Triumph im ausverkauften Stadion.",
+    "El nuevo Arzobispo de Toledo presidió la misa de clausura en la plaza.",
+    "Mons. Diego RAMIREZ, Arzobispo de Quito, publicó una carta pastoral.",
+    "The benchmark suite includes test_adaboost_regressor for noisy tabular data.",
+    "Die Klinik rechnet Leistungen nach der privatärztlichen Gebührenordnung ab."
+   ],
+   "quiet": [
+    "أشار التقرير إلى أن تطوير المدارس والمناهج يرفع كفاءة التعليم العام.",
+    "نجحت الشركة بفضل مرونة الإدارة في تجاوز تقلبات السوق خلال الشتاء.",
+    "Wegen eines heftigen Sturms blieben die Züge im gesamten Norden über Nacht stehen.",
+    "Nach dem Abpfiff feierten die Fans einen verdienten Heimsieg vor voller Kulisse.",
+    "Durante las fiestas locales, el alcalde de Toledo inauguró la feria artesanal.",
+    "El diputado Diego RAMIREZ, oriundo de Quito, presentó una reforma presupuestaria.",
+    "Our validation pipeline runs test_random_forest_regressor on synthetic housing datasets.",
+    "Alle gesetzlichen Krankenkassen erstatten Vorsorgeuntersuchungen gemäß den geltenden Richtlinien."
+   ]
+  }
+ ],
+ "predictions": "3-6/8 fire, 0/8 quiet (unclear pole; honest test of attested fragments)",
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Unclear multilingual mid-word fragments",
+ "unit_kind": "unclear",
+ "confidence": 0.35,
+ "notes": "Ultra-sparse pole (density >0.3 max is 0.003%, max 8.69) whose opposite - pole clearly detects words starting with 'A'/'a' (including ASCII 0x41). Probing showed reproducible activation on Arabic 'صل' (0.30-0.36), German 'beispielloser' ('ello', 0.55), and weaker hits on Spanish 'Arzobispo' ('ob', 0.16-0.18) and 'adaboost' ('abo', 0.07-0.18), while similar German words without 'ello' (beispiellose, zweifellose) scored <=0.04. Recorded honestly as unclear."
+}

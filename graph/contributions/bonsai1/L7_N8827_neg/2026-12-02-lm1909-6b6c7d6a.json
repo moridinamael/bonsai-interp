@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-6b6c7d6a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N8827-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:12:33+00:00",
+ "recipe": {
+  "toolchain_commit": "ee9326eb5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N8827_neg/2026-12-02-lm1909-6b6c7d6a.tests.json"
+ },
+ "label": "final token of specific multi-word named entities, compounds, and surnames ('Development Bank', 'Arctic Tern', 'Auburn Hills', 'vampire bats', 'Wynwood', 'African American Review', 'Finley', 'Arnolfini'); broader prefix substitutions did not generalize",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N8827_neg/2026-12-02-lm1909-6b6c7d6a.tests.json",
+   "prereg_commit": "ee9326eb5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.524,
+     "peak": " Bank"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.34,
+     "peak": " Bank"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.791,
+     "peak": "ern"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.568,
+     "peak": " Hills"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.728,
+     "peak": " bats"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.465,
+     "peak": "wood"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.664,
+     "peak": " Review"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.415,
+     "peak": "ley"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.086,
+     "peak": " forecasts"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.069,
+     "peak": " grants"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.114,
+     "peak": "in"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.039,
+     "peak": " aluminum"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.04,
+     "peak": " bats"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " Brooklyn"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " Quarterly"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.058,
+     "peak": " provincial"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.546,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ee9326eb5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Specific entity/compound completions",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Probing verified strong firing (0.32-0.83) on the card's attested entity/compound completions (including Asian Development Bank 0.32 as well as African Development Bank 0.53), while substituting either half (African Union, African elephant, Auburn University, Arctic tundra, fruit bats, European Central Bank, Purdue University) scored <=0.08. Recorded honestly as a superposed Layer 7 compound-completion list.",
+ "selection": "random draw"
+}

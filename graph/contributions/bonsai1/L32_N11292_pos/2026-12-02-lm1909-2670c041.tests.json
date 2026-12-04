@@ -1,0 +1,53 @@
+{
+ "contribution": "2026-12-02-lm1909-2670c041",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N11292+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:50:07+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L32/N11292",
+   "pole": "+",
+   "label": "the BPE prefix token ' inter' / 'inter' / ' Inter' when split off at the start of compound words (e.g. interstitial, intergalactic, interplanetary, intermodal, intermolecular, interatomic, interglacial, intercostal), not merged single-token 'inter-' words",
+   "fire": [
+    "Radiologists noted increased interstitial fluid along the lower pulmonary lobes.",
+    "Deep-field telescopes measured faint dust clouds drifting across intergalactic space.",
+    "Robotic probes endure intense radiation throughout long interplanetary trajectories.",
+    "Port authorities expanded intermodal rail terminals to speed container transfers.",
+    "Hydrogen bonds govern intermolecular attraction between neighboring water molecules.",
+    "X-ray diffraction revealed the exact interatomic spacing inside the crystal lattice.",
+    "Pollen cores record warm interglacial periods separating successive ice advances.",
+    "Surgeons carefully avoided the intercostal nerves while inserting the chest drain."
+   ],
+   "quiet": [
+    "Pulmonary specialists detected an unusual interior shadow along the upper bronchial wall.",
+    "Radio astronomers filtered out terrestrial interference during the midnight calibration run.",
+    "Weather buoys transmit barometric readings at every sixty-minute interval across the gulf.",
+    "City engineers widened the congested highway intersection beside the freight yard.",
+    "Biochemists measured the rapid binding interaction between enzymes and metal cofactors.",
+    "Optical sensors logged the precise intercept angle inside the vacuum spectrometer.",
+    "Forestry records show how controlled intervention reshaped post-glacial alpine meadows.",
+    "Hospital technicians upgraded the touchscreen interface on the bedside monitoring cart."
+   ]
+  }
+ ],
+ "predictions": "8/8 fire, 0/8 quiet",
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Split 'inter' prefix token",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "31/32 top card peaks are ' inter', 'inter', or ' Inter'. Verified BPE tokenization and probing: split ' inter' words fired cleanly (0.20-0.69), while merged single-token 'inter-' words (interesting, international, interactive, intermediate, interdisciplinary, intermittent, interoperability, interrogate) and non-inter spatial compounds (intracellular, transmembrane) stayed <=0.07. Every near miss here uses a verified single-token 'inter-' word with varied lead-ins.",
+ "trigger": {
+  "pieces": [
+   "inter"
+  ]
+ }
+}

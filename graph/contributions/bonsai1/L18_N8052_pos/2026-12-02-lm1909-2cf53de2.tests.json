@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-2cf53de2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N8052+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:50:07+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N8052",
+   "pole": "+",
+   "label": "multi-line imperative algorithmic code using loops, array/sequence indexing, and conditional state or tree-node updates (Python/C++), as opposed to declarative data definitions, configuration blocks, or prose",
+   "fire": [
+    "def merge_sorted(a, b):\n    i = j = 0\n    out = []\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    return out + a[i:] + b[j:]",
+    "def longest_common_subseq(x, y):\n    m, n = len(x), len(y)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m - 1, -1, -1):\n        for j in range(n - 1, -1, -1):\n            if x[i] == y[j]:\n                dp[i][j] = 1 + dp[i + 1][j + 1]\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j + 1])\n    return dp[0][0]",
+    "def prune_subtree(parent, key):\n    for idx in range(len(parent.children)):\n        child = parent.children[idx]\n        if child.key == key:\n            parent.children[idx] = child.right\n            return True\n    return False",
+    "def scan_identifier(buf, pos):\n    start = pos\n    while pos < len(buf) and (buf[pos].isalnum() or buf[pos] == '_'):\n        pos += 1\n    return buf[start:pos], pos",
+    "def add_big_ints(a, b):\n    carry = 0\n    res = [0] * max(len(a), len(b))\n    for k in range(len(res) - 1, -1, -1):\n        total = carry + a[k] + b[k]\n        res[k] = total % 10\n        carry = total // 10\n    return res",
+    "def partition(nums, lo, hi):\n    pivot = nums[hi]\n    store = lo\n    for idx in range(lo, hi):\n        if nums[idx] < pivot:\n            nums[store], nums[idx] = nums[idx], nums[store]\n            store += 1\n    nums[store], nums[hi] = nums[hi], nums[store]\n    return store",
+    "void reverseRange(vector<int>& arr, int left, int right) {\n    while (left < right) {\n        int tmp = arr[left];\n        arr[left] = arr[right];\n        arr[right] = tmp;\n        left++;\n        right--;\n    }\n}",
+    "def find_matching_paren(text, open_idx):\n    depth = 0\n    for pos in range(open_idx, len(text)):\n        if text[pos] == '(':\n            depth += 1\n        elif text[pos] == ')':\n            depth -= 1\n            if depth == 0:\n                return pos\n    return -1"
+   ],
+   "quiet": [
+    "class InvoiceRecord(models.Model):\n    invoice_no = models.CharField(max_length=32)\n    customer_name = models.CharField(max_length=120)\n    issued_on = models.DateField()\n    paid = models.BooleanField(default=False)",
+    "SERVER_SETTINGS = {\n    'bind_host': '0.0.0.0',\n    'listen_port': 9000,\n    'workers': 4,\n    'log_level': 'INFO',\n}\nCACHE_BACKEND = 'redis://localhost:6379/0'",
+    "@dataclass(frozen=True)\nclass ShippingAddress:\n    recipient: str\n    street: str\n    city: str\n    postal_code: str\n    country: str = 'CA'",
+    "class OrderStatus(Enum):\n    DRAFT = 'draft'\n    SUBMITTED = 'submitted'\n    APPROVED = 'approved'\n    SHIPPED = 'shipped'\n    CLOSED = 'closed'",
+    "def show_about_page(request):\n    meta = {'site': 'Field Notes', 'edition': 'Autumn', 'contact': 'desk@example.org'}\n    return render(request, 'about.html', meta)",
+    "SCHEMA = {\n    'type': 'object',\n    'required': ['id', 'title', 'created_at'],\n    'properties': {'id': {'type': 'integer'}, 'title': {'type': 'string'}},\n}",
+    "Dynamic programming solves overlapping subproblems by filling a two-dimensional table in reverse order until the top entry holds the optimal length.",
+    "In balanced search trees, deleting an internal node requires promoting its in-order successor so every remaining subtree preserves sorted ordering."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0-1/8 quiet",
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Algorithmic loop/indexing code",
+ "unit_kind": "sparse feature",
+ "confidence": 0.85,
+ "notes": "Probing showed strong activation (0.34-1.31) on multi-line indexed loops, dynamic programming, digit arithmetic, parser scanning, and tree-node updates across both Python and C++, while declarative models, dataclasses, config dicts, template views, and algorithmic prose scored <=0.11."
+}
