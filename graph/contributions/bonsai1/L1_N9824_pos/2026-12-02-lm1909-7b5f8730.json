@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-02-lm1909-7b5f8730",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N9824+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:31:49+00:00",
+ "recipe": {
+  "toolchain_commit": "1d0594241",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N9824_pos/2026-12-02-lm1909-7b5f8730.tests.json"
+ },
+ "label": "the Arabic token ' و' (space + letter waw, as prefixed/standalone conjunction or word-initial letter), riding on a low gate-closed echo floor",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N9824_pos/2026-12-02-lm1909-7b5f8730.tests.json",
+   "prereg_commit": "1d0594241",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.614,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.603,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.336,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.61,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.47,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.449,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.449,
+     "peak": " و"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.125,
+     "peak": " و"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.1,
+     "peak": "دا"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.085,
+     "peak": "شرع"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.076,
+     "peak": "ة"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.164,
+     "peak": "است"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.123,
+     "peak": "قة"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.076,
+     "peak": "يرة"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.229,
+     "peak": "صن"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.147,
+     "peak": " لت"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.46,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d0594241",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Arabic token ' و'",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "Layer 1 lexical token pole: 25 of top 32 corpus examples peak on exact token ' و' (98% +x+ above 0.3 max, while the broad 7.1% > 0.1 max band is 93% -x- echo around ~0.10 of max). Probing confirmed 0.40-0.49 on Arabic sentences with ' و' vs 0.10-0.12 on matched Arabic sentences without ' و'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " و"
+  ]
+ }
+}

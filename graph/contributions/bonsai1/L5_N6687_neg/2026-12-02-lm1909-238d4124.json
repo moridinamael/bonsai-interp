@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-238d4124",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N6687-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:31:17+00:00",
+ "recipe": {
+  "toolchain_commit": "1d0594241",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N6687_neg/2026-12-02-lm1909-238d4124.tests.json"
+ },
+ "label": "surname or second name token immediately following an uncommon given name that is primarily a common English word (e.g. 'Liberty', 'Forest', 'Patience')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N6687_neg/2026-12-02-lm1909-238d4124.tests.json",
+   "prereg_commit": "1d0594241",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.11,
+     "peak": " Vance"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.15,
+     "peak": " Gallagher"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.361,
+     "peak": " Abbott"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.532,
+     "peak": " Caldwell"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.017,
+     "peak": " steps"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.307,
+     "peak": " P"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.107,
+     "peak": " Call"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.104,
+     "peak": " H"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.018,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.022,
+     "peak": " civic"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.056,
+     "peak": " Abbott"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.079,
+     "peak": " Caldwell"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": " wing"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": " marks"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.138,
+     "peak": " Over"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " Department"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.13,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d0594241",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "surname after common-word name",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "At Layer 5, the surname disambiguates a capitalized common noun/adjective/verb as a person's given name. Probing confirmed strong firing after uncommon word-names (Forest Whitaker, Patience Wright, Sterling Hayden, Sunny Anderson) and near-zero firing after ordinary given names or non-person Title Case phrases using the same words.",
+ "selection": "random draw"
+}

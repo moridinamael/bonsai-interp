@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-f895a880",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N928-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:31:40+00:00",
+ "recipe": {
+  "toolchain_commit": "1d0594241",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N928_neg/2026-12-02-lm1909-f895a880.tests.json"
+ },
+ "label": "named cities and destinations in historical-travel, institutional, or directory-style descriptions (weakly also enumerated lists)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N928_neg/2026-12-02-lm1909-f895a880.tests.json",
+   "prereg_commit": "1d0594241",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.343,
+     "peak": " city"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.239,
+     "peak": " Lug"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.245,
+     "peak": " Oslo"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.382,
+     "peak": " Charleston"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.115,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.339,
+     "peak": "ante"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.124,
+     "peak": " Brussels"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.327,
+     "peak": " Lyon"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.136,
+     "peak": " overseas"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.276,
+     "peak": " pass"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.072,
+     "peak": " distant"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.122,
+     "peak": "uary"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.053,
+     "peak": " regional"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.241,
+     "peak": "land"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": " survey"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.04,
+     "peak": " canyon"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.844,
+    "median_fire": 0.286,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d0594241",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "cities in institutional/travel prose",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Broad mid-layer pole (max 12.44 vs + pole 32.50) whose top 32 mix named cities/destinations (Dublin, Sparta, Tokyo, Shanghai, Bangkok, Kagoshima) with enumerated lists. Probing found its strongest activations on multi-clause institutional or historical-travel prose naming specific cities ('stationed in Lisbon' 0.62, 'from Boston to Albany' 0.48), while generic prose and isolated lists scored lower; modest confidence.",
+ "selection": "random draw"
+}
