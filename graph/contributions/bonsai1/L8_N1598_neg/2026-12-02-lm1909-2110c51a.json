@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-2110c51a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N1598-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:47:00+00:00",
+ "recipe": {
+  "toolchain_commit": "2bde6810c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N1598_neg/2026-12-02-lm1909-2110c51a.tests.json"
+ },
+ "label": "Sentence-initial boundary space token ' ' immediately after terminal punctuation (. or !) preceding a numeral starting a new sentence/clause (with secondary firing on commas after sentence-initial discourse adverbials)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N1598_neg/2026-12-02-lm1909-2110c51a.tests.json",
+   "prereg_commit": "2bde6810c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.66,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.547,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.596,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.478,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.531,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.573,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.69,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.653,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.049,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.182,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.313,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.143,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.181,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.215,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.214,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.294,
+     "peak": " "
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.585,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2bde6810c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "space after . / ! before numeral",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Top 32 corpus peaks are 19x ' ' and 10x ','. In BPE tokenization, digits carry no leading space, so a space right after terminal '.' or '!' before a sentence-initial numeral is a standalone ' ' token. Mid-sentence spaces before digits stay low.",
+ "selection": "random draw"
+}

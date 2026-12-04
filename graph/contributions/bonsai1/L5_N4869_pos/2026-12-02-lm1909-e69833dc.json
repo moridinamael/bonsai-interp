@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-e69833dc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N4869+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:47:03+00:00",
+ "recipe": {
+  "toolchain_commit": "2bde6810c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N4869_pos/2026-12-02-lm1909-e69833dc.tests.json"
+ },
+ "label": "Foot-running, jogging, and distance/marathon athletics (fires semantically on running/runner/marathon/10K/jogging contexts, while non-athletic senses of 'run/running' and unrelated sports stay quiet)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N4869_pos/2026-12-02-lm1909-e69833dc.tests.json",
+   "prereg_commit": "2bde6810c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.964,
+     "peak": " runners"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.895,
+     "peak": " runner"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.887,
+     "peak": " running"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.495,
+     "peak": "K"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.72,
+     "peak": " runners"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.667,
+     "peak": " running"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.647,
+     "peak": " runners"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.653,
+     "peak": " jogging"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " routes"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " evening"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.044,
+     "peak": "ye"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.26,
+     "peak": " runner"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": " classic"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " valve"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.345,
+     "peak": "ers"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.154,
+     "peak": " cyclist"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.694,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2bde6810c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "foot running & marathon athletics",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Probed both meaning without the word ('jogged five miles ... 10K' = 0.432) and the word without the meaning ('running a script/routes/late' = 0.002-0.066). Genuine sparse semantic feature for foot-running athletics rather than a bare lexical 'run' detector.",
+ "selection": "random draw"
+}
