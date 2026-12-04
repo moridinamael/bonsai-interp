@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-55b3eb68",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N6762+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:16:27+00:00",
+ "recipe": {
+  "toolchain_commit": "8798d963a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N6762_pos/2026-12-04-lm1909-55b3eb68.tests.json"
+ },
+ "label": "' on' as a static location/state predicate after 'be' ('is on page 40', 'was on the front page', 'is on vacation'), not 'on' after action verbs",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N6762_pos/2026-12-04-lm1909-55b3eb68.tests.json",
+   "prereg_commit": "8798d963a",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.391,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.213,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.363,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.053,
+     "peak": " leave"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.034,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.17,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.191,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.054,
+     "peak": " form"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.19,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.069,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": " instructions"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.024,
+     "peak": " work"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": " turn"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.026,
+     "peak": " August"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.022,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.18,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8798d963a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'is on' location",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' on' x13, ' на' x7, 'On' x7. Probe: 'is on page' 0.27-0.37, 'is on vacation' 0.33, 'back of the box' 0.28; 'put the book on the table' 0.02, 'click on' 0.03, 'in chapter' 0.03. Two near misses keep ' on' after a verb (turn on, rely on).",
+ "selection": "random draw"
+}

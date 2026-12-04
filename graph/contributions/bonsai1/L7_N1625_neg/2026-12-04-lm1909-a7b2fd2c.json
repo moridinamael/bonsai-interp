@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-a7b2fd2c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N1625-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:16:43+00:00",
+ "recipe": {
+  "toolchain_commit": "8798d963a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N1625_neg/2026-12-04-lm1909-a7b2fd2c.tests.json"
+ },
+ "label": "' Research' right after 'Cancer' in charity and institute names (World Cancer Research Fund, Cancer Research UK)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N1625_neg/2026-12-04-lm1909-a7b2fd2c.tests.json",
+   "prereg_commit": "8798d963a",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.994,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.104,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.222,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.12,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.898,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.112,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.491,
+     "peak": " Research"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.191,
+     "peak": " Research"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.029,
+     "peak": " Science"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": " Foundation"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.026,
+     "peak": " Association"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " now"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": " World"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " shop"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.227,
+     "peak": " Health"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.024,
+     "peak": " Rockefeller"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.207,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8798d963a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'Cancer Research' names",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "Drawn pole is the - pole. Card: ' Research' x2 in World Cancer Research Fund, '.train', Psychology, no single token. Probe: 'Cancer Research Institute' 0.23, 'Cancer Research UK' 0.15, tf.train 0.35, 'National Research Council' 0.01, plain 'research' 0.00. Weak pole; one near miss keeps ' Research' without 'Cancer'.",
+ "selection": "random draw"
+}
