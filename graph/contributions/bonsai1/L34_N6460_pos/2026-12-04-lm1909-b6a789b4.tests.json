@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-b6a789b4",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N6460+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:07:11+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N6460",
+   "pole": "+",
+   "label": "a word-initial ' M' / ' m' split off as a lone letter token (rare words and names: M|insk, m|izzen, M|pg), not M-words that are whole tokens",
+   "fire": [
+    "The striker Mbappé scored twice in the second half.",
+    "The port of Mtwara lies in southern Tanzania.",
+    "Our tour went through the province of Mpumalanga.",
+    "The midfielder Mkhitaryan signed a new contract.",
+    "Prince Mstislav ruled the city for twenty years.",
+    "The young singer from Mzansi topped the charts.",
+    "The players tuned an mbira before the ceremony.",
+    "The rebels regrouped near Mbarara after the battle."
+   ],
+   "quiet": [
+    "The striker Messi scored twice in the second half.",
+    "The port of Mombasa lies in southern Kenya.",
+    "Our tour went through the province of Madrid.",
+    "The midfielder Modric signed a new contract.",
+    "Prince Michael ruled the city for twenty years.",
+    "The young singer from Memphis topped the charts.",
+    "The players tuned a guitar before the ceremony.",
+    "The rebels regrouped near Moscow after the battle."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split-off initial 'M'",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: ' M' x11, '-m', ' m', '-M' at the first piece of split words (Minsk, Mizen, moustache, Mpg). Probe: moustache/mizzen 0.43-0.49, Minsk 0.13, Mpg 0.22; whole-token Moscow/Madrid/Munich ~0.01. Near misses keep M-names that are likely single tokens. Tokenization of the fire names is assumed, not checked."
+}
