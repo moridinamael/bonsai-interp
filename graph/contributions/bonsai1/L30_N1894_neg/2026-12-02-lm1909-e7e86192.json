@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-e7e86192",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N1894-",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:29:35+00:00",
+ "recipe": {
+  "toolchain_commit": "d2a8ef376",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N1894_neg/2026-12-02-lm1909-e7e86192.tests.json"
+ },
+ "label": "formal, abstract, academic, or ideological prose in Arabic (peaking on ' ال') and Russian (peaking on ' «' and formal verbs), vs concrete everyday Arabic or formal English (broad pole; + pole is everyday/practical Russian)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N1894_neg/2026-12-02-lm1909-e7e86192.tests.json",
+   "prereg_commit": "d2a8ef376",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.457,
+     "peak": " ال"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.227,
+     "peak": " وال"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.313,
+     "peak": " لل"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.199,
+     "peak": " الب"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.501,
+     "peak": " ال"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.525,
+     "peak": " «"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.457,
+     "peak": "ывает"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.865,
+     "peak": " «"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.113,
+     "peak": " في"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.255,
+     "peak": " ال"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.237,
+     "peak": " بال"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.176,
+     "peak": " وال"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.06,
+     "peak": " بداية"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": "emporary"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.062,
+     "peak": " between"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.117,
+     "peak": " an"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.457,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d2a8ef376",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "formal abstract Arabic & Russian prose",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Card flags broad (2.60% >0.1 max, 0.21% >0.3 max). Probing showed a sharp register split: concrete everyday Arabic with multiple ' ال' articles stays low (0.065-0.126), while formal/abstract Arabic (0.41-0.91) and formal/abstract Russian (0.53-0.85) fire strongly. Formal French also fires moderately (~0.34), whereas formal English stays quiet (~0.08).",
+ "selection": "random draw"
+}
