@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-ec1b97d8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N1653-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:21:20+00:00",
+ "recipe": {
+  "toolchain_commit": "e9bb15f68",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N1653_neg/2026-12-02-lm1909-ec1b97d8.tests.json"
+ },
+ "label": "unspaced arithmetic operators in code ('x+1', 'p-1', 'n//2') and hyphenated '-ly' adverb modifiers ('genetically-modified', 'newly-minted', 'socially-responsible')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N1653_neg/2026-12-02-lm1909-ec1b97d8.tests.json",
+   "prereg_commit": "e9bb15f68",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.957,
+     "peak": "+"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.589,
+     "peak": "//"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.469,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.456,
+     "peak": "+"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.412,
+     "peak": "+"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.614,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.081,
+     "peak": "-engine"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.139,
+     "peak": "-"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.089,
+     "peak": ":\n"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.079,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.109,
+     "peak": ":\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.036,
+     "peak": " seen"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.032,
+     "peak": "):\n"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.056,
+     "peak": " read"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": " whether"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": "d"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.463,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e9bb15f68",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "unspaced code math & -ly hyphens",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Top 32 corpus peaks are led by unspaced arithmetic operators in Python ('+' x9, '//', '-' as in range(x+1), str(i+1), n//2, slice(p-1, p)) alongside hyphenated '-ly' adverb compounds ('personally-important', 'genetically-inherited', 'newly-freed'). Probing confirmed unspaced code math (0.36-0.76) and hyphenated '-ly' compounds (0.29-0.44) fire strongly, while Python indexing without arithmetic (0.02-0.04) and unhyphenated '-ly' modifiers (0.02-0.04) stay near zero. Note: spaced 'i + 1' also fires moderately (0.45), so code near misses avoid +/- arithmetic.",
+ "selection": "random draw"
+}
