@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-f868661a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N11069+",
+ "contributor": "lm1909",
+ "created": "2026-12-01T23:56:15+00:00",
+ "recipe": {
+  "toolchain_commit": "b396d535b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N11069_pos/2026-12-02-lm1909-f868661a.tests.json"
+ },
+ "label": "Token immediately preceding 'two' or a binary comparison between two items in Russian ('между этими ...'), Italian ('tra questi ...'), and Japanese ('AとBの ...'), where the pole promotes ' дв', ' due', and '二' (opposite to the - pole which promotes English ' two', Spanish ' dos', and French ' deux')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N11069_pos/2026-12-02-lm1909-f868661a.tests.json",
+   "prereg_commit": "b396d535b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.808,
+     "peak": "ими"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.609,
+     "peak": "ими"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.636,
+     "peak": "ими"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.026,
+     "peak": "ими"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.415,
+     "peak": " questi"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.322,
+     "peak": " questi"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.673,
+     "peak": "の"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.782,
+     "peak": "者の"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.061,
+     "peak": " с"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " этого"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.018,
+     "peak": "л"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": "них"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.091,
+     "peak": " le"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.057,
+     "peak": "ato"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.194,
+     "peak": "この"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.201,
+     "peak": "は"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.655,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b396d535b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pre-'two' in Russian/Italian/Japanese",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Direct logit effect promotes ' tw', ' дв', '二', ' due' while suppressing ' two', ' dos', ' deux', ' beiden', '两个'. Probing confirmed strong firing on Russian 'между этими ...' (0.77-0.96), Italian 'tra questi due ...' (0.45-0.46), and Japanese 'AとBの...' (0.36), while Russian/Italian/Japanese controls without binary comparison and English 'between these two' stay low.",
+ "selection": "random draw"
+}
