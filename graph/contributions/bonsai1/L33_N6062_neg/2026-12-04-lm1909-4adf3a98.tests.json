@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-4adf3a98",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N6062-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T23:56:12+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N6062",
+   "pole": "-",
+   "label": "the end of a Python def header line (where a docstring usually follows)",
+   "fire": [
+    "import os\n\n\ndef list_files(folder):\n    \"\"\"Return the files in folder.\"\"\"\n    return os.listdir(folder)",
+    "class Stack:\n    def push(self, item):\n        \"\"\"Add an item to the top.\"\"\"\n        self.items.append(item)",
+    "@app.route('/about')\ndef about():\n    \"\"\"Show the about page.\"\"\"\n    return render('about.html')",
+    "def total(prices):\n    \"\"\"Sum a list of prices.\"\"\"\n    return sum(prices)",
+    "class Timer:\n    def reset(self):\n        \"\"\"Set the clock back to zero.\"\"\"\n        self.t = 0",
+    "def greet(name):\n    \"\"\"Say hello to name.\"\"\"\n    print('hello', name)",
+    "import sys\n\n\ndef main():\n    \"\"\"Entry point.\"\"\"\n    run(sys.argv)",
+    "class Cache:\n    def clear(self):\n        \"\"\"Drop every entry.\"\"\"\n        self.data = {}"
+   ],
+   "quiet": [
+    "import os\n\nfolder = '.'\nif os.path.isdir(folder):\n    print(os.listdir(folder))",
+    "items = []\nfor item in range(10):\n    items.append(item)",
+    "app = make_app()\nwhile app.running:\n    app.step()",
+    "prices = [1, 2, 3]\nif prices:\n    print(sum(prices))",
+    "t = 5\nwhile t > 0:\n    t = t - 1",
+    "name = 'Ann'\nif name:\n    print('hello', name)",
+    "import sys\n\nfor arg in sys.argv:\n    print(arg)",
+    "data = {}\nwith open('cache.txt') as f:\n    data = f.read()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "end of def header",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Top 32 peak on '):\\n' (x10) after 'def name(...)' and on indentation before a docstring. Output promotes ';\\n', '{\\n'. Near misses end other block headers (if/for/while/with) with ':\\n'."
+}
