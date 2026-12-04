@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-d65af4f3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N2286+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:07:45+00:00",
+ "recipe": {
+  "toolchain_commit": "75a0b123f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N2286_pos/2026-12-04-lm1909-d65af4f3.tests.json"
+ },
+ "label": "subword continuation inside a sentence-initial negated adverb (In-exp-licably, Un-account-ably)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N2286_pos/2026-12-04-lm1909-d65af4f3.tests.json",
+   "prereg_commit": "75a0b123f",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.47,
+     "peak": "exp"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.141,
+     "peak": "account"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.491,
+     "peak": "exp"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.061,
+     "peak": " Unexpected"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.465,
+     "peak": "exp"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.102,
+     "peak": "ably"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.048,
+     "peak": "belie"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.41,
+     "peak": "exp"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.016,
+     "peak": " running"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.024,
+     "peak": "ely"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.018,
+     "peak": " night"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " Sadly"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": "omed"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.043,
+     "peak": " Odd"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " letter"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.275,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "75a0b123f",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split negated adverbs",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card had no single token (Amendment, Agency, ',\\n', 'exp' in Inexplicably, 'et' in d'ores et deja). Probe: only 'Unaccountably' reached 0.22; named entities stayed under 0.08. Testing the adverb-piece reading as the best guess.",
+ "selection": "random draw"
+}
