@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-e47147e7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N6551+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:34:05+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N6551_pos/2026-12-02-lm1909-e47147e7.tests.json"
+ },
+ "label": "multi-line procedural or code continuations that repeat a previously bound identifier or branch condition to close, modify, or follow up on the same object (e.g., snake_case file handles opened, read, and closed; 'if / elif / elif' chains; recipes discarding a previously named soaking liquid)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N6551_pos/2026-12-02-lm1909-e47147e7.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.483,
+     "peak": "_file"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.06,
+     "peak": "_file"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.436,
+     "peak": "_file"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.579,
+     "peak": "_file"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.251,
+     "peak": "elif"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.21,
+     "peak": "elif"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.446,
+     "peak": " liquid"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.174,
+     "peak": " syrup"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.027,
+     "peak": " open"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.055,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.114,
+     "peak": "_path"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.047,
+     "peak": ".recv"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.033,
+     "peak": "print"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " +="
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " peeled"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.344,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "repeated-identifier and multi-branch continuations",
+ "unit_kind": "contextual",
+ "confidence": 0.78,
+ "notes": "Top corpus examples in play look are multi-line code blocks repeating a handle/variable across statements ('descriptor_file.read() ... descriptor_file.close()', 'parser.add_subparsers ... parser.add_argument', 'if ... elif ...') and multi-sentence recipes repeating an earlier noun ('Remove the meat from the marinade ... Discard the marinade.'). Probing confirmed 0.24-0.45 on repeated file-handle close, discard-liquid follow-up, and 3-branch if/elif/elif versus 0.009-0.044 on single-mention/non-continuation near misses.",
+ "selection": "random draw"
+}

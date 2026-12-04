@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-bad38a9a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N3774+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:33:22+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N3774_pos/2026-12-02-lm1909-bad38a9a.tests.json"
+ },
+ "label": "article-spun or synonym-swapped SEO prose containing awkward periphrastic filler phrases ('some sort of', 'these kinds of', 'this kind of', 'by way of', 'makes use of', 'you're able to'), a very weak gate-closed pole (99.9% -x- echo above 0.1 max; only 16 corpus tokens exceed 0.3 max)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N3774_pos/2026-12-02-lm1909-bad38a9a.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.124,
+     "peak": " sort"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.239,
+     "peak": " sort"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.116,
+     "peak": " kind"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.143,
+     "peak": " order"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.085,
+     "peak": " kinds"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.169,
+     "peak": " way"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.137,
+     "peak": "vanized"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.119,
+     "peak": " when"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.126,
+     "peak": " some"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.125,
+     "peak": " once"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.068,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.119,
+     "peak": " Even"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.163,
+     "peak": "ings"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.11,
+     "peak": " counties"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.097,
+     "peak": " modular"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.084,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.711,
+    "median_fire": 0.131,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "article-spun SEO filler phrases",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card flags broad (3.2% >0.1 max) and gate-closed regime (-x- echo 100%); only 16 tokens in the entire corpus exceed 0.3 max, and 11 of the top 12 are synonym-swapped SEO spam firing on 'by way of', 'makes use of', 'these kinds of', 'some sort of', 'able to', 'in order to'. Probing showed 0.317 on one spun SEO sentence with 'some sort of'/'these kinds of' versus 0.05-0.12 on clean English with the same phrases, while other spun sentences stayed at the 0.08 -x- echo floor.",
+ "selection": "random draw"
+}

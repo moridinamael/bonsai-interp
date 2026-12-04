@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-2da23125",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N7052+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:33:54+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N7052_pos/2026-12-02-lm1909-2da23125.tests.json"
+ },
+ "label": "explicit mathematical or technical explanations of summation indices, subscripts, and named/quoted variables (such as 'i = 1, 2, ..., n, where the index is summed over ...' or 'where the variable \"x\" denotes ...'), contrasted with prose on the same scientific topics without symbolic index/variable meta-notation",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N7052_pos/2026-12-02-lm1909-2da23125.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.378,
+     "peak": " index"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.329,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.396,
+     "peak": " index"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.778,
+     "peak": " denotes"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.755,
+     "peak": " index"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.182,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.256,
+     "peak": " index"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.067,
+     "peak": "-rule"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": "ays"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.023,
+     "peak": " cache"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": " helps"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": "orting"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " against"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " longer"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.032,
+     "peak": " carefully"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.027,
+     "peak": " homework"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.576,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "mathematical index and variable notation",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Top corpus examples in play look fire on explicit index/variable explanations ('where the index is summed over', 'ri, i=1, 2, ...', 'the variable \"s\"', 'Where \"r\" is...', 'along the i-th row, i=1, 2, ..., n', 'subscript'). Probing showed 0.40-0.76 on index summation/range and quoted variable explanations versus 0.03-0.04 on plain physics/math prose.",
+ "selection": "random draw"
+}

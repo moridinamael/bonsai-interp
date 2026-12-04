@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-bdae0653",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N4555+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:33:51+00:00",
+ "recipe": {
+  "toolchain_commit": "cc0a5c4ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N4555_pos/2026-12-02-lm1909-bdae0653.tests.json"
+ },
+ "label": "proper names of major museums, art institutes, cultural venues, and research hospitals/medical centers (e.g., Museum of Modern Art, Massachusetts General Hospital, Dana-Farber, Art Institute), directly promoting ' institution' and ' Museum' (opposite pole fires on exhibitions, shows, and curatorial roles)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N4555_pos/2026-12-02-lm1909-bdae0653.tests.json",
+   "prereg_commit": "cc0a5c4ed",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.722,
+     "peak": " General"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.839,
+     "peak": " Modern"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.846,
+     "peak": "ber"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.118,
+     "peak": " Institute"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.348,
+     "peak": " Arts"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.212,
+     "peak": " Museum"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.622,
+     "peak": "ing"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.258,
+     "peak": " History"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " landscapes"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": " urgent"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": " market"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.034,
+     "peak": " coordinator"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " pot"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " brief"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.485,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cc0a5c4ed",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "named museums and research hospitals",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "All 16 top corpus examples in play look are named museums, cultural institutes, or major research hospitals (Dana-Farber, Neue Galerie, MICA, Museum of Modern Art, House of Blues, Museum of History and Industry, Massachusetts General Hospital, COSI, Massachusetts Eye and Ear), and the + pole promotes ' institution' and ' Museum'. Probing confirmed 0.62-0.84 on named museums/hospitals versus 0.005-0.010 on exhibitions and generic venues.",
+ "selection": "random draw"
+}
