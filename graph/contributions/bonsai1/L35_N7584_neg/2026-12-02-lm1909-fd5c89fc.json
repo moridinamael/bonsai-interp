@@ -1,0 +1,166 @@
+{
+ "id": "2026-12-02-lm1909-fd5c89fc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N7584-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:42:31+00:00",
+ "recipe": {
+  "toolchain_commit": "460a2cbce",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N7584_neg/2026-12-02-lm1909-fd5c89fc.tests.json"
+ },
+ "label": "Single-letter 't', 'T', or 'w' subword tokens beginning a BPE-split word (e.g., hyphenated '-t'/'-w', quoted '“t', rarer ' t'/' T' words, or German compound 'w')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N7584_neg/2026-12-02-lm1909-fd5c89fc.tests.json",
+   "prereg_commit": "460a2cbce",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.482,
+     "peak": "-t"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.179,
+     "peak": "-t"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.297,
+     "peak": "-t"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.566,
+     "peak": "t"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.559,
+     "peak": "t"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.056,
+     "peak": "ec"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.315,
+     "peak": " T"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.295,
+     "peak": "w"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.149,
+     "peak": "eg"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.02,
+     "peak": " har"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.01,
+     "peak": " about"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.049,
+     "peak": "ec"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " Europe"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.123,
+     "peak": " pr"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.306,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "460a2cbce",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split initial t/T/w subwords",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card shows 21+/32 top peaks on single-letter ' t', 'w', 't', ' T', 'T', '-t' BPE subword pieces; probes confirmed split pieces ('-t' in war-torn, 't' after curly quote, 'w' in German compounds, ' t'/' T' in rarer words) fire at 0.39-0.85 while whole-token words starting with t/w score <0.05.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " t",
+   "t",
+   "-t",
+   " T",
+   "T",
+   "w",
+   " w",
+   "-w"
+  ]
+ }
+}

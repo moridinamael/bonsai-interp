@@ -1,0 +1,57 @@
+{
+ "contribution": "2026-12-02-lm1909-dc7fe958",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N9834+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T06:21:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N9834",
+   "pole": "+",
+   "label": "The '?' / '(?' / ' ?' token inside code, regular expressions, URL query strings, or structured queries (does not fire on ordinary English question marks)",
+   "fire": [
+    "import re\nmatcher = re.compile(r'^(?P<dept>[a-z]+)/(?P<code_id>\\d+)$')",
+    "base = 'https://catalog.example.net/search?topic=botany&sort=year'",
+    "import re\nlinks = re.findall(r'<span.*?>(.*?)</span>', raw_html)",
+    "sparql_cmd = 'SELECT ?author ?title WHERE { ?book dc:title ?title }'",
+    "def build_url(host, token):\n    return host + '/verify?token=' + token",
+    "regex_rule = re.compile(r'(?:http|https)://[^\\s]+?(?=\\s|$)')",
+    "endpoint = 'https://metrics.example.org/v2/export?format=csv&days=7'",
+    "parser_pat = re.compile(r'^(?P<year>\\d{4})-(?P<month>\\d{2})')"
+   ],
+   "quiet": [
+    "Have you already checked whether the ferry runs on Sunday mornings?",
+    "Could the librarian help us locate the nineteenth-century county census?",
+    "Why did the municipal orchestra postpone its autumn concert until November?",
+    "Which trail leads directly from the visitor center to the north overlook?",
+    "import re\nmatcher = re.compile(r'^([a-z]+)/(\\d+)$')",
+    "base = 'https://catalog.example.net/archive/botany/year'",
+    "def build_url(host, slug):\n    return host + '/articles/' + slug",
+    "endpoint = 'https://metrics.example.org/v2/export/csv/weekly'"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ]
+ },
+ "short": "'?' token in code/regex/URLs",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "All 32/32 top corpus peaks are '?' / '(?' / ' ?' / ' (?', and 15/16 top examples are code/regex/URL/SPARQL syntax (-x- echo 100%). Probes confirmed code/regex/URL/SPARQL '?' scores 0.84-0.96 while ordinary English questions ending in '?' score only 0.04-0.09.",
+ "trigger": {
+  "tokens": [
+   "?",
+   "(?",
+   " ?",
+   " (?"
+  ]
+ }
+}

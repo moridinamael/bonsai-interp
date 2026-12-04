@@ -1,0 +1,61 @@
+{
+ "contribution": "2026-12-02-lm1909-fd5c89fc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N7584-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T06:21:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N7584",
+   "pole": "-",
+   "label": "Single-letter 't', 'T', or 'w' subword tokens beginning a BPE-split word (e.g., hyphenated '-t'/'-w', quoted '“t', rarer ' t'/' T' words, or German compound 'w')",
+   "fire": [
+    "After weeks on the beach, the sun-tanned lifeguards repainted the wooden watchtower.",
+    "A well-tuned harpsichord needs careful adjustment whenever the concert hall humidity shifts.",
+    "The sharp-tongued columnist drew dozens of angry letters after Tuesday's editorial.",
+    "The curator leaned closer and “talking softly, pointed out the faint signature on the frame.",
+    "The archaeologist held up the shard and “touched the glazed rim with gloved fingers.",
+    "The apothecary poured a bitter herbal tincture into the small amber bottle.",
+    "Orchestras across Europe still program Tchaikovsky symphonies for their winter gala concerts.",
+    "Die Gemeinde prüft regelmäßig das Trinkwasser aus dem tiefen Brunnen am Stadtrand."
+   ],
+   "quiet": [
+    "After weeks on the beach, the weathered lifeguards repainted the wooden watchtower.",
+    "A finely tuned harpsichord needs careful adjustment whenever the concert hall humidity shifts.",
+    "The outspoken columnist drew dozens of angry letters after Tuesday's editorial.",
+    "The curator leaned closer while talking softly about the faint signature on the frame.",
+    "The archaeologist held up the shard and gently touched the glazed rim with gloved fingers.",
+    "The apothecary poured a bitter herbal elixir into the small amber bottle.",
+    "Orchestras across Europe still program Beethoven symphonies for their winter gala concerts.",
+    "Die Gemeinde prüft regelmäßig das Handwerk der kleinen Betriebe am Stadtrand."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity-cli Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ]
+ },
+ "short": "split initial t/T/w subwords",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card shows 21+/32 top peaks on single-letter ' t', 'w', 't', ' T', 'T', '-t' BPE subword pieces; probes confirmed split pieces ('-t' in war-torn, 't' after curly quote, 'w' in German compounds, ' t'/' T' in rarer words) fire at 0.39-0.85 while whole-token words starting with t/w score <0.05.",
+ "trigger": {
+  "tokens": [
+   " t",
+   "t",
+   "-t",
+   " T",
+   "T",
+   "w",
+   " w",
+   "-w"
+  ]
+ }
+}
