@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-d35ba0fc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N12194+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:40:43+00:00",
+ "recipe": {
+  "toolchain_commit": "55ef6e264",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N12194_pos/2026-12-04-lm1909-d35ba0fc.tests.json"
+ },
+ "label": "the line break that ends a caption, credit or heading line before body text starts",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N12194_pos/2026-12-04-lm1909-d35ba0fc.tests.json",
+   "prereg_commit": "55ef6e264",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.092,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.118,
+     "peak": "Figure"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.116,
+     "peak": ":"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.704,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.122,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.166,
+     "peak": "Table"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.439,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.131,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.051,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.071,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.068,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.051,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.043,
+     "peak": " needs"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.044,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.037,
+     "peak": " visits"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.117,
+     "peak": "W"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.127,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "55ef6e264",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "newline after caption",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: '\\n' x13 after credit lines, headings and table rules, max only 7.5. Probe: a credit line + newline 0.11, a heading with colon 0.12, prose newline 0.03. Low confidence; recorded honestly.",
+ "selection": "random draw"
+}

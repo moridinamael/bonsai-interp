@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-cbd1cd86",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N10727+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:40:35+00:00",
+ "recipe": {
+  "toolchain_commit": "55ef6e264",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N10727_pos/2026-12-04-lm1909-cbd1cd86.tests.json"
+ },
+ "label": "a middle subword of a Japanese surname that follows a given name (Hiroshi Yam|ada, Hidehiko N|ish|iyama)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N10727_pos/2026-12-04-lm1909-cbd1cd86.tests.json",
+   "prereg_commit": "55ef6e264",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.434,
+     "peak": " Nak"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.348,
+     "peak": "ay"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.111,
+     "peak": "uros"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.107,
+     "peak": "ak"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.759,
+     "peak": "sum"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.401,
+     "peak": "ah"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.331,
+     "peak": "ash"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.014,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.02,
+     "peak": " Ohio"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " rain"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": " deal"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.085,
+     "peak": " Schul"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " Don"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": "per"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.34,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "55ef6e264",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Japanese surname piece",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card: surname pieces after given names (Japanese mostly; also 'Raj'nath, 'Guang'xi). Probe: 'Hidetoshi Nishimura' 0.76, 'Rajnath' 0.14, 'Guangxi' 0.17, a Western name 0.01. Near misses keep the frame with Western names.",
+ "selection": "random draw"
+}
