@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-b6c783ab",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N1479+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:27:41+00:00",
+ "recipe": {
+  "toolchain_commit": "0e0c4fa72",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N1479_pos/2026-12-03-lm1909-b6c783ab.tests.json"
+ },
+ "label": "a token starting with 'o' right after a token ending in 'o' (a split double o: ro|oster, bro|om, glo|om)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N1479_pos/2026-12-03-lm1909-b6c783ab.tests.json",
+   "prereg_commit": "0e0c4fa72",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.032,
+     "peak": "oster"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.782,
+     "peak": "om"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.426,
+     "peak": "om"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.92,
+     "peak": "om"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.18,
+     "peak": "ol"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.016,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.157,
+     "peak": "oze"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.012,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": "We"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.025,
+     "peak": " rac"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": "agoon"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.118,
+     "peak": "oon"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.022,
+     "peak": "ished"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.303,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0e0c4fa72",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split double-o",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'oster' (ro|oster), 'om', 'OLS' (TO|OLS), 'OL' (CO|OL), 'ons'. Tokenizer: rooster=ro|oster, broom=bro|om, gloom=glo|om, loom=lo|om, drool=dro|ol, swoop=swo|op, snooze=sno|oze, hooves=ho|oves. Near misses have an 'oo' piece after a non-o token (cuck|oo, p|oodle, bab|oon, rac|coon, h|oot, l|agoon, coc|oon). Probe: rooster 0.995, broom 0.85, gloom 0.45; cuckoo/baboon 0.01, cocoon 0.14.",
+ "selection": "random draw"
+}

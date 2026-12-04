@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-03-lm1909-f4b715d3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N12084+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:26:44+00:00",
+ "recipe": {
+  "toolchain_commit": "0e0c4fa72",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N12084_pos/2026-12-03-lm1909-f4b715d3.tests.json"
+ },
+ "label": "' {⏎' opening a nested dict/object inside a list in code or JSON",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N12084_pos/2026-12-03-lm1909-f4b715d3.tests.json",
+   "prereg_commit": "0e0c4fa72",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.325,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.387,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.483,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.404,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.326,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.344,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.271,
+     "peak": " {\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.363,
+     "peak": " {\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": "print"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": "ENGINE"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.069,
+     "peak": "\","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": "config"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.041,
+     "peak": "payload"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": "red"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.353,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0e0c4fa72",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "nested '{' line",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' {\\n' x9 in Django/JSON lists. Probe: 0.33-0.37 on ' {\\n' in list-of-dicts; plain def 0. The - pole takes ' [\\n'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " {\n"
+  ]
+ }
+}

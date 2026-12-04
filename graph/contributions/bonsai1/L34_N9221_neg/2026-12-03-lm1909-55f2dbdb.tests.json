@@ -1,0 +1,56 @@
+{
+ "contribution": "2026-12-03-lm1909-55f2dbdb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N9221-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:56:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N9221",
+   "pole": "-",
+   "label": "the token ' St' / 'St' where a word is split into St + rest (St. Louis, St|uck, St|udebaker)",
+   "fire": [
+    "We spent a long weekend in St. Paul with my cousins.",
+    "My grandfather drove an old Studebaker to church every Sunday.",
+    "The bill was amended by Representative Stupak last spring.",
+    "She grew up near St. Andrews on the Scottish coast.",
+    "Our flight to St. Petersburg was delayed by snow.",
+    "The band's new single is called Stuck On You.",
+    "He named his boat Sturdy Girl after his daughter.",
+    "The church of St. Mary stands at the end of the road."
+   ],
+   "quiet": [
+    "We spent a long weekend in Stockholm with my cousins.",
+    "My grandfather drove an old Chevrolet to church every Sunday.",
+    "The bill was amended by Representative Lopez last spring.",
+    "She grew up near Saint Andrews on the Scottish coast.",
+    "Our flight to Stuttgart was delayed by snow.",
+    "The band's new single is called Stop And Stare.",
+    "He named his boat Strong Girl after his daughter.",
+    "The church of Saint Mary stands at the end of the road."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split-off 'St' token",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Probe: split 'St' (St. Louis, St|uck, St|urdy) 0.41-0.47; single-token St-words (Stubborn->Stub, Strong, stunned) near 0. The + pole also peaks on St/st (German st|ärker, St|ages), so the pole sign may depend on what follows.",
+ "trigger": {
+  "tokens": [
+   " St",
+   "St",
+   " st",
+   "st",
+   "-st"
+  ]
+ }
+}

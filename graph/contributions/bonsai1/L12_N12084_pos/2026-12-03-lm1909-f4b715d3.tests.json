@@ -1,0 +1,52 @@
+{
+ "contribution": "2026-12-03-lm1909-f4b715d3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N12084+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:56:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N12084",
+   "pole": "+",
+   "label": "' {⏎' opening a nested dict/object inside a list in code or JSON",
+   "fire": [
+    "users = [\n    {\n        \"id\": 1,\n        \"name\": \"Ann\"\n    },\n]",
+    "DATABASES = [\n    {\n        \"ENGINE\": \"sqlite3\",\n    }\n]",
+    "{\n  \"items\": [\n    {\n      \"sku\": \"A12\",\n      \"qty\": 3\n    }\n  ]\n}",
+    "routes = [\n    {\n        \"path\": \"/home\",\n        \"view\": home,\n    },\n]",
+    "data = {\n    \"config\": [\n        {\n            \"key\": \"x\"\n        }\n    ]\n}",
+    "tests = [\n    {\n        \"input\": 2,\n        \"output\": 4,\n    },\n]",
+    "payload = [\n    {\n        \"op\": \"add\",\n        \"path\": \"/a\"\n    }\n]",
+    "colors = [\n    {\n        \"name\": \"red\",\n        \"hex\": \"#f00\"\n    },\n]"
+   ],
+   "quiet": [
+    "users = [\"Ann\", \"Bob\", \"Cid\"]\nprint(len(users))",
+    "DATABASES = {\"ENGINE\": \"sqlite3\"}\nDEBUG = True",
+    "items = [\"A12\", \"B7\"]\ncount = 3",
+    "routes = (\"/home\", \"/about\")\nview = home",
+    "config = dict(key=\"x\", mode=2)\nrun(config)",
+    "tests = [2, 4, 6, 8]\nexpected = 20",
+    "payload = \"add /a\"\nsend(payload)",
+    "colors = [\"red\", \"green\"]\nhexes = [\"#f00\", \"#0f0\"]"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "nested '{' line",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' {\\n' x9 in Django/JSON lists. Probe: 0.33-0.37 on ' {\\n' in list-of-dicts; plain def 0. The - pole takes ' [\\n'.",
+ "trigger": {
+  "tokens": [
+   " {\n"
+  ]
+ }
+}

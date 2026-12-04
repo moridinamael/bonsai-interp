@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-251a8d99",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N8649+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:27:33+00:00",
+ "recipe": {
+  "toolchain_commit": "0e0c4fa72",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N8649_pos/2026-12-03-lm1909-251a8d99.tests.json"
+ },
+ "label": "a plural surname paired with another ('the Hatfields and the McCoys'): fires on the family names",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N8649_pos/2026-12-03-lm1909-251a8d99.tests.json",
+   "prereg_commit": "0e0c4fa72",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.672,
+     "peak": " Mc"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.693,
+     "peak": " Vander"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.434,
+     "peak": " Mont"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.27,
+     "peak": " St"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.335,
+     "peak": " Moz"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.306,
+     "peak": " Ob"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.227,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.358,
+     "peak": "h"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " farming"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " families"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " merchants"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " attended"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": "ies"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": "ollywood"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.347,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0e0c4fa72",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "paired plural surnames",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card is mixed (verbose_name_plural, the George Clooneys of the world, Clantons and McLaurys, Galileos, Semmelweises); output promotes plural nouns. Probe: McLaurys 0.92, McCoys 0.40, Beethovens 0.38, Newtons 0.47; singular 'Smith and Jones' 0.01, 'the future Picassos' 0.00.",
+ "selection": "random draw"
+}
