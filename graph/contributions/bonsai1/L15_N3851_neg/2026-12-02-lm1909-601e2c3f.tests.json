@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-601e2c3f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N3851-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T06:08:32+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N3851",
+   "pole": "-",
+   "label": "terse single-line inline or header comments (# or //) in source code",
+   "fire": [
+    "def split_records(blob):\n    # input: newline-delimited utf-8 payload\n    return [row for row in blob.splitlines() if row]\n",
+    "def dot_product(lhs, rhs):\n    # type: (Sequence[float], Sequence[float]) -> float\n    return sum(a * b for a, b in zip(lhs, rhs))\n",
+    "import argparse, csv\n# script for merging quarterly ledger files\ndef main():\n    return 0\n",
+    "class RingBuffer:\n    def put(self, val):\n        # overwrite oldest slot when full\n        self._data[self._idx] = val\n",
+    "def decode_frame(pkt):\n    # offset 4 holds payload length\n    size = pkt[4]\n    return pkt[5:5 + size]\n",
+    "def cache_lookup(store, key):\n    # fallback to empty tuple on miss\n    return store.get(key, ())\n",
+    "function clampValue(x, lo, hi) {\n    // restrict scalar to closed interval\n    return Math.min(hi, Math.max(lo, x));\n}\n",
+    "#!/usr/bin/env bash\n# target: archive directory for nightly logs\ntar -czf \"$1/logs.tar.gz\" /var/log/app\n"
+   ],
+   "quiet": [
+    "def parse_lines(text):\n    \"\"\"Return non-empty trimmed strings from text.\"\"\"\n    return [item.strip() for item in text.splitlines() if item.strip()]\n",
+    "def vector_sum(xs, ys):\n    \"\"\"Add two numeric sequences element by element.\"\"\"\n    return [u + v for u, v in zip(xs, ys)]\n",
+    "import json, pathlib\ndef load_manifest(p):\n    return json.loads(pathlib.Path(p).read_text())\n",
+    "class BoundedStack:\n    def add(self, entry):\n        self._items.append(entry)\n        return len(self._items)\n",
+    "def read_packet(raw):\n    header = raw[:4]\n    body = raw[4:]\n    return header, body\n",
+    "def fetch_entry(mapping, name):\n    if name in mapping:\n        return mapping[name]\n    return None\n",
+    "function wrapAngle(deg) {\n    const mod = deg % 360;\n    return mod < 0 ? mod + 360 : mod;\n}\n",
+    "#!/usr/bin/env bash\nmkdir -p \"$1/backups\"\ncp -r /etc/nginx \"$1/backups/\"\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon (high)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "terse code comments",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Fires strongly on terse/annotation/header code comments (# type:, # input:, # script, # helper, and // comments), while uncommented code and triple-quoted docstrings stay quiet; opposite + pole fires on full-sentence capitalized prose Python comments (# The ..., # We ..., # These ...)."
+}
