@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-02-lm1909-2b7aa258",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N2946-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T10:40:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N2946",
+   "pole": "-",
+   "label": "context immediately preceding 'tf' or 'cf' tokens (TensorFlow 'tf.', citation 'cf.', cystic fibrosis 'CFTR')",
+   "fire": [
+    "import tensorflow as tf\ndef compute_loss(logits, labels):\n    reshaped = tf.reshape(labels, [-1, 1])\n    loss = tf.nn.sparse_softmax_cross_entropy_with_logits(labels=reshaped, logits=logits)\n    return tf.reduce_mean(loss)",
+    "import tensorflow as tf\ndef build_optimizer(lr):\n    step = tf.Variable(0, trainable=False)\n    decay = tf.train.exponential_decay(lr, step, 1000, 0.96)\n    return tf.train.AdamOptimizer(decay)",
+    "import tensorflow as tf\nclass AutoEncoder:\n    def encode(self, x):\n        hidden = tf.layers.dense(x, 128, activation=tf.nn.relu)\n        self.latent = tf.layers.dense(hidden, 32)\n        return self.latent",
+    "import tensorflow as tf\ndef normalize_batch(inputs):\n    mean, var = tf.nn.moments(inputs, axes=[0])\n    eps = 1e-5\n    output = tf.nn.batch_normalization(inputs, mean, var, None, None, eps)",
+    "The apostle emphasizes that faith must be accompanied by active compassion toward the poor (James 2:17; cf. 1 John 3:18 and Matthew 25:40).",
+    "Early manuscript witnesses preserve a slightly shorter reading of the blessing in the second chapter (Luke 2:14; cf. Romans 5:1 in the Vulgate).",
+    "Cystic fibrosis arises when mutations produce a defective chloride channel protein, so modern therapies aim to restore the activity of CFTR across epithelial membranes.",
+    "Newborn screening programs now detect most carriers of the mutated gene early in infancy, allowing clinicians to monitor CFTR function before severe lung damage develops."
+   ],
+   "quiet": [
+    "import numpy as np\ndef compute_loss(logits, labels):\n    shifted = logits - np.max(logits, axis=-1, keepdims=True)\n    probs = np.exp(shifted) / np.sum(np.exp(shifted), axis=-1, keepdims=True)\n    return -np.mean(np.log(probs[np.arange(len(labels)), labels]))",
+    "import torch\ndef build_optimizer(params, lr):\n    optimizer = torch.optim.Adam(params, lr=lr)\n    scheduler = torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma=0.96)\n    return optimizer, scheduler",
+    "import torch.nn as nn\nclass AutoEncoder(nn.Module):\n    def encode(self, x):\n        hidden = nn.functional.relu(self.fc1(x))\n        self.latent = self.fc2(hidden)\n        return self.latent",
+    "import numpy as np\ndef normalize_batch(inputs):\n    mean = np.mean(inputs, axis=0)\n    var = np.var(inputs, axis=0)\n    output = (inputs - mean) / np.sqrt(var + 1e-5)",
+    "Several commentators emphasize that ethical obligations extend beyond local kin networks to include strangers (James 2:17; see also Leviticus 19:34).",
+    "Medieval copyists occasionally harmonized parallel passages in the synoptic gospels when transcribing liturgical books (Luke 2:14; see Mark 1:11).",
+    "Huntington disease results from an expanded trinucleotide repeat in a neural protein, prompting trials designed to lower mutant huntingtin levels in brain tissue.",
+    "Genetic counseling clinics screen prospective parents for inherited hemoglobin disorders, enabling specialists to track red blood cell stability throughout early childhood."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "pre-'tf' / pre-'cf' context",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "L35 final-layer pole whose top peaks sit right before 'tf.' calls in TensorFlow code, 'cf.' in biblical/scholarly references, and 'CFTR' in cystic fibrosis text; opposite logit direction promotes 'CF'/'cf'/'TF'/'tf'."
+}
