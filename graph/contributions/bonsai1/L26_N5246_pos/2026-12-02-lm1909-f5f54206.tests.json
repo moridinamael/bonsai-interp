@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-f5f54206",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N5246+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T08:48:08+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N5246",
+   "pole": "+",
+   "label": "Python class definitions inheriting from a specific base class (such as TestCase, Exception, Form, Widget, Config, or dict), contrasted with the - pole's standalone/object base classes",
+   "fire": [
+    "import unittest\nfrom billing.ledger import Ledger\n\n\nclass LedgerBalanceTest(unittest.TestCase):\n    def setUp(self):\n        self.ledger = Ledger()",
+    "from django import forms\n\n\nclass ShippingAddressForm(forms.Form):\n    street = forms.CharField(max_length=120)",
+    "class TransportError(Exception):\n    pass\n\n\nclass ConnectionTimeoutError(TransportError):\n    \"\"\"Raised when a remote socket stops responding.\"\"\"",
+    "from PySide2.QtWidgets import QDialog\n\n\nclass ExportSettingsDialog(QDialog):\n    def __init__(self, parent=None):\n        super().__init__(parent)",
+    "from app.settings import BaseConfig\n\n\nclass StagingConfig(BaseConfig):\n    TESTING = True\n    LOG_LEVEL = 'INFO'",
+    "from unittest import TestCase\nfrom parser.tokens import tokenize\n\n\nclass TokenizerEdgeCaseTests(TestCase):\n    def test_empty_stream(self):\n        self.assertEqual(tokenize(''), [])",
+    "from PyQt5.QtWidgets import QPushButton\n\n\nclass CancelUploadButton(QPushButton):\n    \"\"\"Toolbar button that aborts active file transfers.\"\"\"",
+    "from collections import OrderedDict\n\n\nclass CaseInsensitiveDict(OrderedDict):\n    def __getitem__(self, key):\n        return super().__getitem__(key.lower())"
+   ],
+   "quiet": [
+    "import os\nimport sqlite3\n\n\nclass SessionManager(object):\n    def __init__(self, db_path):\n        self.db_path = db_path",
+    "from typing import List\n\n\nclass Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        return 0",
+    "import json\nimport hashlib\n\n\nclass ManifestBuilder():\n    def build(self, items):\n        return json.dumps(items)",
+    "import logging\n\nLOGGER = logging.getLogger(__name__)\n\n\nclass MetricsDispatcher(object):\n    def emit(self, name, value):\n        LOGGER.info('%s=%s', name, value)",
+    "from math import sqrt\n\n\nclass VectorUtils(object):\n    @staticmethod\n    def norm(x, y):\n        return sqrt(x * x + y * y)",
+    "import threading\n\n\nclass TokenBucket:\n    def __init__(self, capacity):\n        self.capacity = capacity",
+    "import socket\n\n\nclass RelayAdapter(object):\n    \"\"\"Adapter wrapping raw TCP sockets.\"\"\"\n    def close(self):\n        pass",
+    "import csv\n\n\nclass RowIndexer():\n    def __init__(self, delimiter=','):\n        self.delimiter = delimiter"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "Antigravity CLI, Gemini 4 Neon (High)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python subclass definition",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Sharp opposite-pole distinction in Python code: + pole fires on the class name in 'class Foo(ConcreteBase):' (especially TestCase, Exception/Error, Form, Widget, Config, Document), suppressing '(object' and ':\\n' and promoting 'inherit'; - pole (max -221) fires on standalone/base classes 'class Foo(object):', 'class Foo():', or 'class Foo:'. Probed 8 multi-line snippets: concrete subclasses 0.22-0.85 vs object/empty/no-base classes 0.02-0.05."
+}
