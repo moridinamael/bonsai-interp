@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-04-lm1909-6dd782b5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N6369-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:14:39+00:00",
+ "recipe": {
+  "toolchain_commit": "6c6803d73",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N6369_neg/2026-12-04-lm1909-6dd782b5.tests.json"
+ },
+ "label": "' l' as the bare word-initial piece of a word the tokenizer splits (l|entes, l|ugs, l|unes), and similar split pieces like ' ob' (ob|ispo)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N6369_neg/2026-12-04-lm1909-6dd782b5.tests.json",
+   "prereg_commit": "6c6803d73",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.402,
+     "peak": " l"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.302,
+     "peak": " l"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.572,
+     "peak": " l"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.225,
+     "peak": " un"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.068,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.501,
+     "peak": " ob"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.002,
+     "peak": " mechanic"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.163,
+     "peak": " lag"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.221,
+     "peak": " camp"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " battery"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.339,
+     "peak": " ab"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.19,
+     "peak": " un"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.042,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.216,
+     "peak": " cur"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " mechanic"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.163,
+     "peak": " ver"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.703,
+    "median_fire": 0.264,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6c6803d73",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split-word piece ' l'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: ' l' x11 of top 32, ' ob'/' Ob' x5, in Spanish and English (breaker l|ugs); mirror of the held + pole (' br' split piece). Probe: 'los lentes' 0.67, 'el obispo' 0.61, 'breaker lugs' 0.89, English sentence with no split ' l' 0.02. Tokenization of the new l-words not checked.",
+ "selection": "random draw"
+}
