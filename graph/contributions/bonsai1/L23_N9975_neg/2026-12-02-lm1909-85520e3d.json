@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-85520e3d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N9975-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:12:24+00:00",
+ "recipe": {
+  "toolchain_commit": "f5407ac29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N9975_neg/2026-12-02-lm1909-85520e3d.tests.json"
+ },
+ "label": "discourse pivot from scarcity, rarity, or negation ('few', 'rarely', 'seldom', 'most do not') to the small surviving or exceptional subset ('those that do', 'and when they do', 'what little remains')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N9975_neg/2026-12-02-lm1909-85520e3d.tests.json",
+   "prereg_commit": "f5407ac29",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.682,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.674,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.621,
+     "peak": " when"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.622,
+     "peak": " what"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.635,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.408,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.508,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.541,
+     "peak": " those"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " those"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.24,
+     "peak": " who"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.176,
+     "peak": " when"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.038,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.158,
+     "peak": " leaving"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.102,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.075,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.052,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.621,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f5407ac29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "rarity-to-exception discourse pivot",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Direct logit output of - pole promotes 'remaining', 'surviving', 'existing', 'few', 'when', 'available', 'exist'. Probing showed a clean double dissociation: rarity+pivot fired 0.42-0.61, while abundance+pivot (0.07-0.18) and rarity-without-pivot (0.06-0.11) stayed low.",
+ "selection": "random draw"
+}

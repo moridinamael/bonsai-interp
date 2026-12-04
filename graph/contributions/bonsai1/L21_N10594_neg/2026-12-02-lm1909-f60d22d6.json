@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-f60d22d6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N10594-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:12:06+00:00",
+ "recipe": {
+  "toolchain_commit": "f5407ac29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N10594_neg/2026-12-02-lm1909-f60d22d6.tests.json"
+ },
+ "label": "technical or domain noun acting as a pre-nominal modifier before a metric, property, output, or head noun (e.g. 'disease risk', 'trial data', 'charging parameters', 'folding behavior')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N10594_neg/2026-12-02-lm1909-f60d22d6.tests.json",
+   "prereg_commit": "f5407ac29",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.494,
+     "peak": " disease"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.384,
+     "peak": " trial"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.216,
+     "peak": " polymer"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.312,
+     "peak": " furnace"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.309,
+     "peak": "cam"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.47,
+     "peak": "ance"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.392,
+     "peak": " enzyme"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.213,
+     "peak": " account"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.054,
+     "peak": " elderly"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": " European"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.064,
+     "peak": " chamber"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.1,
+     "peak": " server"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": " copper"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.076,
+     "peak": "uge"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.136,
+     "peak": " database"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.348,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f5407ac29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "domain noun modifier before metric",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card flagged broad (1.2% > 0.1 max); logit output promotes 'structure', 'components', 'volume', 'behavior', 'parameters', 'properties', '-related', '-based'. Probing showed pre-nominal domain modifiers before metric/property heads ('heart disease risk' 0.56, 'vaccine trial data' 0.49, 'footage needed' 0.48, 'thermistor resistances' 0.35, 'charging parameters' 0.31, 'folding behavior' 0.31) outscore the same domain nouns used outside compound modification (0.02-0.23).",
+ "selection": "random draw"
+}

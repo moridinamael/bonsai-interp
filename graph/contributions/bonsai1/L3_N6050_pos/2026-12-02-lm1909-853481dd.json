@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-853481dd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N6050+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:12:14+00:00",
+ "recipe": {
+  "toolchain_commit": "f5407ac29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N6050_pos/2026-12-02-lm1909-853481dd.tests.json"
+ },
+ "label": "dense gate-closed (-x- echo, 88.6% > 0.1 max) unit peaking on 'ach'/'och'/'vascular' subwords (e.g. trachea, trachoma, brachial, microvascular)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N6050_pos/2026-12-02-lm1909-853481dd.tests.json",
+   "prereg_commit": "f5407ac29",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 8,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.87,
+     "peak": "ache"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.91,
+     "peak": "ach"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.653,
+     "peak": "ach"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.795,
+     "peak": "vascular"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.898,
+     "peak": "bach"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.501,
+     "peak": " stomach"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.79,
+     "peak": "ach"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.813,
+     "peak": "och"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.364,
+     "peak": " breathing"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.501,
+     "peak": "atitis"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.715,
+     "peak": " vascular"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.433,
+     "peak": " spot"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.342,
+     "peak": "abs"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.466,
+     "peak": " kilometers"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.483,
+     "peak": " abdomen"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.323,
+     "peak": " bleak"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.961,
+    "median_fire": 0.804,
+    "near_misses_at_0.3": 8
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f5407ac29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense -x- echo (peaks on ach/och)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.3,
+ "notes": "Card flags DENSE (88.6% of tokens > 0.1 max, 12.3% > 0.3 max, max 0.81) and 100% -x- echo gate-closed regime (even the - pole is max -0.25 with 100% -g +u leak). Probing confirmed near misses routinely fire 0.36-0.55 (> 0.30) even while ach/och/vascular words peak at 0.81-0.91. Expected to fail near-misses >= 0.30; recorded honestly as dense / positional.",
+ "selection": "random draw"
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-ebde7c9c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N8915-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T05:54:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N8915",
+   "pole": "-",
+   "label": "dummy test-fixture and resource-creation string literals ('test', 'Test', 'Creating', 'creating', 'new') inside source code, opposing general prose creation verbs on the + pole",
+   "fire": [
+    "def ensure_cache(path):\n    if not os.path.isdir(path):\n        logger.info('Creating cache directory: %s', path)\n        os.makedirs(path)",
+    "def verify_signup(client):\n    form = {'username': 'testaccount', 'email': 'a@example.com'}\n    return client.post('/signup', data=form)",
+    "def check_invoice_model(self):\n    inv = Invoice.objects.create(title='Test invoice', total=42)\n    self.assertEqual(inv.total, 42)",
+    "def check_webhook(self):\n    resp = self.client.get('/test_webhook/ping/')\n    self.assertEqual(resp.status_code, 200)",
+    "def init_database(conn):\n    print('Creating database schema for %s' % conn.name)\n    conn.execute('CREATE TABLE items (id INT)')",
+    "def build_widget_fixture():\n    cfg = {'name': 'TestWidget', 'enabled': True}\n    return Widget(**cfg)",
+    "def make_temp_bundle(root):\n    debug('creating temporary bundle in %s' % root)\n    return tempfile.mkdtemp(dir=root)",
+    "def reset_credentials(client):\n    body = {'user': 'bob', 'password1': 'newsecret', 'password2': 'newsecret'}\n    return client.post('/reset', json=body)"
+   ],
+   "quiet": [
+    "def list_archive(folder):\n    if os.path.isdir(folder):\n        logger.info('Reading archive folder: %s', folder)\n        return sorted(os.listdir(folder))",
+    "def handle_onboarding(client):\n    payload = {'username': 'ops_admin', 'email': 'ops@example.org'}\n    return client.post('/onboard', data=payload)",
+    "def load_billing_entry(self):\n    rec = Invoice.objects.get(title='Monthly invoice', total=42)\n    self.assertEqual(rec.total, 42)",
+    "def poll_health_endpoint(self):\n    reply = self.client.get('/live_webhook/status/')\n    self.assertEqual(reply.status_code, 200)",
+    "The chemistry instructor graded a demanding lab test for the sophomore class.",
+    "Our local council is creating a shaded bicycle path beside the river levee.",
+    "Several bakers spent the morning creating intricate sugar sculptures for the fair.",
+    "The driving examiner explained the parallel parking test before entering the car."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code string literals ('test'/'Creating')",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Opposite + pole (max 67.0) fires on general prose creation/making/building verbs. Probing confirmed a clean double dissociation: multi-line Python snippets with 'Creating ...' / 'test...' / 'Test ...' string literals fired 0.40-0.95, while identical code with non-test/non-creating strings (0.14-0.17) and prose containing 'test'/'creating' (0.02-0.13) stayed low."
+}

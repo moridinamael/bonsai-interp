@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-c3954f4c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N5456+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T06:12:13+00:00",
+ "recipe": {
+  "toolchain_commit": "f5407ac29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N5456_pos/2026-12-02-lm1909-c3954f4c.tests.json"
+ },
+ "label": "pre-nominal / attributive or generic venue institutional nouns (e.g. 'university and college [museums]', 'hospital and clinic [staff]', 'on [store] shelves', 'hit [theaters]'), opposing plural/counted commercial businesses on the - pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N5456_pos/2026-12-02-lm1909-c3954f4c.tests.json",
+   "prereg_commit": "f5407ac29",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.019,
+     "peak": " literacy"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.317,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.346,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.371,
+     "peak": " hit"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.384,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.744,
+     "peak": " public"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.286,
+     "peak": " three"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.23,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " January"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.143,
+     "peak": " federal"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.058,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.038,
+     "peak": " prom"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " cargo"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.088,
+     "peak": " refriger"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.031,
+     "peak": " wooden"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.089,
+     "peak": " guild"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.332,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f5407ac29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "attributive / generic institutional venues",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Direct logit output of + promotes singular institutional nouns ('station', 'school', 'institution', 'studio', 'agency', 'university', 'museum', 'office', 'hospital'), whereas - promotes plural/counted businesses ('businesses', 'banks', 'companies', 'firms', 'pubs', Chinese 一家/两家). Probing confirmed 0.34-0.71 on attributive/generic institutional venues and <= 0.10 on plural/counted commercial businesses.",
+ "selection": "random draw"
+}
