@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-989785da",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N8643+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:02:24+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N8643",
+   "pole": "+",
+   "label": "punctuation inside exception declarations in code: the comma in 'except (A, B)' and the colon after 'Raises'",
+   "fire": [
+    "    try:\n        conn = open_db()\n    except (ConnectionError, TimeoutError) as err:\n        log(err)",
+    "    def load(path):\n        \"\"\"Load a file.\n\n        Raises:\n            FileNotFoundError: if missing.\n        \"\"\"",
+    "    try:\n        value = int(text)\n    except (ValueError, TypeError):\n        value = 0",
+    "    :param name: the user name\n    :raises: :class:`KeyError` if unknown\n    \"\"\"",
+    "    try:\n        data = parse(raw)\n    except (KeyError, IndexError), e:\n        print e",
+    "        Returns:\n            int: the count\n\n        Raises:\n            RuntimeError: on failure",
+    "    try:\n        sock.send(buf)\n    except (socket.error, OSError) as exc:\n        retry()",
+    "    try:\n        tree = etree.parse(f)\n    except (etree.XMLSyntaxError, IOError):\n        tree = None"
+   ],
+   "quiet": [
+    "    try:\n        conn = open_db()\n    finally:\n        conn.close()",
+    "    def load(path):\n        \"\"\"Load a file.\n\n        Returns:\n            str: the contents.\n        \"\"\"",
+    "    pair = (value, text)\n    total = sum(pair)",
+    "    :param name: the user name\n    :returns: the user id\n    \"\"\"",
+    "    for key, value in data.items():\n        print key, value",
+    "        Args:\n            path (str): the file\n\n        Returns:\n            int: the count",
+    "    point = (sock.x, sock.y)\n    draw(point)",
+    "    tree = etree.parse(f)\n    root = tree.getroot()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "exception-list punctuation",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probe: except (OSError, IOError) 0.77 vs a plain tuple 0.01."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-b0b35552",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N4170-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:02:24+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N4170",
+   "pole": "-",
+   "label": "'#' and line starts in a comment-only header block at the top of a script",
+   "fire": [
+    "#!/usr/bin/env python3\n#\n# backup.py\n# Copies the data folder to the archive.",
+    "#!/bin/bash\n#\n# deploy.sh - push the build to the server\n#",
+    "# -*- coding: utf-8 -*-\n#\n# Copyright 2015 the authors\n# Licensed under the MIT license",
+    "#!/usr/bin/env python\n#\n#   parser.py\n#   reads the config files",
+    "#!/usr/bin/perl\n#\n# report.pl\n# builds the weekly report",
+    "#!/usr/bin/env ruby\n#\n# sync.rb -- mirror two folders\n#",
+    "# -*- coding: utf-8 -*-\n#\n# Gnome Photos - a photo viewer\n#",
+    "#!/usr/bin/env python\n#\n# This file is part of the toolkit.\n#"
+   ],
+   "quiet": [
+    "import shutil\n\ndef backup(src, dst):\n    shutil.copytree(src, dst)",
+    "rsync -av build/ server:/var/www/\necho done",
+    "from setuptools import setup\nsetup(name='tool', version='1.0')",
+    "import json\n\nwith open('config.json') as f:\n    cfg = json.load(f)",
+    "my $total = 0;\nforeach my $row (@rows) { $total += $row; }",
+    "require 'fileutils'\nFileUtils.cp_r('a', 'b')",
+    "class Viewer:\n    def show(self, photo):\n        return photo",
+    "def main():\n    toolkit.run()\n\nmain()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "script comment header",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card flags broad; probe showed code without comments around 0.30 and speaker colons 0.37, so this may fail."
+}

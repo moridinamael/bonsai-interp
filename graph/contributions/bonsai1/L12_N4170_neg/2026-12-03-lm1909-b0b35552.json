@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-b0b35552",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N4170-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:25:02+00:00",
+ "recipe": {
+  "toolchain_commit": "29aaf2ede",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N4170_neg/2026-12-03-lm1909-b0b35552.tests.json"
+ },
+ "label": "'#' and line starts in a comment-only header block at the top of a script",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N4170_neg/2026-12-03-lm1909-b0b35552.tests.json",
+   "prereg_commit": "29aaf2ede",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.758,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.672,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.801,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.763,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.586,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.557,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.801,
+     "peak": "#"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.763,
+     "peak": "#"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.265,
+     "peak": "def"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.14,
+     "peak": "/www"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.058,
+     "peak": "from"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.436,
+     "peak": " json"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.33,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.089,
+     "peak": "require"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.194,
+     "peak": "class"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.189,
+     "peak": "def"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.76,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "29aaf2ede",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "script comment header",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card flags broad; probe showed code without comments around 0.30 and speaker colons 0.37, so this may fail.",
+ "selection": "random draw"
+}
