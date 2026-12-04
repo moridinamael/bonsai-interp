@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-1dc16dff",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N10647-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:42:03+00:00",
+ "recipe": {
+  "toolchain_commit": "7efdc3272",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N10647_neg/2026-12-02-lm1909-1dc16dff.tests.json"
+ },
+ "label": "Evaluation, quantity, and group tokens ('counts', 'estimates', 'errors', 'measures', 'crowds', 'Test' in Testament/Testimony) preceded by biblical, religious, or devotional context",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N10647_neg/2026-12-02-lm1909-1dc16dff.tests.json",
+   "prereg_commit": "7efdc3272",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.635,
+     "peak": " counts"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.4,
+     "peak": " errors"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.62,
+     "peak": " estimates"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.451,
+     "peak": " measures"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.13,
+     "peak": " crowds"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.535,
+     "peak": " Test"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.827,
+     "peak": " counts"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.196,
+     "peak": " Test"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.048,
+     "peak": " matters"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.196,
+     "peak": " circulating"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.152,
+     "peak": " population"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.273,
+     "peak": " harsh"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.066,
+     "peak": " grass"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.209,
+     "peak": " tablets"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.157,
+     "peak": " counts"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.096,
+     "peak": " estimates"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.883,
+    "median_fire": 0.493,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7efdc3272",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Quant/eval words in religious text",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Layer 0 broad pole (+g -u 95%, max 0.97, 1.15% >0.1 max). Opposite pole fires on 'love', 'pray', 'man', 'spirit', 'sins' in religious/biblical passages. Probing revealed a sharp 2x2 L0 attention-gated interaction: target words after religious/biblical context scored 0.32-0.69 vs 0.07-0.18 in secular contexts or with synonym substitutions inside the same religious context.",
+ "selection": "random draw"
+}

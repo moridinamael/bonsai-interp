@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-ef9fc054",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N9149+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:20:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N9149",
+   "pole": "+",
+   "label": "Dynamic lookup or dispatch over iterated field/attribute/key/method names in Python (e.g., for k in keys: obj[k] / getattr(obj, attr) / method())",
+   "fire": [
+    "def sync_headers(source, target):\n    for name in ('Content-Type', 'Accept', 'Authorization', 'Cache-Control'):\n        target[name] = source[name]\n",
+    "def extract_attributes(record, fields):\n    snapshot = {}\n    for attr in fields:\n        snapshot[attr] = getattr(record, attr, None)\n    return snapshot\n",
+    "def run_hooks(self):\n    for hook in self._shutdown_hooks:\n        hook()\n",
+    "def dispatch_command(registry, parsed):\n    if parsed.subcommand in registry:\n        handler = registry[parsed.subcommand]\n        return handler(parsed)\n",
+    "def verify_fields(expected, actual):\n    for key in ('sku', 'price', 'currency', 'stock'):\n        assert actual[key] == expected[key]\n",
+    "def apply_updates(instance, payload):\n    for field in ('email', 'phone', 'address'):\n        setattr(instance, field, payload.get(field))\n",
+    "def invoke_callbacks(self, event_name):\n    for cb in self._callbacks.get(event_name, []):\n        cb()\n",
+    "def collect_columns(row, cols):\n    values = []\n    for col in cols:\n        values.append(getattr(row, col))\n    return values\n"
+   ],
+   "quiet": [
+    "def compute_running_sum(numbers):\n    total = 0\n    for value in numbers:\n        total += value\n    return total\n",
+    "def normalize_tokens(words):\n    result = []\n    for word in words:\n        result.append(word.strip().lower())\n    return result\n",
+    "def filter_positive(samples):\n    kept = []\n    for num in samples:\n        if num > 0:\n            kept.append(num)\n    return kept\n",
+    "def count_long_lines(lines, limit):\n    hits = 0\n    for line in lines:\n        if len(line) > limit:\n            hits += 1\n    return hits\n",
+    "def build_squares(limit):\n    squares = []\n    for idx in range(limit):\n        squares.append(idx * idx)\n    return squares\n",
+    "def join_nonempty(parts):\n    cleaned = []\n    for part in parts:\n        if part.strip():\n            cleaned.append(part.strip())\n    return ', '.join(cleaned)\n",
+    "def scale_readings(readings, factor):\n    scaled = []\n    for reading in readings:\n        scaled.append(round(reading * factor, 3))\n    return scaled\n",
+    "def find_maximum(scores):\n    best = None\n    for score in scores:\n        if best is None or score > best:\n            best = score\n    return best\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "Dynamic attr/key dispatch loops",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Sparse (+x+ 100%, max 11.06, 0.012% >0.3 max). Top corpus hits are Python loops dynamically indexing dictionaries/objects by key/field name, calling getattr(obj, attr), invoking callbacks in a list, or looking up handlers in a registry (plus occasional 'respective' prose). Probing showed 0.61-0.90 on dynamic attr/key/method dispatch loops vs 0.009-0.017 on ordinary Python computation loops."
+}
