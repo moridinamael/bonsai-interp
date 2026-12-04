@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-04-lm1909-85c2cec3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N5371-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:12:44+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N5371",
+   "pole": "-",
+   "label": "Python code: the array/sequence access suffix inside a length or slice expression (len(x.shape), y[:-1])",
+   "fire": [
+    "def check(vectors):\n    if len(vectors.shape) == 4:\n        return vectors.mean(0)\n    return vectors",
+    "def trim(seq):\n    head = seq[:-1]\n    return head",
+    "import numpy as np\nx = np.zeros((3, 4))\nrows = x.shape[0]\nprint(rows)",
+    "def split(days):\n    half = days[len(days) // 2:]\n    return half",
+    "def last_dims(a, b):\n    return [max(i, j) for i, j in zip(a[:-1], b[:-1])]",
+    "def is_matrix(t):\n    n = len(t.shape)\n    return n == 2",
+    "def drop_last(tokens):\n    tokens = tokens[:-1]\n    return tokens",
+    "def width(img):\n    h, w = img.shape[:2]\n    return w"
+   ],
+   "quiet": [
+    "def check(vectors):\n    if vectors is None:\n        return 0\n    return vectors",
+    "def trim(seq):\n    head = seq.strip()\n    return head",
+    "import numpy as np\nx = np.zeros((3, 4))\nname = 'zeros'\nprint(name)",
+    "def split(days):\n    total = sum(days)\n    return total",
+    "def pairs(a, b):\n    return [i + j for i, j in zip(a, b)]",
+    "def is_matrix(t):\n    kind = type(t).__name__\n    return kind == 'ndarray'",
+    "def lower(tokens):\n    tokens = [t.lower() for t in tokens]\n    return tokens",
+    "def width(img):\n    print('image loaded')\n    return img"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "code shape/slice access",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card top examples: [:-, .shape, len(...) etc. in Python."
+}

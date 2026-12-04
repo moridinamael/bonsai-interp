@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-04-lm1909-17f61316",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N3997+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:12:44+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N3997",
+   "pole": "+",
+   "label": "assembly-language mnemonic for move/load/add (mov, ldi, add) in assembly code",
+   "fire": [
+    "loop:\n    in temp3, TWDR\n    mov temp1, temp2\n    rcall send",
+    "init:\n    cbi PORTB, 0\n    ldi r16, 0x0C\n    out DDRB, r16",
+    "start:\n    push r17\n    mov r18, r17\n    pop r17",
+    "setup:\n    clr r1\n    ldi r20, 0xFF\n    out PORTD, r20",
+    "main:\n    lds r16, count\n    add r16, r17\n    sts count, r16",
+    "entry:\n    nop\n    mov eax, ebx\n    ret",
+    "delay:\n    sbi PORTB, 1\n    ldi r24, 100\n    rjmp wait",
+    "sum:\n    clr r0\n    add r0, r1\n    reti"
+   ],
+   "quiet": [
+    "loop:\n    in temp3, TWDR\n    out TWCR, temp2\n    rcall send",
+    "init:\n    cbi PORTB, 0\n    sbi PORTB, 1\n    out DDRB, r16",
+    "start:\n    push r17\n    nop\n    pop r17",
+    "setup:\n    clr r1\n    sei\n    out PORTD, r20",
+    "main:\n    lds r16, count\n    inc r16\n    sts count, r16",
+    "entry:\n    nop\n    push ebx\n    ret",
+    "delay:\n    sbi PORTB, 1\n    nop\n    rjmp wait",
+    "sum:\n    clr r0\n    inc r1\n    reti"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "asm mov/ldi mnemonic",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: mov, ldi, add in AVR/x86 assembly."
+}
