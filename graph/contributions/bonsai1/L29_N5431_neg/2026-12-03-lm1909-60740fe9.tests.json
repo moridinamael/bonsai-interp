@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-60740fe9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5431-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:06:00+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N5431",
+   "pole": "-",
+   "label": "variable name at the start of a code line that is about to be reassigned (predicts ' =')",
+   "fire": [
+    "def clean(text):\n    text = text.strip()\n    text = text.lower()\n    return text",
+    "while name:\n    parts.append(name[:3])\n    name = name[3:]",
+    "node = root\nwhile node.next:\n    node = node.next\nprint(node)",
+    "if len(title) > 40:\n    title = title[:37] + '...'\nprint(title)",
+    "for row in rows:\n    total = total + row.value\n    count = count + 1",
+    "if os.sep != '/':\n    path = path.replace('/', os.sep)\nreturn path",
+    "try:\n    data = json.loads(raw)\nexcept ValueError:\n    data = {}",
+    "line = line.rstrip()\nif line.startswith('#'):\n    line = ''"
+   ],
+   "quiet": [
+    "def clean(text):\n    print(text.strip())\n    log(text.lower())\n    return None",
+    "while name:\n    parts.append(name[:3])\n    del name[:3]",
+    "node = root\nwhile node.next:\n    visit(node.next)\nprint(node)",
+    "if len(title) > 40:\n    warn(title[:37] + '...')\nprint(title)",
+    "for row in rows:\n    print(row.value)\n    log(row.name)",
+    "if os.sep != '/':\n    print(path.replace('/', os.sep))\nreturn path",
+    "try:\n    json.loads(raw)\nexcept ValueError:\n    pass",
+    "print(line.rstrip())\nif line.startswith('#'):\n    skip(line)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "variable before reassignment",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": ""
+}
