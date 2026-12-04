@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-04-lm1909-eb21055d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N6825+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:41:33+00:00",
+ "recipe": {
+  "toolchain_commit": "dc70d0b5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N6825_pos/2026-12-04-lm1909-eb21055d.tests.json"
+ },
+ "label": "a word stem split off before an agent-noun suffix ('사용|자', 'conduct|ors', 'vote-get|ter', 'Fox|catch|er')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N6825_pos/2026-12-04-lm1909-eb21055d.tests.json",
+   "prereg_commit": "dc70d0b5f",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.612,
+     "peak": " 사용"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.537,
+     "peak": " 사용"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.83,
+     "peak": " 사용"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.371,
+     "peak": " conduct"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.044,
+     "peak": "-get"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.142,
+     "peak": "-get"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.014,
+     "peak": " catcher"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.009,
+     "peak": " episode"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " 문제"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.538,
+     "peak": " 사용"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": "원"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " guest"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " founder"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " within"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " listeners"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.766,
+    "median_fire": 0.257,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dc70d0b5f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "stem before agent suffix",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Peaks on ' 사용' (x7) when followed by 자 (user), and on English stems followed by -er/-or/-ter. Near misses use the same stem in non-agent forms.",
+ "selection": "random draw"
+}
