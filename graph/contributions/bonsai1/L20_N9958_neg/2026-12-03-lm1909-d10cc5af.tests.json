@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-d10cc5af",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N9958-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:09:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N9958",
+   "pole": "-",
+   "label": "closing brackets and line ends that end a nested block in configuration code or a list (the '},' line before the next key)",
+   "fire": [
+    "BUILDERS = {\n    'Win Builder': {\n      'testing': {\n        'platform': 'win',\n      },\n    },\n\n    'Win Tester': {\n      'parent': 'Win Builder',\n    },\n}",
+    "settings = {\n    'default': {\n        'ENGINE': 'sqlite3',\n        'NAME': 'db.sqlite3',\n    },\n    'replica': {\n        'ENGINE': 'sqlite3',\n    },\n}",
+    "Part numbers: AX-100, AX-110, BX-200.|\n|BX-210, CX-300|\n|CX-310",
+    "The parable is discussed again later (see chapter 12).\nRuth and Esther: These two books are short.",
+    "fields = {\n        'title': ('CharField', [], {'max_length': '200'}),\n       },\n        'author': ('ForeignKey', [], {'to': 'auth.User'}),\n}",
+    "Tax rules for partnerships are complex.\nStep 3: Asset test: If the total exceeds the limit, stop here.",
+    "\"targets\": {\n    \"linux\": {\n      \"arch\": \"x64\"\n    },\n\n    \"mac\": {\n      \"arch\": \"arm64\"\n    }\n}",
+    "You cannot call arbitrary functions inside the pipeline.\n\n\n  3. Check the logs of the last run."
+   ],
+   "quiet": [
+    "The builders on the project met every Monday to plan the work for the week.",
+    "The default settings use a small database that is stored in a single file.",
+    "The catalogue lists part numbers for every model the company has sold.",
+    "The parable is discussed again later in the book, along with several others.",
+    "The title field holds up to two hundred characters and the author is a user.",
+    "Tax rules for partnerships are complex, and the asset test comes third.",
+    "The targets for this year include both Linux and Mac machines.",
+    "You cannot call arbitrary functions inside the pipeline, so check the logs."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "block-closing line ends",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: line-end tokens '.\\n', ' },\\n', '|\\n', '\\n'. Probes of nested Python dicts and list items read only 0.02-0.08, so the trigger is not found. Expected to fail; recorded as the best guess."
+}

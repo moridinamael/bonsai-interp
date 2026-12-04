@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-e8898775",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N6816+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T16:26:45+00:00",
+ "recipe": {
+  "toolchain_commit": "1931e9dfc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N6816_pos/2026-12-03-lm1909-e8898775.tests.json"
+ },
+ "label": "the Arabic token ' التج' (start of words like التجارب, التجار, التجول), plus a few unrelated pieces (cooked in 'undercooked', ' Northwestern')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N6816_pos/2026-12-03-lm1909-e8898775.tests.json",
+   "prereg_commit": "1931e9dfc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.688,
+     "peak": " التج"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.88,
+     "peak": " التج"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.814,
+     "peak": " التج"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.8,
+     "peak": " التج"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.762,
+     "peak": " التج"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.798,
+     "peak": " التج"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.961,
+     "peak": "cooked"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.546,
+     "peak": " Northwestern"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.262,
+     "peak": "تحدث"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.168,
+     "peak": "سط"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.156,
+     "peak": " الأس"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.337,
+     "peak": "بناء"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.2,
+     "peak": "فاد"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.226,
+     "peak": " المواطنين"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": " pork"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.018,
+     "peak": " taught"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.799,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1931e9dfc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' التج' token",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Layer 0 token pole. Card: ' التج' x11, ' Northwestern' x4, 'cooked' x3. Probes: التجارب 0.81, التجول 0.80, Northwestern 0.70, undercooked 0.82. Tokenizer checked: ' التج' appears in التجارب/التجار/التجول/التجاوزات but not in ' التجارة' (one token) or ' الت|جمع'.",
+ "selection": "random draw"
+}

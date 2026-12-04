@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-a8a8d9b1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N9175-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T16:26:31+00:00",
+ "recipe": {
+  "toolchain_commit": "1931e9dfc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N9175_neg/2026-12-03-lm1909-a8a8d9b1.tests.json"
+ },
+ "label": "continuation pieces inside well-known multi-token names and words (J|ekyll, K|ipl|ing, am|nesia, Po|oh, claustrophobia)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N9175_neg/2026-12-03-lm1909-a8a8d9b1.tests.json",
+   "prereg_commit": "1931e9dfc",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.966,
+     "peak": "ekyll"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.607,
+     "peak": "ipl"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.34,
+     "peak": "nesia"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.935,
+     "peak": " Po"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.153,
+     "peak": "obia"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.34,
+     "peak": "cha"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.177,
+     "peak": "anz"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.317,
+     "peak": "ophobia"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.139,
+     "peak": " Hyde"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.195,
+     "peak": " Dickens"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.212,
+     "peak": " fever"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.137,
+     "peak": " bear"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.253,
+     "peak": " insomnia"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.06,
+     "peak": " Mozart"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.064,
+     "peak": " Spain"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.165,
+     "peak": " heights"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.34,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1931e9dfc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name/word continuation pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: 'ekyll' x2, 'CLAIM', 'nesia', 'ophobia', ' Po'(oh), 'ipl'(ing); flagged broad (1.7%). Probes: Jekyll 0.70, Kipling 0.48, amnesia 0.40, homophobia 0.20; 'a headache' 0.08. Near misses use the same frames with single-token names and words. Tokenizer checked for every fire item's trigger.",
+ "selection": "random draw"
+}
