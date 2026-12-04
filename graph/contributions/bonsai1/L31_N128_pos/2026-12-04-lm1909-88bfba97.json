@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-04-lm1909-88bfba97",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N128+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:41:04+00:00",
+ "recipe": {
+  "toolchain_commit": "f4081bfdf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N128_pos/2026-12-04-lm1909-88bfba97.tests.json"
+ },
+ "label": "the token ' Banking' in the name of a legislative committee (Senate/House Banking Committee)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N128_pos/2026-12-04-lm1909-88bfba97.tests.json",
+   "prereg_commit": "f4081bfdf",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.208,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.722,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.664,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.025,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.255,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.85,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.044,
+     "peak": " Banking"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.749,
+     "peak": " Banking"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.045,
+     "peak": " Judiciary"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.442,
+     "peak": " Finance"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.119,
+     "peak": " Services"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.01,
+     "peak": "Members"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": " aide"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.408,
+     "peak": " Commerce"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " vote"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.303,
+     "peak": " Senate"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.75,
+    "median_fire": 0.46,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f4081bfdf",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Banking Committee",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "card top examples are mostly spun-text ' along'/' regards'; probe: those scored ~0, ' Banking' in Senate Banking Committee 0.58. Narrow label; coverage likely partial",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " Banking"
+  ]
+ }
+}
