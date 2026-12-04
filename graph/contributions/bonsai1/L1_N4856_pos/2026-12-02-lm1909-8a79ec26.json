@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-8a79ec26",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N4856+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:07:04+00:00",
+ "recipe": {
+  "toolchain_commit": "924bf4d01",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N4856_pos/2026-12-02-lm1909-8a79ec26.tests.json"
+ },
+ "label": "Low-amplitude gate-closed (-x- echo 89%, broad 3.0%) unit whose sparse +x+ peaks fire on scattered multilingual subword tokens ('زار', 'iced', 'iert', 'itated', 'им', line-initial 'Home')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N4856_pos/2026-12-02-lm1909-8a79ec26.tests.json",
+   "prereg_commit": "924bf4d01",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.446,
+     "peak": "زار"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.414,
+     "peak": "زار"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.212,
+     "peak": "iced"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.617,
+     "peak": "iced"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.269,
+     "peak": "itated"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.319,
+     "peak": "Home"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.447,
+     "peak": "iert"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.261,
+     "peak": "им"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.056,
+     "peak": " الغ"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": -0.0,
+     "peak": " التج"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.145,
+     "peak": " alley"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.125,
+     "peak": " stone"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.071,
+     "peak": " column"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.028,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.098,
+     "peak": "erto"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.179,
+     "peak": " рем"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.366,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "924bf4d01",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "broad -x- echo; scattered subwords",
+ "unit_kind": "unclear",
+ "confidence": 0.35,
+ "notes": "Card flags broad (3.0% >0.1 max) and gate-closed regime dominates (-x- echo 89%, 90.2% >0.3 max), max only 0.22; opposite - pole is 35.5% dense (-g +u leak 100%). Probing confirmed +x+ peaks on 'زار', 'iced', 'iert', 'itated', 'им', and line-initial 'Home', alongside unrelated -x- echo peaks (e.g. ' fro' at 0.39).",
+ "selection": "random draw"
+}

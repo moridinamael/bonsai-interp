@@ -1,0 +1,162 @@
+{
+ "id": "2026-12-02-lm1909-fab06064",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N5588+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:07:44+00:00",
+ "recipe": {
+  "toolchain_commit": "924bf4d01",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N5588_pos/2026-12-02-lm1909-fab06064.tests.json"
+ },
+ "label": "Gate-closed (-x- echo 100%, broad 7.2%) subword pole firing on tokens 'le', 'LE', ' Kle', ' Cle', and 'ule' when not preceded by 'e' (which drives the strong - pole on 'ele'/'cele'/'iele')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N5588_pos/2026-12-02-lm1909-fab06064.tests.json",
+   "prereg_commit": "924bf4d01",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 4,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.959,
+     "peak": "le"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.26,
+     "peak": " saw"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.698,
+     "peak": "le"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.839,
+     "peak": " Kle"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.664,
+     "peak": " Cle"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.842,
+     "peak": "LE"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.727,
+     "peak": "LE"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.584,
+     "peak": "ule"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.261,
+     "peak": " Stewart"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.328,
+     "peak": " steel"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.35,
+     "peak": " marble"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.216,
+     "peak": "oque"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.342,
+     "peak": " Maced"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.337,
+     "peak": " telephone"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.135,
+     "peak": " rare"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.101,
+     "peak": " patient"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.712,
+    "near_misses_at_0.3": 4
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "924bf4d01",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "-x- echo on 'le'/'LE'/'Kle'/'ule'",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card flags broad (7.2% >0.1 max) and gate-closed regime dominates (-x- echo 100%, max 1.34); opposite - pole is strong +g -u (max 24.62) on 'ele'/'iele'/'cele'/'le' after 'e'. Probing confirmed 0.33-0.95 activation on 'le', 'LE', ' Kle', ' Cle', 'ule' (and ' BLE') vs <0.30 on 'ele' or whole-token non-target words.",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "le",
+   "kle",
+   "cle",
+   "ule"
+  ]
+ }
+}

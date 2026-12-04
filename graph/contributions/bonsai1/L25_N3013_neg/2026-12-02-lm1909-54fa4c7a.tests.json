@@ -1,0 +1,54 @@
+{
+ "contribution": "2026-12-02-lm1909-54fa4c7a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N3013-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:40:00+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N3013",
+   "pole": "-",
+   "label": "Words tokenized with the split subword pieces ' gy'/' Gy' or ' gre'/' Gre' (such as gyms, gyroscope, gyre, gyri, gyrfalcon, Györ, grebe, Greco, Greer), as opposed to whole-token words (gym, gypsum, Greece, green, Greg, gyro)",
+   "fire": [
+    "Local municipal gyms extended their evening hours after the winter renovation.",
+    "Pilots rely on a precision gyroscope to track pitch and roll inside dense clouds.",
+    "Floating kelp accumulates slowly near the center of the South Atlantic gyre.",
+    "Medical students traced the prominent gyri along the frontal lobe model.",
+    "Birdwatchers spotted a pale arctic gyrfalcon perched on the coastal cliff.",
+    "Historic baroque churches line the riverbanks of Györ in northwestern Hungary.",
+    "A small diving grebe vanished beneath the reeds before the kayakers passed.",
+    "Curators mounted a retrospective of Greco paintings and bronze sculptures by Greer."
+   ],
+   "quiet": [
+    "The downtown gym replaced its rowing machines and kettlebells before autumn.",
+    "Plasterers mixed powdered gypsum with cool water to patch the ceiling cornice.",
+    "Sailors anchored off southern Greece while waiting for the evening breeze to calm.",
+    "Heavy green shutters shielded the stone farmhouse from the afternoon sun.",
+    "Our carpenter Greg installed cedar shelves along the back pantry wall.",
+    "The shopkeeper stepped outside to greet morning commuters along the avenue.",
+    "Street vendors served sliced lamb gyro wrapped in warm flatbread with dill sauce.",
+    "Mechanics wiped thick axle grease from the tractor's rear wheel hub."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "split 'gy'/'Gy'/'gre'/'Gre' pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "28/32 top corpus peaks are ' Gre' (x13), ' gy' (x7), ' Gy' (x6), and 'Gre' (x2). Probing confirmed sharp tokenizer-split specificity: split ' gy'/' Gy'/' gre'/' Gre' words fire 0.44-1.04 while whole-token ' gym', ' gypsum', ' Greece', ' green', ' Greg' stay at 0.01-0.06.",
+ "trigger": {
+  "pieces": [
+   "gy",
+   "gre"
+  ]
+ }
+}

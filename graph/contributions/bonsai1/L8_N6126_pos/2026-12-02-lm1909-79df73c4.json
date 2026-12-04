@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-79df73c4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N6126+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:07:42+00:00",
+ "recipe": {
+  "toolchain_commit": "924bf4d01",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N6126_pos/2026-12-02-lm1909-79df73c4.tests.json"
+ },
+ "label": "Named academic medical centers, university medical or health-sciences schools, and biomedical health foundations (e.g. University of X Medical School / School of Medicine / Health Sciences Center, UCSF, Robert Wood Johnson Foundation), as opposed to non-medical university departments or city names alone",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N6126_pos/2026-12-02-lm1909-79df73c4.tests.json",
+   "prereg_commit": "924bf4d01",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.03,
+     "peak": " Francisco"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.755,
+     "peak": " Medicine"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.625,
+     "peak": " School"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.941,
+     "peak": " Sciences"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.718,
+     "peak": " Johnson"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.695,
+     "peak": " Science"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.199,
+     "peak": " Health"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.61,
+     "peak": " Medicine"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.468,
+     "peak": " Santa"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.126,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.095,
+     "peak": " University"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.174,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": "Grant"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.038,
+     "peak": " University"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.026,
+     "peak": "front"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.156,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.736,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "924bf4d01",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "medical schools & health centers",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "All 16 top corpus examples are named university medical schools, health-sciences centers (including UCSF), or the Robert Wood Johnson Foundation. Probing confirmed 0.70-1.05 on medical institutions vs 0.01-0.25 on non-medical campuses/law/engineering schools and bare 'San Francisco'.",
+ "selection": "random draw"
+}

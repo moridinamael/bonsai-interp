@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-8876daf6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N10610+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:07:31+00:00",
+ "recipe": {
+  "toolchain_commit": "924bf4d01",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N10610_pos/2026-12-02-lm1909-8876daf6.tests.json"
+ },
+ "label": "An English word glued directly to the preceding word with no intervening space (missing-space typos like Ihope, Goodafternoon, or concatenated URLs/identifiers/titles like GameofThrones, userprofile), as opposed to spaced words or standard closed compounds",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N10610_pos/2026-12-02-lm1909-8876daf6.tests.json",
+   "prereg_commit": "924bf4d01",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.494,
+     "peak": "ope"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.268,
+     "peak": "after"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.393,
+     "peak": "profile"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.158,
+     "peak": "inth"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.042,
+     "peak": "of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.4,
+     "peak": "Street"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.434,
+     "peak": "with"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.631,
+     "peak": "just"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": " my"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " Good"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": " launching"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.14,
+     "peak": "club"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " breakfast"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.019,
+     "peak": "coat"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.025,
+     "peak": "ath"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.417,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "924bf4d01",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "glued words with no space",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "All top 16 corpus peaks are space-less word tokens ('with', 'love', 'account', 'mor', 'just', 'think', 'of', 'Times', etc.) glued to a preceding word. Probing confirmed 0.53-1.24 on glued words vs 0.01-0.02 on spaced words and standard closed compounds.",
+ "selection": "random draw"
+}

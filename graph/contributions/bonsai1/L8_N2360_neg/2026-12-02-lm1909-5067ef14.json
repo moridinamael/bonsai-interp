@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-02-lm1909-5067ef14",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N2360-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:08:05+00:00",
+ "recipe": {
+  "toolchain_commit": "924bf4d01",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N2360_neg/2026-12-02-lm1909-5067ef14.tests.json"
+ },
+ "label": "Mid-word subword pieces inside heavily fragmented (3+ token) compound or derived words in German, Russian, French, and Spanish, as opposed to short everyday words in the same languages",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N2360_neg/2026-12-02-lm1909-5067ef14.tests.json",
+   "prereg_commit": "924bf4d01",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.117,
+     "peak": "abhäng"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.046,
+     "peak": "beg"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.221,
+     "peak": "io"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.127,
+     "peak": " Aus"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.311,
+     "peak": " послед"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.355,
+     "peak": "р"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.347,
+     "peak": "нер"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.097,
+     "peak": "qu"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " Fen"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.022,
+     "peak": " wenig"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.096,
+     "peak": " Ru"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.074,
+     "peak": "äh"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.065,
+     "peak": "бл"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.044,
+     "peak": "т"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.16,
+     "peak": "ер"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.043,
+     "peak": " mang"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.174,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "924bf4d01",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "mid-word pieces in long EU words",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Modest max (8.06) and variable activation across specific subword splits (0.40-0.98 on 4-6 token German/Russian compounds and Romance stems like Vervielfältigung, Schlussfolgerung, inoffiziellen, Aufmerksamkeit, промышленности, territoriale; 0.08-0.30 on other long words).",
+ "selection": "random draw"
+}
