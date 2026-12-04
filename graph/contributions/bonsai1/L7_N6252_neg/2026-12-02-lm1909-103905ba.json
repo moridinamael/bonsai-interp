@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-103905ba",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6252-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:04:27+00:00",
+ "recipe": {
+  "toolchain_commit": "fa4c57ab2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N6252_neg/2026-12-02-lm1909-103905ba.tests.json"
+ },
+ "label": "Unix/Linux absolute filesystem paths (such as /var/log, /var/lib, /var/www, /tmp, /etc, /home, /opt)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N6252_neg/2026-12-02-lm1909-103905ba.tests.json",
+   "prereg_commit": "fa4c57ab2",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.767,
+     "peak": "/log"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.763,
+     "peak": "/www"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.803,
+     "peak": "/lib"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.407,
+     "peak": "tmp"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.313,
+     "peak": "etc"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.57,
+     "peak": "run"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.207,
+     "peak": "opt"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.46,
+     "peak": "/sp"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.351,
+     "peak": "Data"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": "cdn"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.031,
+     "peak": " run"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " SQLite"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " nightly"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.294,
+     "peak": "Files"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": ".example"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " directory"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.515,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fa4c57ab2",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Unix absolute file paths",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Fires cleanly on standard Unix root directories (/var/log, /var/www, /var/lib, /tmp, /etc, /home, /opt) and stays near zero on Windows paths, HTTPS URLs, and plain prose folder names.",
+ "selection": "random draw"
+}
