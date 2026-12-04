@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-e54e9485",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N11175-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:07:18+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N11175",
+   "pole": "-",
+   "label": "'.dumps' in json.dumps(...): serializing to a JSON string in Python code",
+   "fire": [
+    "def to_text(record):\n    text = json.dumps(record, indent=2)\n    return text",
+    "    resp = HttpResponse(json.dumps({'ok': True}), content_type='application/json')",
+    "with open('out.json', 'w') as fh:\n    fh.write(json.dumps(results))",
+    "    logger.info('sending %s', json.dumps(body))",
+    "    self.client.post(url, data=json.dumps(payload), content_type='application/json')",
+    "        cache.set(key, json.dumps(value))",
+    "    print(json.dumps(config, sort_keys=True))",
+    "    message = json.dumps({'event': 'start', 'id': job_id})"
+   ],
+   "quiet": [
+    "def to_text(record):\n    text = str(record).strip()\n    return text",
+    "    resp = HttpResponse(render(template, {'ok': True}), content_type='text/html')",
+    "with open('out.txt', 'w') as fh:\n    fh.write('\\n'.join(results))",
+    "    logger.info('sending %s', repr(body))",
+    "    self.client.post(url, data=urlencode(payload), content_type='text/plain')",
+    "        cache.set(key, list(value))",
+    "    print(sorted(config.keys()))",
+    "    message = dict(event='start', id=job_id)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "json.dumps",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: '.dumps' x24 of top 32 (json.dumps), plus 'jsonrpc'. Probe: json.dumps 0.93; json.loads 0.21 and pickle.dumps 0.21. Near misses are other Python calls on the same data."
+}
