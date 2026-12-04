@@ -1,0 +1,60 @@
+{
+ "contribution": "2026-12-02-lm1909-b535010c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N2011-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T08:43:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N2011",
+   "pole": "-",
+   "label": "Closing parenthesis ')' (strongest when unmatched or occurring early in the text window)",
+   "fire": [
+    "Part II (Thermodynamics) introduces heat transfer and entropy.",
+    "altitude 1,400 m) supports dense stands of alpine spruce.",
+    "Article 9 (Definitions) clarifies how municipal zoning applies.",
+    "see Appendix B) before calibrating the pressure sensor.",
+    "Monday (July 14) marks the start of the harbor festival.",
+    "excluding weekends) typically takes four business days to clear.",
+    "Figure 4 (North Basin) compares winter and summer salinity.",
+    "at 20 degrees Celsius) remained stable throughout the trial."
+   ],
+   "quiet": [
+    "Part II on thermodynamics introduces heat transfer and entropy.",
+    "At an altitude of 1,400 m, dense stands of alpine spruce thrive.",
+    "Article 9 on definitions clarifies how municipal zoning applies.",
+    "Consult Appendix B carefully before calibrating the pressure sensor.",
+    "Monday, July 14, marks the start of the harbor festival.",
+    "Standard processing — excluding weekends — typically takes four business days.",
+    "Figure 4 for the North Basin compares winter and summer salinity.",
+    "Samples held at 20 degrees Celsius remained stable throughout the trial."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Closing parenthesis ')'",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "All 32 top corpus peaks are closing-parenthesis tokens (27 exact ')'). Card flags positional (59% within first 16 tokens) because unmatched closing parentheses occur near window starts when a chunk opens mid-parenthetical, while overall density is sparse (0.23% >0.1 max). Probes confirmed both unmatchedness and early position drive activation: early unmatched ')' 0.86, late unmatched ')' 0.59, early matched ')' 0.55, late matched ')' 0.28, square bracket ']' 0.30, no closing delimiter 0.002. Near misses use commas/dashes rather than parentheses or brackets.",
+ "trigger": {
+  "tokens": [
+   ")",
+   "')",
+   "”)",
+   "])",
+   "),",
+   " ...)",
+   ").",
+   ");",
+   ")\n"
+  ]
+ }
+}
