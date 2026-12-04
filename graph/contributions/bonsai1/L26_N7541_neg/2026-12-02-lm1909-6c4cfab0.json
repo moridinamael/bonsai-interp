@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-6c4cfab0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N7541-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:40:01+00:00",
+ "recipe": {
+  "toolchain_commit": "27b0918d7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N7541_neg/2026-12-02-lm1909-6c4cfab0.tests.json"
+ },
+ "label": "imperative or base action verbs used as UI buttons, call-to-action slogans, interactive prompts, or template placeholders ('Try it out', 'Follow us', 'Share this', 'CHANGE_ME', 'Save a life'), promoting object-pronoun/self continuations ('me', 'us', 'your', '_me')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N7541_neg/2026-12-02-lm1909-6c4cfab0.tests.json",
+   "prereg_commit": "27b0918d7",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.602,
+     "peak": "Buy"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.217,
+     "peak": "PLACE"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.33,
+     "peak": "Subscribe"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.535,
+     "peak": "Read"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.724,
+     "peak": "opt"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.445,
+     "peak": "Run"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.639,
+     "peak": "Contact"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.561,
+     "peak": "Challenge"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.052,
+     "peak": "Inventory"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.168,
+     "peak": " test"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " subscribed"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.293,
+     "peak": " Book"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.046,
+     "peak": " shelter"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.183,
+     "peak": "Read"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.477,
+     "peak": "Schedule"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " how"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.582,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "27b0918d7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "imperative CTA / button / placeholder verb",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Logit effect strongly promotes ' me', ' us', ' your', ' yourself', '_me' on the - pole; opposite + pole fires on base-verb tokens in non-imperative contexts ('helplessly', 'playacting', 'doomsayers'). Near misses avoid starting sentences with imperative verbs ('Click...') or verb-ambiguous button labels ('Profile'), using strictly nominal UI labels and declarative/past uses of the same verbs.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-e02cabb3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N10046+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:40:18+00:00",
+ "recipe": {
+  "toolchain_commit": "27b0918d7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N10046_pos/2026-12-02-lm1909-e02cabb3.tests.json"
+ },
+ "label": "Layer-0 positional neuron firing at token position 1 (second token after BOS/document start) on opening bigrams like 'Last <period>', 'When <pronoun>', 'Anyone <verb>', 'Have/Did you', 'Press <noun>'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N10046_pos/2026-12-02-lm1909-e02cabb3.tests.json",
+   "prereg_commit": "27b0918d7",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.219,
+     "peak": " highway"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.529,
+     "peak": " night"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.464,
+     "peak": " somebody"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.21,
+     "peak": " remember"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.216,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.202,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.236,
+     "peak": " Release"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.2,
+     "peak": " you"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.267,
+     "peak": " highway"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.073,
+     "peak": " local"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.069,
+     "peak": " somebody"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.127,
+     "peak": " remembered"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.043,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.038,
+     "peak": "ove"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": " local"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.07,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.217,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "27b0918d7",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "positional: token 1 document openers",
+ "unit_kind": "dense / positional",
+ "confidence": 0.75,
+ "notes": "Card explicitly flags positional (top peaks cluster at window position 1: 12%, 50% within first 16 tokens; max 1.10). Marked unit_kind 'dense / positional' per brief. Probing confirmed strong firing at token position 1 on opening bigrams ('Last summer' 0.66, 'When somebody' 0.46, 'Last week' 0.43, 'Anyone know' 0.33) vs weak firing (0.05-0.11) when those same clauses move mid-sentence behind determiner/noun openers.",
+ "selection": "random draw"
+}

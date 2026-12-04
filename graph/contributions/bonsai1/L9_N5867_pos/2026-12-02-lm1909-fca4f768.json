@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-fca4f768",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N5867+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T05:39:44+00:00",
+ "recipe": {
+  "toolchain_commit": "27b0918d7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N5867_pos/2026-12-02-lm1909-fca4f768.tests.json"
+ },
+ "label": "unmarried or single romantic and marital status (cross-lingual: single, bachelor, unmarried, celibate, soltero, marital status), not numeric 'single'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N5867_pos/2026-12-02-lm1909-fca4f768.tests.json",
+   "prereg_commit": "27b0918d7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.724,
+     "peak": " life"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.509,
+     "peak": " status"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.48,
+     "peak": " bachelor"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.446,
+     "peak": " celib"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.694,
+     "peak": "ado"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.385,
+     "peak": " single"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.204,
+     "peak": " single"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.496,
+     "peak": " single"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " late"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " ticket"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " tractor"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": "bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.116,
+     "peak": " marriage"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.079,
+     "peak": " under"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " generations"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " four"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.488,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "27b0918d7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "unmarried / single marital status",
+ "unit_kind": "sparse feature",
+ "confidence": 0.95,
+ "notes": "Very clean sparse pole (max 34.25, logit promotes ' unmarried'). Fires across single, bachelor, unmarried, celibate, marital status, and Spanish soltero while numeric/solitary uses of the word 'single' ('not a single cloud', 'a single suitcase', 'single-handedly') stay <= 0.015.",
+ "selection": "random draw"
+}
