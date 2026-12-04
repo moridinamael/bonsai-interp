@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-b5c8a506",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N3130-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:21:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N3130",
+   "pole": "-",
+   "label": "a byte-level piece of a kanji/hanzi split across tokens in Japanese or Chinese text (地図, 毎晩, 範囲)",
+   "fire": [
+    "昨日の晩、駅の近くで古い地図を見つけました。",
+    "この範囲の中で自由に選んでください。",
+    "私たちは毎晩、星を見ながら話をしました。",
+    "観光案内所で町の地図をもらいました。",
+    "彼は一晩中、レポートを書いていました。",
+    "調査の範囲を少し広げる必要があります。",
+    "地図アプリで近くのレストランを探しました。",
+    "今晩はカレーを作る予定です。"
+   ],
+   "quiet": [
+    "昨日、駅の近くで古い本を見つけました。",
+    "このリストの中から自由に選んでください。",
+    "私たちはいつも、音楽を聞きながら話をしました。",
+    "観光案内所で町のパンフレットをもらいました。",
+    "彼は一日中、レポートを書いていました。",
+    "調査の対象を少し広げる必要があります。",
+    "スマホでレストランを探しました。",
+    "今日はカレーを作る予定です。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split CJK character bytes",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: '�' (byte piece) x15 of top 32, peaks on 図, 晩, 囲. Probe: a sentence with 毎晩/地図/範囲 0.51 vs a plain Japanese sentence 0.05. Near misses swap the split characters for common words."
+}
