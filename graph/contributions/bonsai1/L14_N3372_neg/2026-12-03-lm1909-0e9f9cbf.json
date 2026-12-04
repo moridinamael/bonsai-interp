@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-03-lm1909-0e9f9cbf",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N3372-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T18:58:34+00:00",
+ "recipe": {
+  "toolchain_commit": "7b76c35c9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N3372_neg/2026-12-03-lm1909-0e9f9cbf.tests.json"
+ },
+ "label": "broad weak unit at sentence and line ends, strongest on '.\\n' closing an item before a new list item begins",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N3372_neg/2026-12-03-lm1909-0e9f9cbf.tests.json",
+   "prereg_commit": "7b76c35c9",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.116,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.097,
+     "peak": " Charge"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.106,
+     "peak": " Open"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.128,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.127,
+     "peak": " weeds"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.111,
+     "peak": " Describe"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.163,
+     "peak": ":\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.126,
+     "peak": " every"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.087,
+     "peak": " advert"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.097,
+     "peak": " means"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.104,
+     "peak": " windows"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.104,
+     "peak": " you"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.124,
+     "peak": " weeds"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.088,
+     "peak": " describe"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.139,
+     "peak": " boil"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.125,
+     "peak": " label"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.727,
+    "median_fire": 0.121,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7b76c35c9",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "line end before list item",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags broad (3.5% of tokens >0.1 max) and the gate-closed leak regime dominates (94%); max 3.8. Top peaks are '.\\n' x15, '\\n' x5, '.' x4, mostly ending a line in a bulleted tip list. Near misses are the same advice as one run-on paragraph without line breaks. Expected to be hard for 8+8.",
+ "selection": "random draw"
+}
