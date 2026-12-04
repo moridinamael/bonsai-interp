@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-da467f01",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N312-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:22:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N312",
+   "pole": "-",
+   "label": "enterprise ERP, accounting, and business database schemas, SQL queries, and ledger/invoice records (contrasting with web/API timestamp metadata on the + pole)",
+   "fire": [
+    "SELECT inv.INVOICE_ID, cust.CUSTOMER_NAME, inv.AMOUNT_DUE FROM AR_INVOICES inv LEFT JOIN CUSTOMERS cust ON inv.CUSTOMER_ID = cust.CUSTOMER_ID",
+    "je = frappe.new_doc(\"Journal Entry\")\nje.voucher_type = \"Journal Entry\"\nje.company = self.company\nje.posting_date = self.posting_date",
+    "gl_map.append({\n    \"account\": self.payable_account,\n    \"party_type\": \"Supplier\",\n    \"party\": self.supplier,\n    \"credit\": self.grand_total\n})",
+    "SELECT d.dept_name, AVG(e.base_salary) FROM hr_employees e JOIN hr_departments d ON e.dept_id = d.dept_id GROUP BY d.dept_name",
+    "purchase_receipt.supplier = self.supplier\npurchase_receipt.bill_date = self.posting_date\npurchase_receipt.make_gl_entries()",
+    "SELECT po.PO_NUMBER, v.VENDOR_CODE, po.ORDER_DATE FROM PURCHASE_ORDERS po INNER JOIN VENDORS v ON po.VENDOR_ID = v.VENDOR_ID",
+    "delete_gl_entries(voucher_type='Purchase Invoice', voucher_no=self.name)\nself.db_set('status', 'Cancelled')",
+    "In the general ledger chart of accounts, each cost center maps vendor vouchers to the corresponding fiscal year budget."
+   ],
+   "quiet": [
+    "record = {'id': comment.id, 'created_at': datetime.utcnow(), 'updated_by': 'moderator', 'tags': ['python']}",
+    "writer.writerow([post.author.handle, post.created_at, post.like_count, post.body_text])",
+    "payload = {\n    'event_id': evt.uuid,\n    'creation_time': evt.started_at,\n    'status_reason': 'ok',\n    'properties': {}\n}",
+    "SELECT s.buoy_id, MAX(w.wave_height) FROM ocean_readings w JOIN sea_buoys s ON w.buoy_id = s.buoy_id GROUP BY s.buoy_id",
+    "video.title = form.title.data\nvideo.uploaded_at = now()\nvideo.publish_to_feed()",
+    "SELECT a.album_title, t.track_duration FROM music_tracks t INNER JOIN albums a ON t.album_id = a.album_id",
+    "cache.invalidate(key='homepage_banner', region='eu-west')\nself.metrics.increment('cache_flush')",
+    "In the browser developer console, each network waterfall bar displays the response headers and download latency."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "ERP/accounting SQL & ledger code",
+ "unit_kind": "sparse feature",
+ "confidence": 0.85,
+ "notes": "Positive pole fires on web/JSON/ORM object metadata and timestamps ('created_at', 'updated_time', 'modifiedBy', 'tags'); negative pole fires on SQL joins over customer/order/employee/ledger tables and ERP/accounting code (journal entries, vouchers, invoices, suppliers, GL entries)."
+}

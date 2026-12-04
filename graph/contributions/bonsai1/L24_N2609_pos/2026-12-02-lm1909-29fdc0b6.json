@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-29fdc0b6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N2609+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:42:15+00:00",
+ "recipe": {
+  "toolchain_commit": "9389a2fcc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N2609_pos/2026-12-02-lm1909-29fdc0b6.tests.json"
+ },
+ "label": "pre-discipline position after 'studied'/'studying'/'study of' or degree expressions ('BA/PhD/degree in') predicting an academic subject",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N2609_pos/2026-12-02-lm1909-29fdc0b6.tests.json",
+   "prereg_commit": "9389a2fcc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.919,
+     "peak": " studied"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.905,
+     "peak": " studying"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.816,
+     "peak": " study"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.569,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.608,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.636,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.532,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.699,
+     "peak": " studied"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.036,
+     "peak": " studied"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.023,
+     "peak": " clinical"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": "Dr"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.041,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": " architectural"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.134,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.135,
+     "peak": " studied"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " study"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.667,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9389a2fcc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "predicting academic subject of study",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Direct logit effect strongly promotes academic fields ('economics', 'engineering', 'medicine', 'finance', 'astronomy', 'mathematics', 'physics'). Fires on 'studied'/'studying'/'study'/'in'/'of' right before an academic discipline in biographical/educational contexts, while staying quiet on research-paper 'study' or non-educational 'studied' (examined).",
+ "selection": "random draw"
+}

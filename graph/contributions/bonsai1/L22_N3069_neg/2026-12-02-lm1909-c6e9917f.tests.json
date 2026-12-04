@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-02-lm1909-c6e9917f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N3069-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:22:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N3069",
+   "pole": "-",
+   "label": "prose walkthrough or explanation immediately following a code snippet that describes what the preceding code does",
+   "fire": [
+    "token = req.headers.get('X-Auth')\nif not token:\n    abort(401)\nif token == expected:\n    return serve_file(path)\nAs shown above, you pull the header from the request, and if it matches the expected token, serve the requested file.",
+    "for order in orders:\n    if order.weight > max_load:\n        oversized.append(order)\nIn this loop, we inspect each order in turn, and if its weight is above the limit, place it into the oversized list.",
+    "line = conn.readline()\nif line.startswith('OK'):\n    conn.write('READY\\n')\nFirst we read one line from the connection, and if it begins with OK, reply immediately with READY.",
+    "score = hits - misses\nif score >= threshold:\n    grade = 'pass'\nelse:\n    grade = 'fail'\nNotice how we subtract misses from hits, and if the resulting score meets the threshold, assign a passing grade.",
+    "def clamp(x, lo, hi):\n    return max(lo, min(hi, x))\nThis helper bounds the input value so that anything below the floor becomes lo and anything above the ceiling becomes hi.",
+    "try:\n    port = int(env['PORT'])\nexcept KeyError:\n    port = 8080\nHere we look up the PORT environment variable as an integer, and if the key is missing, default to port 8080.",
+    "seen = set()\nfor host in hosts:\n    if host not in seen:\n        seen.add(host)\n        unique.append(host)\nYou track visited hostnames in a set, and whenever a hostname has not been seen yet, append it to the unique list.",
+    "cache = store.get(key)\nif cache and cache.fresh():\n    return cache.body\nThe handler fetches the cached record for that key, and if it is still fresh, returns the stored body directly."
+   ],
+   "quiet": [
+    "As shown above, you pull the header from the request, and if it matches the expected token, serve the requested file.",
+    "In this loop, we inspect each order in turn, and if its weight is above the limit, place it into the oversized list.",
+    "First we read one line from the connection, and if it begins with OK, reply immediately with READY.",
+    "Notice how we subtract misses from hits, and if the resulting score meets the threshold, assign a passing grade.",
+    "token = req.headers.get('X-Auth')\nif not token:\n    abort(401)\nif token == expected:\n    return serve_file(path)\nThe harbor ferry departs every thirty minutes from pier four whenever visibility remains clear.",
+    "for order in orders:\n    if order.weight > max_load:\n        oversized.append(order)\nRegional museums will extend weekend visiting hours throughout July to accommodate summer travelers.",
+    "def clamp(x, lo, hi):\n    return max(lo, min(hi, x))\nLocal orchards harvested an unusually sweet crop of Honeycrisp apples following the cool September nights.",
+    "try:\n    port = int(env['PORT'])\nexcept KeyError:\n    port = 8080\nraise ValueError('invalid configuration string provided for service endpoint: %r' % name)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "prose explaining preceding code",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Positive pole fires on standalone diagnostic/error/assertion strings in code; negative pole fires strongly when prose immediately follows a multi-line code snippet and walks through its logic (the exact same prose without the preceding code, or the code followed by unrelated prose, scores near zero)."
+}

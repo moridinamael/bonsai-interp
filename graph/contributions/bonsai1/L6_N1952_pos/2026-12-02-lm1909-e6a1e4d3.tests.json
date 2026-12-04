@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-e6a1e4d3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N1952+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:22:27+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L6/N1952",
+   "pole": "+",
+   "label": "reinforcement learning code and terminology (policies, rewards, environments, actions, episodes, and RL algorithms)",
+   "fire": [
+    "def rollout(env, policy, gamma=0.99):\n    obs = env.reset()\n    done = False\n    while not done:\n        action = policy.act(obs)\n        obs, reward, done, _ = env.step(action)",
+    "In actor-critic reinforcement learning, the critic estimates state value while the actor updates its policy using the advantage.",
+    "transitions = replay_buffer.sample(batch_size)\nnext_obs = transitions['next_observations']\n# Compute Q-learning target with discount factor",
+    "from stable_baselines3 import PPO\nmodel = PPO('MlpPolicy', env, learning_rate=3e-4)\nmodel.learn(total_timesteps=100000)",
+    "Multi-agent reinforcement learning studies how autonomous agents adapt their policies inside a shared environment.",
+    "Researchers at DeepMind combined neural value networks with tree search so AlphaGo could master Go through self-play.",
+    "def compute_returns(rewards, dones, discount=0.95):\n    running = 0.0\n    for r, d in zip(reversed(rewards), reversed(dones)):\n        running = r + discount * running * (1 - d)",
+    "During each episode, the tabular Q-learning agent balances exploration and exploitation to maximize cumulative discounted reward."
+   ],
+   "quiet": [
+    "def parse_records(stream, encoding='utf-8'):\n    rows = []\n    for raw in stream:\n        fields = raw.decode(encoding).strip().split(',')\n        rows.append(fields)\n    return rows",
+    "In supervised logistic regression, the classifier adjusts feature weights to minimize binary cross-entropy loss on labeled examples.",
+    "batch = dataloader.next_batch(batch_size)\nimages = batch['pixel_values']\n# Compute convolutional feature maps with batch normalization",
+    "from sklearn.ensemble import GradientBoostingClassifier\nclf = GradientBoostingClassifier(n_estimators=200, max_depth=4)\nclf.fit(X_train, y_train)",
+    "Distributed database engineering studies how storage nodes replicate write-ahead logs across a fault-tolerant cluster.",
+    "Researchers at CERN combined superconducting dipole magnets with silicon detectors to measure high-energy proton collisions.",
+    "def compute_moving_average(prices, window=20):\n    totals = []\n    for i in range(len(prices) - window + 1):\n        totals.append(sum(prices[i:i + window]) / window)",
+    "During each epoch, the convolutional image classifier applies random horizontal flips to reduce overfitting on validation photos."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "reinforcement learning code & terms",
+ "unit_kind": "sparse feature",
+ "confidence": 0.9,
+ "notes": "Fires strongly on RL training loops (env.step, obs/reward/done, policy/value loss, PPO/Q-learning/baselines, discount factors, replay buffers, multi-agent systems) and RL prose; quiet on supervised ML code and general Python."
+}
