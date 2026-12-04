@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-04-lm1909-e3d86505",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N4603-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:28:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N4603",
+   "pole": "-",
+   "label": "end of a top-level module docstring: the newline closing the last prose line of a file's opening \"\"\" docstring, just before the closing quotes (the + pole is the same spot in an indented function docstring)",
+   "fire": [
+    "#!/usr/bin/env python\n\"\"\"\nUtilities for parsing weather station logs\n\"\"\"\n\nimport csv\nimport os\n",
+    "# -*- coding: utf-8 -*-\n\"\"\"\nCommand line tool that renames photos by the date they were taken.\n\"\"\"\nfrom datetime import datetime\nimport sys\n",
+    "\"\"\"\nTests for the invoice rounding helpers.\n\"\"\"\n\nimport pytest\nfrom billing import rounding\n",
+    "# Licensed under the MIT License.\n\n\"\"\"\nSmall wrapper around the cache server API\n\"\"\"\n\nimport json\nimport requests\n",
+    "\"\"\"Simple queue worker.\n\nPulls jobs from redis and runs them one at a time.\n\"\"\"\n\nimport time\nimport redis\n",
+    "#!/usr/bin/env python3\n\"\"\"\nGenerate thumbnails for every image in a folder\n\"\"\"\nimport argparse\nfrom PIL import Image\n",
+    "# Copyright 2019 the authors.\n\"\"\"\nModels for the library checkout system.\n\"\"\"\n\nfrom django.db import models\n",
+    "\"\"\"\nHelpers to convert between colour spaces, see https://example.org/colour/\n\"\"\"\n\nimport math\n"
+   ],
+   "quiet": [
+    "#!/usr/bin/env python\n# Utilities for parsing weather station logs\n\nimport csv\nimport os\n\ndef read_log(path):\n    return list(csv.reader(open(path)))\n",
+    "# -*- coding: utf-8 -*-\n# Command line tool that renames photos by the date they were taken.\nfrom datetime import datetime\nimport sys\n",
+    "import pytest\nfrom billing import rounding\n\n# Tests for the invoice rounding helpers.\ndef test_round_half_up():\n    assert rounding.half_up(2.5) == 3\n",
+    "import json\n\nclass CacheClient:\n    def get(self, key):\n        \"\"\"Return the cached value for key, or None if it is missing.\"\"\"\n        return self._store.get(key)\n",
+    "import time\nimport redis\n\n# Simple queue worker: pulls jobs from redis and runs them one at a time.\nwhile True:\n    job = queue.pop()\n",
+    "import argparse\nfrom PIL import Image\n\nparser = argparse.ArgumentParser(description='Generate thumbnails')\nparser.add_argument('folder')\n",
+    "from django.db import models\n\nclass Book(models.Model):\n    title = models.CharField(max_length=200)\n    author = models.CharField(max_length=100)\n",
+    "import math\n\ndef hsv_to_rgb(h, s, v):\n    # convert a colour from HSV to RGB\n    i = math.floor(h * 6)\n    return i\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "module docstring end",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: 12/32 peaks '\\n', all at the end of a file-level docstring before imports. + pole peaks at the same position inside indented method docstrings, so the distinction is module-level vs function-level docstring. Near misses: same prose as # comments or as indented function docstrings."
+}
