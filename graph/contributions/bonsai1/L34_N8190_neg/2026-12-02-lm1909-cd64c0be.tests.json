@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-cd64c0be",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N8190-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:03:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N8190",
+   "pole": "-",
+   "label": "BPE-split compound word whose first token greedily swallowed the second morpheme's initial 's' (suppressing 's' and promoting 'h'/non-'s' continuations)",
+   "fire": [
+    "Biologists monitor mountain watersheds to track how snowmelt affects downstream salmon streams.",
+    "When a regional manufacturer downsizes its operations, local suppliers often feel the impact immediately.",
+    "The remodeler installed glazed subway backsplash tiles along the wall behind the gas range.",
+    "Historical accounts describe wooden fireships drifting toward the enemy anchorage at midnight.",
+    "Every contractor must approve their digital timesheet before payroll closes on Thursday evening.",
+    "Analysts predict compact hybrid hatchbacks will outsell conventional sedans across northern Europe.",
+    "Front-end engineers minified three external stylesheets to speed up rendering on older phones.",
+    "Initial ridership estimates frequently undershoot actual demand during the first year of a rail line."
+   ],
+   "quiet": [
+    "Cold Arctic waters carried drift ice southward along the rocky peninsula all spring.",
+    "The quarterback threw two incomplete passes on consecutive downs near the goal line.",
+    "Swimmers rested on their backs in the calm cove while watching gulls circle overhead.",
+    "Park rangers extinguished three small brush fires before evening winds could spread the embers.",
+    "Unpredictable economic times pushed rural cooperatives to diversify their seasonal grain storage.",
+    "The pitcher retired the side with three quick outs in the bottom of the seventh inning.",
+    "Architectural styles along the boulevard shifted from neoclassical stone to glass modernism.",
+    "A speckled grasshopper perched motionless on the dry meadow grass beside the footpath."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "s-swallowed BPE compound split",
+ "unit_kind": "contextual",
+ "confidence": 0.92,
+ "notes": "Mechanistic tokenization-correction neuron at Layer 34: direct logit effect of - pole suppresses 's'/'ss'/'sh' and promotes 'h'/'ha'/'he'/'ho' (reversing the + pole, which fires on double-s continuations like 'fines'+'se'). Fires specifically when BPE splits a compound so the first token swallows the second morpheme's initial 's' ('waters'+'h'+'eds', 'downs'+'izes', 'backs'+'plash', 'fires'+'hips', 'times'+'heet', 'outs'+'ell', 'styles'+'heets', 'unders'+'hoot'; probed 0.22-0.47), while staying quiet on the same s-final tokens as standalone plurals/verbs (0.000-0.088) and non-swallowed 'grass'+'h'+'opper' (0.017)."
+}

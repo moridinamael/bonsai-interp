@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-fb5e1e5b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N11808-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:24:03+00:00",
+ "recipe": {
+  "toolchain_commit": "e78b639c7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N11808_neg/2026-12-02-lm1909-fb5e1e5b.tests.json"
+ },
+ "label": "Repeated variable/attribute assignments across branching or sequential Python code blocks",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N11808_neg/2026-12-02-lm1909-fb5e1e5b.tests.json",
+   "prereg_commit": "e78b639c7",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.186,
+     "peak": "_handler"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.229,
+     "peak": " stream"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.187,
+     "peak": ".depth"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.149,
+     "peak": " parser"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.401,
+     "peak": ".region"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.316,
+     "peak": " logger"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.302,
+     "peak": " buffer"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.081,
+     "peak": " format"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.162,
+     "peak": " strict"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.361,
+     "peak": " flag"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.137,
+     "peak": ".depth"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.186,
+     "peak": " limit"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.269,
+     "peak": "'\n"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.116,
+     "peak": " debug"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.477,
+     "peak": " cap"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.07,
+     "peak": "3"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.586,
+    "median_fire": 0.208,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e78b639c7",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Repeated code variable assignment",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Broad mid-layer pole (5.5% of tokens >0.1*max; 0.29% >0.3*max). Top corpus examples and probes span both Python branching/parallel repeated variable and attribute assignments (probed 0.27-0.61 vs 0.07-0.21 for literal/distinct assignments) and some tight prose modifier collocations ('maternity care' 0.62, 'paternity leave' 0.41, 'chronological age' 0.49). Testing the Python repeated-assignment pattern cleanly against matched non-repeated code blocks.",
+ "selection": "random draw"
+}

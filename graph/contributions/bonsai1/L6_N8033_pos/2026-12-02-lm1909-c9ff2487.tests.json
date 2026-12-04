@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-c9ff2487",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N8033+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T00:03:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L6/N8033",
+   "pole": "+",
+   "label": "Opening quote token beginning a string literal assigned to a variable or returned in code",
+   "fire": [
+    "def compose_notice(user):\n    template = \"\"\"\nDear {user},\nYour renewal is confirmed.\n\"\"\"\n    return template",
+    "def fetch_status(ok):\n    if not ok:\n        detail = \"Remote server returned an empty payload\"\n    return detail",
+    "def join_tags(tags):\n    header = \", \".join(tags)\n    return header",
+    "def get_plugin():\n    target = 'services.payments.stripe'\n    return target",
+    "def format_badge():\n    prefix = '[warn] Cache expired'\n    return prefix",
+    "def build_shell(src):\n    shell_cmd = \"rsync -avz --delete \" + src\n    return shell_cmd",
+    "def render_sql():\n    query = \"\"\"\nSELECT id, created_at FROM invoices\n\"\"\"\n    return query",
+    "def format_names(names):\n    return ', '.join(sorted(names))"
+   ],
+   "quiet": [
+    "def check_mode(mode):\n    if mode not in VALID:\n        raise ValueError(f\"Unsupported mode: '{mode}'.\")",
+    "def log_missing(path):\n    logger.error(\"Cannot open file '%s' for reading\" % path)",
+    "def report_done():\n    print(\"Migration finished successfully\")",
+    "def read_table():\n    return open(\"records.csv\", \"r\")",
+    "def update_score(base):\n    total = base + 15\n    return total",
+    "def init_bounds():\n    limits = [0, 100, 250]\n    return limits",
+    "The librarian whispered, \"Please return reference volumes before closing time.\"",
+    "A brass plaque beside the door read \"Established in 1892\" in neat serif lettering."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Code string-literal assignment quote",
+ "unit_kind": "contextual",
+ "confidence": 0.94,
+ "notes": "Sharp code-syntax V-vs-O contrast at Layer 6: + pole fires on the opening quote token (' \"\"\"\\n', ' \"', \" '\", ' \",', \" '[\") starting a string literal value in an assignment or return statement (probed 0.35-0.89), whereas the - pole fires on inner quotes opening interpolated/format placeholders inside an outer string (f\"... '{x}'\", \"... '%s'\"; probed 0.19-0.21 on + pole), and function-call arguments (0.20), numeric assignments (0.044), and prose quotes (0.008-0.011) stay low."
+}

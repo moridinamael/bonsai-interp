@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-cd64c0be",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N8190-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:25:23+00:00",
+ "recipe": {
+  "toolchain_commit": "e78b639c7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N8190_neg/2026-12-02-lm1909-cd64c0be.tests.json"
+ },
+ "label": "BPE-split compound word whose first token greedily swallowed the second morpheme's initial 's' (suppressing 's' and promoting 'h'/non-'s' continuations)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N8190_neg/2026-12-02-lm1909-cd64c0be.tests.json",
+   "prereg_commit": "e78b639c7",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.388,
+     "peak": " waters"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.6,
+     "peak": " downs"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.428,
+     "peak": " backs"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.138,
+     "peak": " fires"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.311,
+     "peak": " times"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.24,
+     "peak": " outs"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.411,
+     "peak": " styles"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.203,
+     "peak": " unders"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " ice"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " passes"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": "ulls"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " three"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " times"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.0,
+     "peak": " outs"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " glass"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": " grass"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.35,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e78b639c7",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "s-swallowed BPE compound split",
+ "unit_kind": "contextual",
+ "confidence": 0.92,
+ "notes": "Mechanistic tokenization-correction neuron at Layer 34: direct logit effect of - pole suppresses 's'/'ss'/'sh' and promotes 'h'/'ha'/'he'/'ho' (reversing the + pole, which fires on double-s continuations like 'fines'+'se'). Fires specifically when BPE splits a compound so the first token swallows the second morpheme's initial 's' ('waters'+'h'+'eds', 'downs'+'izes', 'backs'+'plash', 'fires'+'hips', 'times'+'heet', 'outs'+'ell', 'styles'+'heets', 'unders'+'hoot'; probed 0.22-0.47), while staying quiet on the same s-final tokens as standalone plurals/verbs (0.000-0.088) and non-swallowed 'grass'+'h'+'opper' (0.017).",
+ "selection": "random draw"
+}

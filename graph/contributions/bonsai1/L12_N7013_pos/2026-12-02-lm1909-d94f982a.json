@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-d94f982a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N7013+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:25:10+00:00",
+ "recipe": {
+  "toolchain_commit": "e78b639c7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N7013_pos/2026-12-02-lm1909-d94f982a.tests.json"
+ },
+ "label": "Constitutive, inertial, and material-property physical parameters (mass, inertia, stiffness, modulus, inductance, capacitance, thermal R/U-value)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N7013_pos/2026-12-02-lm1909-d94f982a.tests.json",
+   "prereg_commit": "e78b639c7",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.661,
+     "peak": " inertia"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.755,
+     "peak": " mass"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.483,
+     "peak": " tensor"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.327,
+     "peak": " capacit"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.642,
+     "peak": "ance"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.486,
+     "peak": " U"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.401,
+     "peak": " modulus"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.414,
+     "peak": " mass"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": " sixty"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.017,
+     "peak": " temperature"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.021,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": "water"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " station"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.031,
+     "peak": " degrees"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " locom"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.484,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e78b639c7",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Inertial & constitutive physics params",
+ "unit_kind": "sparse feature",
+ "confidence": 0.96,
+ "notes": "Exceptionally sharp physics/engineering V-vs-O contrast: + pole fires on intrinsic constitutive, inertial, and material-property parameters (mass, moment of inertia, stiffness tensor, Young's modulus E, inductance L, capacitance, thermal R-value/U-value; probed 0.31-0.77), while the - pole fires on extrinsic geometric dimensions and kinematic/state variables (length, width, speed, velocity, temperature; probed 0.007-0.023).",
+ "selection": "random draw"
+}

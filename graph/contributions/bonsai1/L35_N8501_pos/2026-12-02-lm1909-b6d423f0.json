@@ -1,0 +1,160 @@
+{
+ "id": "2026-12-02-lm1909-b6d423f0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N8501+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T00:25:39+00:00",
+ "recipe": {
+  "toolchain_commit": "e78b639c7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N8501_pos/2026-12-02-lm1909-b6d423f0.tests.json"
+ },
+ "label": "Hyphenated or slashed subword-prefix tokens '-tr', '/tr', and '-ch' (plus select Arabic/Korean subwords)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N8501_pos/2026-12-02-lm1909-b6d423f0.tests.json",
+   "prereg_commit": "e78b639c7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.522,
+     "peak": "-tr"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.479,
+     "peak": "-tr"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.586,
+     "peak": "-tr"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.436,
+     "peak": "-tr"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.842,
+     "peak": "-tr"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.27,
+     "peak": "/tr"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.329,
+     "peak": "/tr"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.599,
+     "peak": "-ch"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.032,
+     "peak": "ematic"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": "Federal"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.039,
+     "peak": " vi"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.085,
+     "peak": " cur"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.024,
+     "peak": "an"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.026,
+     "peak": "Histor"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.092,
+     "peak": "alleng"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.5,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e78b639c7",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Hyphenated/slashed -tr/-ch tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "Late-layer subword-prefix pole whose opposite (- pole) fires on standalone capitalized ' Tr' and ' Ch' and promotes short Latin continuations ('am', 'in', 'il', 'ur', 'et'). Fires strongly (probed 0.48-0.81) on hyphenated/slashed '-tr', '/tr', and '-ch' compounds verified in Bonsai's tokenizer (while skipping hyphenated compounds like 'well-trained' where 'trained' is its own token, 0.007, and unhyphenated 'traditional' 0.001). Also fires on select Arabic (' الح' 0.73) and Korean (' 첨' 0.51) subword tokens; English piece trigger declared so exact coverage is measured.",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "-tr",
+   "/tr",
+   "-ch"
+  ]
+ }
+}
