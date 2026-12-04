@@ -1,0 +1,49 @@
+{
+ "contribution": "2026-12-02-lm1909-6653c377",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N7617-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T02:18:54+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N7617",
+   "pole": "-",
+   "label": "Python code and docstrings defining or documenting tensor, array, or neural-network mathematical operations (e.g., pooling, matrix multiplication, normalization, custom gradients)",
+   "fire": [
+    "import mxnet as mx\nnet = mx.symbol.Convolution(data=x, kernel=(3, 3), num_filter=64)\npool = mx.symbol.Pooling(data=net, pool_type='avg', kernel=(2, 2))\n",
+    "@ops.RegisterGradient(\"SqrtGrad\")\ndef _SqrtGradGrad(op, grad):\n    y = op.inputs[0]\n    return math_ops.divide(grad, 2.0 * y)\n",
+    "from mylib.ops import reduce_mean\nfrom mylib.ops import matmul\nfrom mylib.ops import batch_norm\n",
+    "def avg_pool2d(inputs, kernel_size=2, stride=2, padding='SAME'):\n    \"\"\"Adds a 2-D average pooling op over spatial tensor dimensions.\"\"\"\n    return nn_ops.avg_pool(inputs, ksize=kernel_size, strides=stride, padding=padding)\n",
+    "def transpose_tensor(x, perm=None):\n    \"\"\"Permutes dimensions; by default performs a matrix transpose on 2-D input Tensors.\"\"\"\n    return array_ops.transpose(x, perm=perm)\n",
+    "def group_norm(inputs, groups=8, eps=1e-5):\n    \"\"\"Applies Group Normalization to a 4-D feature tensor.\"\"\"\n    return nn.functional.group_norm(inputs, groups, eps=eps)\n",
+    "class TopKLayer(nn.Module):\n    def _case_topk_op(self, logits, k=5):\n        return torch.topk(logits, k=k, dim=-1)\n",
+    "@ops.RegisterGradient(\"SquareDiff\")\ndef _SquareDiffGrad(op, grad):\n    diff = op.inputs[0] - op.inputs[1]\n    return 2.0 * grad * diff, -2.0 * grad * diff\n"
+   ],
+   "quiet": [
+    "import csv\ndef load_customers(path):\n    \"\"\"Reads customer records from a CSV file into a list of dicts.\"\"\"\n    with open(path, newline='') as handle:\n        return list(csv.DictReader(handle))\n",
+    "from urllib.parse import urlencode\ndef build_query_url(base_url, params):\n    \"\"\"Encodes query parameters onto a base HTTP endpoint URL.\"\"\"\n    return f\"{base_url}?{urlencode(params)}\"\n",
+    "class InvoiceTracker:\n    def mark_paid(self, invoice_id, receipt_code):\n        self.ledger[invoice_id] = {'status': 'paid', 'receipt': receipt_code}\n",
+    "def format_shipping_label(recipient, street, postal_code):\n    \"\"\"Formats a three-line mailing address for parcel printing.\"\"\"\n    return f\"{recipient}\\n{street}\\n{postal_code}\"\n",
+    "from datetime import date, timedelta\ndef upcoming_deadlines(tasks, days=7):\n    cutoff = date.today() + timedelta(days=days)\n    return [t for t in tasks if t.due <= cutoff]\n",
+    "def slugify_title(heading):\n    \"\"\"Converts an article headline into a lowercase hyphenated URL slug.\"\"\"\n    return '-'.join(heading.lower().strip().split())\n",
+    "Modern vision models stack convolution layers, pooling stages, and batch normalization to classify photographs accurately.",
+    "Matrix transposition and elementwise squaring are standard linear algebra steps taught in introductory scientific computing courses."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ]
+ },
+ "short": "Python tensor/ML ops code",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "14 of top 16 corpus examples are Python code or docstrings for tensor/ML/array ops (MXNet, TensorFlow ops/gradients/layers/bijectors, t3f.ops). Probing gave 0.22-0.64 on Python tensor/ML op code vs 0.02-0.04 on non-ML Python code and 0.14 on ML prose without code."
+}
