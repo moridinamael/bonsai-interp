@@ -1,0 +1,46 @@
+{
+ "contribution": "2026-12-03-lm1909-f9fc1163",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N2069-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N2069",
+   "pole": "-",
+   "label": "'/' division operator (and digits) in numeric code or DOI expressions",
+   "fire": [
+    "    pct = int(round((value - lo) * 100.0 / (hi - lo)))\n    return pct",
+    "    ms = frames * (1000. / refresh_rate)\n    print('duration', ms)",
+    "    ratio = float(hits) / total\n    print('%.2f' % ratio)",
+    "    avg = sum(scores) / len(scores)\n    return avg",
+    "    scale = 255.0 / (img.max() - img.min())\n    img = img * scale",
+    "    speed = distance / (t1 - t0)\n    log.info(speed)",
+    "    width = (canvas_w - 2 * margin) / ncols\n    height = canvas_h / nrows",
+    "    share = 100.0 * part / whole\n    label = f'{share:.1f}%'"
+   ],
+   "quiet": [
+    "    pct = int(round((value - lo) * 100.0 + (hi - lo)))\n    return pct",
+    "    ms = frames * (1000. * refresh_rate)\n    print('duration', ms)",
+    "    ratio = float(hits) - total\n    print('%.2f' % ratio)",
+    "    avg = sum(scores) - len(scores)\n    return avg",
+    "    scale = 255.0 * (img.max() - img.min())\n    img = img * scale",
+    "    speed = distance * (t1 - t0)\n    log.info(speed)",
+    "    width = (canvas_w - 2 * margin) * ncols\n    height = canvas_h * nrows",
+    "    share = 100.0 * part + whole\n    label = f'{share:.1f}%'"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "division in numeric code",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "card: ' /' and '/' after numbers, DOI digits; + pole also has ' /' (1 / result) so sign may depend on context"
+}
