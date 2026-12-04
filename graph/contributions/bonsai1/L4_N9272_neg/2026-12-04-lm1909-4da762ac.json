@@ -1,0 +1,152 @@
+{
+ "id": "2026-12-04-lm1909-4da762ac",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N9272-",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:42:19+00:00",
+ "recipe": {
+  "toolchain_commit": "372cbd152",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N9272_neg/2026-12-04-lm1909-4da762ac.tests.json"
+ },
+ "label": "Japanese verb endings: the predicate-final verb token (する, う, す, らず) in Japanese prose",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N9272_neg/2026-12-04-lm1909-4da762ac.tests.json",
+   "prereg_commit": "372cbd152",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 8,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.33,
+     "peak": "から"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.54,
+     "peak": "私の"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.759,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.492,
+     "peak": "ています"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.849,
+     "peak": "らず"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.751,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.653,
+     "peak": "ぶ"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.374,
+     "peak": "になると"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.434,
+     "peak": "私"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.419,
+     "peak": "の"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.341,
+     "peak": "はこちら"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.414,
+     "peak": "来"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.505,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.324,
+     "peak": "上"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.46,
+     "peak": "ちは"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.543,
+     "peak": "高い"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.75,
+    "median_fire": 0.597,
+    "near_misses_at_0.3": 8
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "372cbd152",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Japanese verb ending する",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Top examples peak on する x11 plus う/す/らず; broad (4%) so near misses are Japanese text whose predicates are nouns or adjectives.",
+ "selection": "random draw"
+}
