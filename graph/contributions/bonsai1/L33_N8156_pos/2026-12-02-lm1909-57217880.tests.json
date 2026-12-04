@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-57217880",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N8156+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:46:34+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N8156",
+   "pole": "+",
+   "label": "Word stem token immediately preceding a spaceless continuation token starting with 'i' or 'í' (predominantly Spanish words like 'dec-idió', 'dec-ía', 'consegu-imos', 'coinc-idimos', 'defin-imos', 'acud-ieron', 'div-inidades', 'exquis-ita', and capitalized 'Dec-isions')",
+   "fire": [
+    "Después de evaluar las ofertas, la junta decidió contratar a la empresa local.",
+    "El viejo carpintero siempre decía que las herramientas buenas duran toda la vida.",
+    "Tras tres horas de búsqueda en el archivo, conseguimos encontrar el mapa original.",
+    "Miles de vecinos acudieron a la plaza principal para escuchar el concierto gratuito.",
+    "Todos los miembros del jurado coincidimos en premiar el documental sobre los bosques.",
+    "En la primera sesión del taller definimos las reglas básicas para cada equipo.",
+    "Los arqueólogos estudiaron antiguas figuras de divinidades halladas cerca del templo.",
+    "Wise Financial Decisions depend on clear budgets and steady long-term habits."
+   ],
+   "quiet": [
+    "Después de evaluar las ofertas, la junta aprobó contratar a la empresa local.",
+    "El viejo maestro siempre contaba que las herramientas buenas duran toda la vida.",
+    "Tras tres horas de búsqueda en el archivo, logramos encontrar el mapa original.",
+    "Muchas personas llegaron a la plaza central para escuchar el canto popular.",
+    "Todos los miembros del jurado acordamos votar por el documental sobre los bosques.",
+    "En la primera sesión del taller redactamos las normas generales para cada grupo.",
+    "Los expertos estudiaron piezas de madera halladas cerca del templo.",
+    "Smart Financial Choices depend on clear budgets and steady long-term habits."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Stem before 'i'/'í' suffix token",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Fires on word stems right before a spaceless continuation token starting with 'i' or 'í' (especially Spanish '-idió', '-ía', '-imos', '-ieron', '-idades', '-ita', '-iciones', plus English 'Dec'+'isions'). Verified tokenization to avoid accidental 'i'-initial subword splits in near misses."
+}

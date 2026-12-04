@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-19cedb7f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N7342-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:46:34+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N7342",
+   "pole": "-",
+   "label": "Incomplete leading UTF-8 byte token of a byte-split multi-byte character (such as CJK kanji or space-preceded CJK/Cyrillic characters split into raw byte tokens by the BPE tokenizer, mid-character before trailing UTF-8 continuation bytes)",
+   "fire": [
+    "書店の新刊コーナーで歴史の単行本を二冊購入しました。",
+    "複雑な手順を避けて、できるだけ単純な設計に変更しました。",
+    "新しい電気機器は安全な絶縁構造を備える必要があります。",
+    "旅行前に駅前の銀行で現金を現地通貨に両替しました。",
+    "古代の職人は土を固めて丈夫な城の墻を築いたと伝えられる。",
+    "委員会は先週の 報告をもとに来年度の予算案を修正した。",
+    "大学のチームは気候変動に関する 研究を国際誌に投稿した。",
+    "Строители аккуратно замазали мелкие щели вокруг нового окна."
+   ],
+   "quiet": [
+    "東京の本屋で古い時代についての本を二つ買いました。",
+    "長い手順をへらして、もっと分かりやすい形にかえました。",
+    "新しい電気機器は安全な保護構造を備える必要があります。",
+    "旅行の前に近くの銀行で日本円を出しました。",
+    "昔の人は大きな石を使って高い城の門を作ったと言われる。",
+    "委員会は先週の資料をもとに来年度の予算案を修正した。",
+    "大学のチームは気候の変化についての文章を世界に公開した。",
+    "Строители аккуратно покрасили деревянную раму вокруг нового окна."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Split UTF-8 leading byte token",
+ "unit_kind": "lexical",
+ "confidence": 0.95,
+ "notes": "25 of top 32 corpus peaks decode as replacement characters ('' / ' ') corresponding to raw leading UTF-8 byte tokens of unmerged multi-byte characters (e.g., Japanese '単', '縁', '両', Traditional Chinese '墻', or space-preceded ' 報告', ' 研究', ' щели'). Fires at 0.52-0.83 on split UTF-8 byte tokens and <0.06 on unsplit CJK/Cyrillic text."
+}
