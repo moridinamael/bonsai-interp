@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-e1e99bec",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N1248+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T10:09:39+00:00",
+ "recipe": {
+  "toolchain_commit": "94561b25a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N1248_pos/2026-12-02-lm1909-e1e99bec.tests.json"
+ },
+ "label": "spatial boundary or sidedness predicate ('bounded', 'flanked', 'bordered', 'surrounded', 'err', 'be') before a side/direction phrase, directly promoting next-token ' on'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N1248_pos/2026-12-02-lm1909-e1e99bec.tests.json",
+   "prereg_commit": "94561b25a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.529,
+     "peak": " bounded"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.686,
+     "peak": "anked"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.583,
+     "peak": " err"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.684,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.602,
+     "peak": " bordered"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.524,
+     "peak": " surrounded"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.068,
+     "peak": " row"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.657,
+     "peak": " err"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " laboratory"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " translators"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.046,
+     "peak": " plains"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " tower"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.0,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.022,
+     "peak": " overlook"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " dock"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.593,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "94561b25a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "spatial/side verb promoting ' on'",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Direct logit effect strongly promotes ' on'/' On'/' на'/' onto' and suppresses ' right'/' side', while the - pole fires ON ' on' right before ' the right'/' one side'. Probing showed spatial-boundary verbs ('bounded on', 'flanked on', 'bordered by', 'surrounded by', 'err on the side', 'will be on the right') fire 0.46-0.68, while non-spatial ' on' ('depend on', 'focus on') scores ~0.002 and non-boundary spatial verbs ('located near') score ~0.16.",
+ "selection": "random draw"
+}

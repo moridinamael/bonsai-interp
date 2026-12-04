@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-5789ebd2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N6486+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:53:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N6486",
+   "pole": "+",
+   "label": "imperative function body populating or updating a local collection, record, or attribute and returning/saving it (Python/JS code), opposite os.path.join path-combining (- pole)",
+   "fire": [
+    "def extract_emails(lines):\n    found = []\n    for line in lines:\n        if \"@\" in line:\n            found.append(line.strip())\n    return found\n",
+    "def index_headers(raw_headers):\n    mapping = {}\n    for row in raw_headers:\n        name, _, value = row.partition(\":\")\n        mapping[name] = value\n    return mapping\n",
+    "def close_invoice(invoice_id, reason):\n    inv = frappe.get_doc(\"Sales Invoice\", invoice_id)\n    inv.cancel_reason = reason\n    inv.save()\n",
+    "def gather_ids(records):\n    ids = []\n    for rec in records:\n        ids.append(rec.id)\n    return ids\n",
+    "def assign_owner(task_name, owner):\n    task = frappe.get_doc(\"Project Task\", task_name)\n    task.owner = owner\n    task.save()\n",
+    "def split_pairs(entries):\n    out = {}\n    for item in entries:\n        k, _, v = item.partition(\"=\")\n        out[k] = v\n    return out\n",
+    "def collect_tags(nodes):\n    tags = []\n    for node in nodes:\n        if node.tag:\n            tags.append(node.tag)\n    return tags\n",
+    "function filterNames(users) {\n    const names = [];\n    for (const user of users) {\n        names.push(user.name);\n    }\n    return names;\n}\n"
+   ],
+   "quiet": [
+    "import logging\nimport pathlib\n# Default constants for telemetry export\nBATCH_SIZE = 128\nTIMEOUT_SEC = 30\n",
+    "def validate_port(port):\n    if port < 1 or port > 65535:\n        raise ValueError(\"invalid TCP port\")\n",
+    "SELECT customer_id, email, created_at\nFROM accounts\nWHERE active = TRUE\nORDER BY created_at DESC;\n",
+    "def ensure_positive(amount):\n    if amount <= 0:\n        raise RuntimeError(\"amount must be positive\")\n",
+    "import json\nimport time\n# Retry policy parameters for background workers\nMAX_ATTEMPTS = 5\nBACKOFF_BASE = 2.0\n",
+    "CREATE TABLE invoices (\n    id SERIAL PRIMARY KEY,\n    total_cents INTEGER NOT NULL,\n    status TEXT NOT NULL\n);\n",
+    "def assert_non_empty(text):\n    if not text or not text.strip():\n        raise ValueError(\"input string is empty\")\n",
+    "The backend engineer reviewed the ticket schema and verified that every status field matched the database migration."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "function populating/mutating variable",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Peaks on ' =', '.append', '\",', ' return' inside multi-line functions that populate a list/dict in a loop or load/update a record or attribute. Direct logit effect suppresses ' concatenate', ' combine', ' join' (the - pole is os.path.join). Probing showed JS collect-and-return loops also fire (0.55), while SQL, constants, and guard/raise checks stay <=0.13."
+}

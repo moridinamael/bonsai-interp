@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-a6c4c2f8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N9272-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T10:09:08+00:00",
+ "recipe": {
+  "toolchain_commit": "94561b25a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N9272_neg/2026-12-02-lm1909-a6c4c2f8.tests.json"
+ },
+ "label": "Japanese text (broad gate-closed leak pole peaking strongest on verb endings like 'する' and 'う', opposite the Japanese 'め'/'目' + pole)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N9272_neg/2026-12-02-lm1909-a6c4c2f8.tests.json",
+   "prereg_commit": "94561b25a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.76,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.636,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.714,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.704,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.844,
+     "peak": "う"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.862,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.576,
+     "peak": "する"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.737,
+     "peak": "する"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.117,
+     "peak": "par"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.055,
+     "peak": " borrowing"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": " are"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.046,
+     "peak": " whenever"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.162,
+     "peak": "anche"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.187,
+     "peak": "ere"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.051,
+     "peak": " que"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.163,
+     "peak": "лаг"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.726,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "94561b25a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Japanese text (broad leak)",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card flags broad (4.2% >0.1 max, max 0.86) and 100% gate-closed leak (-g +u). Probing showed Japanese sentences both with and without 'する' score 0.38-0.90, Chinese/Korean leak around ~0.30, and European languages stay ~0.05-0.12. Opposite the + pole (max 31.88, Japanese 'め'/'目').",
+ "selection": "random draw"
+}

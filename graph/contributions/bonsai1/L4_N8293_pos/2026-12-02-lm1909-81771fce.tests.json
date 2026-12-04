@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-81771fce",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N8293+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:53:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N8293",
+   "pole": "+",
+   "label": "HTML opening paragraph tag '<p>' (peaking on 'p' after '<') in markup or code strings, opposite GUI container Frame/body (- pole)",
+   "fire": [
+    "<html><body><p>Quarterly earnings rose by six percent.</p><p>Full tables follow.</p></body></html>",
+    "snippet = '<p style=\"margin-bottom:8px; font-size:11pt;\">Order confirmed.</p>'",
+    "article = {'slug': 'launch', 'html': '<p>First section text.</p><p>Second section text.</p>'}",
+    "msg = \"<p style=\\\"color:#333; line-height:1.4;\\\">Your reservation is ready.</p>\"",
+    "<html><head><title>Notice</title></head><body><p>Maintenance starts at noon.</p><p>Thank you.</p></body></html>",
+    "card_html = '<p style=\"font-family:Sans; font-weight:400;\">Shipping label created.</p>'",
+    "template = {'header': 'FAQ', 'answer': '<p>Reset the router first.</p><p>Then reconnect.</p>'}",
+    "banner = \"<p style=\\\"margin-top:4px;\\\">New library hours begin Monday.</p>\""
+   ],
+   "quiet": [
+    "<html><body><h1>Quarterly earnings rose by six percent.</h1><h2>Full tables follow.</h2></body></html>",
+    "snippet = '<div style=\"margin-bottom:8px; font-size:11pt;\">Order confirmed.</div>'",
+    "article = {'slug': 'launch', 'html': '<span>First section text.</span><span>Second section text.</span>'}",
+    "msg = \"<div style=\\\"color:#333; line-height:1.4;\\\">Your reservation is ready.</div>\"",
+    "<html><head><title>Notice</title></head><body><ul><li>Maintenance starts at noon.</li></ul></body></html>",
+    "card_html = '<span style=\"font-family:Sans; font-weight:400;\">Shipping label created.</span>'",
+    "template = {'header': 'FAQ', 'answer': '<div>Reset the router first.</div><div>Then reconnect.</div>'}",
+    "banner = \"<h3 style=\\\"margin-top:4px;\\\">New library hours begin Monday.</h3>\""
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "HTML opening '<p>' tag",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Only a handful of corpus hits exceed 0.3*max (+x+ regime, max 3.89), nearly all HTML '<p>' tags, while weaker hits (<1.0, -x- echo) hit ' body'/' container' echoing the - pole (QtGui.QFrame, tkinter.Frame, <body>). Probing confirmed '<p>...</p>' and '<p style=...>' fire 0.34-0.70 while '<div>', '<span>', '<h1>' in identical templates score 0.05-0.08."
+}

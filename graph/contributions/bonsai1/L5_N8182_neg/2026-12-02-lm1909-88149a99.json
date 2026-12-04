@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-88149a99",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N8182-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T10:09:47+00:00",
+ "recipe": {
+  "toolchain_commit": "94561b25a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N8182_neg/2026-12-02-lm1909-88149a99.tests.json"
+ },
+ "label": "second digit of a comma-formatted 7-digit U.S. patent number (e.g. 'U.S. Patent No. 7,439,862' peaking on '4')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N8182_neg/2026-12-02-lm1909-88149a99.tests.json",
+   "prereg_commit": "94561b25a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.03,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.624,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.732,
+     "peak": "7"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.892,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.479,
+     "peak": "6"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.977,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.709,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.6,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": "8"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": "7"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.042,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": "6"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " drafted"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " reviewed"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.72,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "94561b25a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "2nd digit of U.S. patent no.",
+ "unit_kind": "contextual",
+ "confidence": 0.95,
+ "notes": "All 10 top corpus examples peak on the exact second digit of a 7-digit U.S. patent number. Probing confirmed comma-formatted U.S. patent numbers fire 0.69-1.09, while identical 7-digit numbers in non-patent contexts (population, revenue) score 0.03-0.04 and patent prose without numbers scores 0.005.",
+ "selection": "random draw"
+}
