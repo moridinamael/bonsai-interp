@@ -1,0 +1,158 @@
+{
+ "id": "2026-12-04-lm1909-c330c209",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N2123+",
+ "contributor": "lm1909",
+ "created": "2026-12-04T00:45:39+00:00",
+ "recipe": {
+  "toolchain_commit": "b937bae2d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N2123_pos/2026-12-04-lm1909-c330c209.tests.json"
+ },
+ "label": "the '|' that begins a row of a wiki-style infobox or table on the line after a title (Title\\n|Also listed as: …)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N2123_pos/2026-12-04-lm1909-c330c209.tests.json",
+   "prereg_commit": "b937bae2d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.626,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.498,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.558,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.57,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.648,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.611,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.588,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.527,
+     "peak": "|"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.085,
+     "peak": "D"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.106,
+     "peak": "7"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.264,
+     "peak": " staff"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.2,
+     "peak": " m"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.057,
+     "peak": " names"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.055,
+     "peak": "ologna"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.057,
+     "peak": "li"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.074,
+     "peak": "\n"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.579,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b937bae2d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "infobox row '|'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "card: '|' is 18 of the top 32 peaks, at line starts after a heading. Probe: pipe rows 0.73, same text without pipes 0.19; ' author' alone also reached 0.41 (first author), so near misses avoid 'author'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   "|"
+  ]
+ }
+}

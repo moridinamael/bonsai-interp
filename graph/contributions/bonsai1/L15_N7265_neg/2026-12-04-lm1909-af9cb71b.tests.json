@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-af9cb71b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N7265-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:30:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N7265",
+   "pole": "-",
+   "label": "digits and format specifiers inside code: numeric literals and format strings in program text ({0:s}, %.2f, default=30), not numbers in prose",
+   "fire": [
+    "    timeout = int(config.get('retry_timeout', default=60))\n    return timeout",
+    "    print('accuracy on test set: %.3f' % model.score(X, y))",
+    "    log.write('elapsed: {0:d} ms\\n'.format(elapsed))",
+    "    for i in range(0, 256, 16):\n        buf[i] = 0",
+    "    @retry(stop_max_delay=30*1000, wait_fixed=500)\n    def fetch(url):",
+    "    width = max(120, len(title) + 40)",
+    "    msg = 'loss: {:.4f}, step: {:05d}'.format(loss, step)",
+    "    if count > 1000:\n        sleep(0.25)"
+   ],
+   "quiet": [
+    "The recipe needs 250 grams of flour and 3 eggs.",
+    "The bridge is 340 metres long and opened in 1932.",
+    "Prices rose by about 0.6 percent in the last quarter.",
+    "She ran 10 kilometres in 48 minutes on Sunday.",
+    "    name = config.get('user_name')\n    return name",
+    "    print('accuracy on test set:', model.score(X, y))",
+    "    log.write('elapsed: ' + str(elapsed))",
+    "    for item in items:\n        buf.append(item)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "digits in code",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "card: - pole peaks on '0', 'f', ')' in Python format strings and default arguments; the + pole is digits in prose measurements (0.7%, 345 mm), so the near misses are prose with numbers plus code without numbers."
+}

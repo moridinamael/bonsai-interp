@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-07e373b5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N2424-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:30:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N2424",
+   "pole": "-",
+   "label": "the key or index inside nested square-bracket subscripts in code (data_dict[label_output][...], ranges[site][...])",
+   "fire": [
+    "    results[run_id][metric_name] = scores[run_id][metric_name].mean()",
+    "    totals[region][year] += sales_dict[region][year][\"amount\"]",
+    "    cfg = settings[env_name][\"database\"][\"host\"]",
+    "    grid[row_idx][col_idx] = values[row_idx][col_idx] * 2",
+    "    out[label_input][label_target][\"err\"] = numpy.abs(diff[label_input][label_target])",
+    "    rgb = pixels[y][x][:3][::-1]",
+    "    cache[user_key][session_key] = tokens[user_key][session_key]",
+    "    ax.set_title(names[plot_id][\"title\"] + units[plot_id][\"unit\"])"
+   ],
+   "quiet": [
+    "    results.update(run_id=run_id, metric=metric_name, score=score)",
+    "    totals.add(region, year, amount=sales_total)",
+    "    cfg = load_settings(env_name, section=\"database\")",
+    "    grid.set(row_idx, col_idx, value * 2)",
+    "    out = compute_error(label_input, label_target, diff)",
+    "    rgb = to_rgb(pixel_value, reverse=True)",
+    "    cache.store(user_key, session_key, tokens)",
+    "    ax.set_title(make_title(plot_id, unit=plot_unit))"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "nested subscript keys",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "card: top examples peak on '_output', 'site', 'name', '3' inside chained [..][..] subscripts in Python; no probing."
+}
