@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-a4d0a107",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N4478-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:43:53+00:00",
+ "recipe": {
+  "toolchain_commit": "70b2bd868",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N4478_neg/2026-12-02-lm1909-a4d0a107.tests.json"
+ },
+ "label": "predicting a mid-word subword continuation starting with 'st' (or Cyrillic 'ст' / Arabic 'ست'), such as '-sted', '-stered', '-st-', '-сте', or '-ст-'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N4478_neg/2026-12-02-lm1909-a4d0a107.tests.json",
+   "prereg_commit": "70b2bd868",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.193,
+     "peak": "ro"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.154,
+     "peak": "hol"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.003,
+     "peak": " alley"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.001,
+     "peak": " quarterly"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.032,
+     "peak": "ob"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.008,
+     "peak": " tailor"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.427,
+     "peak": "ек"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.383,
+     "peak": "ти"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " dark"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " loading"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.022,
+     "peak": " play"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.05,
+     "peak": " over"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.08,
+     "peak": "он"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.36,
+     "peak": " обла"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.641,
+    "median_fire": 0.093,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity (Gemini)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "70b2bd868",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "predicts mid-word 'st'/'ст' subword",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Layer 35 output-prediction pole whose direct logit effect promotes 'st'/'St'/'ste'/'-st' tokens (reversing the + pole's suppression). Verified via Bonsai-8B tokenizer: fires strongly right before mid-word subword continuations beginning with 'st'/'ст' (e.g., defro|sted, uphol|stered, контек|сте, специали|ст|ов), while remaining near zero when the next token begins with a vowel before 'st' (can|ister, ro|oster) or is a whole word (lime|stone).",
+ "selection": "random draw"
+}

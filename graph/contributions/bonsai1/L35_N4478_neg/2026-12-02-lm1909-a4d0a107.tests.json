@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-a4d0a107",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N4478-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:12:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N4478",
+   "pole": "-",
+   "label": "predicting a mid-word subword continuation starting with 'st' (or Cyrillic 'ст' / Arabic 'ست'), such as '-sted', '-stered', '-st-', '-сте', or '-ст-'",
+   "fire": [
+    "The baker left the plain unfrosted sponge cake on a wire cooling rack.",
+    "After twenty years of heavy wear, the antique dining chairs were reupholstered in linen.",
+    "Forensic detectives carefully bagged the bloodstained coat found beside the alley.",
+    "The quarterly filing misstated operating expenses by nearly two million dollars.",
+    "She reached forward with outstretched arms to steady the wobbling toddler.",
+    "The tailor reinforced the collar seam using a tight manual backstitch.",
+    "В историческом контексте это соглашение сыграло решающую роль для региона.",
+    "Театр пригласил молодых артистов из разных городов для новой постановки."
+   ],
+   "quiet": [
+    "On the kitchen counter, a freshly glazed sponge cake cooled beside the brass kettle.",
+    "Cabinetmakers stripped the worn varnish and refinished the oak chairs in dark walnut.",
+    "Investigators logged a weathered wool jacket discovered near the loading dock.",
+    "External auditors noticed that the annual report miscalculated travel expenses by two million.",
+    "He leaned across the playroom rug with extended arms to catch the giggling toddler.",
+    "To prevent fraying, the seamstress finished the raw edge with an overcast seam.",
+    "Подробный обзор этих дипломатических событий занимает три главы новой монографии.",
+    "Концертный зал пригласил молодых музыкантов из соседних областей на весенний фестиваль."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity (Gemini)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "predicts mid-word 'st'/'ст' subword",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Layer 35 output-prediction pole whose direct logit effect promotes 'st'/'St'/'ste'/'-st' tokens (reversing the + pole's suppression). Verified via Bonsai-8B tokenizer: fires strongly right before mid-word subword continuations beginning with 'st'/'ст' (e.g., defro|sted, uphol|stered, контек|сте, специали|ст|ов), while remaining near zero when the next token begins with a vowel before 'st' (can|ister, ro|oster) or is a whole word (lime|stone)."
+}

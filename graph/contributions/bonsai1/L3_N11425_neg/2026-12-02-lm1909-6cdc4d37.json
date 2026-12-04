@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-6cdc4d37",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N11425-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T09:44:12+00:00",
+ "recipe": {
+  "toolchain_commit": "70b2bd868",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N11425_neg/2026-12-02-lm1909-6cdc4d37.tests.json"
+ },
+ "label": "dense gate-closed leak pole (58.8% of tokens >0.1 max, 10.8% >0.3 max, max 0.38) whose top peaks fall on 'rub'-stem tokens (rub, rubs, rubbed, rubber, rubric)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N11425_neg/2026-12-02-lm1909-6cdc4d37.tests.json",
+   "prereg_commit": "70b2bd868",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 7,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.859,
+     "peak": " rub"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.951,
+     "peak": "s"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.816,
+     "peak": " rub"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.533,
+     "peak": " stamp"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.811,
+     "peak": " rubbed"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.473,
+     "peak": " rubber"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.881,
+     "peak": " rub"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.415,
+     "peak": " rubber"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.474,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.6,
+     "peak": " chalk"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.371,
+     "peak": " undergraduate"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.257,
+     "peak": " increase"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.438,
+     "peak": " olive"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.45,
+     "peak": " entering"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.453,
+     "peak": " cloth"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.358,
+     "peak": " organize"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.814,
+    "near_misses_at_0.3": 7
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity (Gemini)",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "70b2bd868",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense leak pole, peaks on 'rub'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.5,
+ "notes": "Card flags this pole dense (58.8% >0.1 max, 10.8% >0.3 max) and 100% gate-closed leak (-g +u leak, corpus max 0.38). Probing confirmed that unrelated near misses still reach ~0.38-0.41 of max, so this test is expected to fail on near-miss leakage while honestly recording both the density and the 'rub'-stem peaks.",
+ "selection": "random draw"
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-27d7e581",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N7786-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T09:12:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N7786",
+   "pole": "-",
+   "label": "multi-line Python boilerplate and implementation code with keyword arguments, self attributes, and error/control handling (weak diffuse opposite of the summary/overview + pole)",
+   "fire": [
+    "from setuptools import setup\n\ndef read_version(filepath):\n    with open(filepath, 'r') as fp:\n        for row in fp:\n            if row.startswith('VERSION'):\n                return row.split('=')[1].strip().strip(\"'\")\n    raise ValueError('Unable to find version string.')\n\nsetup(\n    name='nova.parser',\n    version=read_version('nova/parser/meta.py'),\n    packages=['nova.parser'],\n)",
+    "class SessionRunner:\n    def __init__(self, transport, error_map):\n        self.transport = transport\n        self.error_map = error_map\n\n    def dispatch(self, payload):\n        try:\n            response = self.transport.send(payload=payload)\n            if response.status_code != 200:\n                handle_error(status_code=response.status_code, response=response, error_map=self.error_map)\n            return response.body\n        except RuntimeError:\n            self.transport.reset()\n            raise",
+    "class CertManager:\n    def __init__(self, store, params):\n        self.store = store\n        self.params = params\n\n    def resolve(self, alias, include_alias=True):\n        if self.params['mode'].val.lower() == 'strict':\n            cert = self.store.fetch(alias=alias)\n            if cert is not None:\n                return [alias] + cert.aliases if include_alias else cert.aliases\n        return []",
+    "def format_header(header_sz, payload_sz, flags=None):\n    if flags is None:\n        flags = []\n    buffer = bytearray()\n    try:\n        buffer.extend(pack_uint(header_sz))\n        buffer.extend(pack_uint(payload_sz))\n    except OverflowError:\n        raise ValueError('header_sz + payload_sz exceeds limit')\n    return header_sz + payload_sz",
+    "class TestExecutor:\n    def __init__(self, suite, verbose=False):\n        self.suite = suite\n        self.verbose = verbose\n\n    def execute(self, cases):\n        passed, failed = 0, 0\n        for case in cases:\n            try:\n                case.run()\n                passed += 1\n            except AssertionError:\n                failed += 1\n        return (passed, failed)",
+    "def serialize_document(syntax, literal, encoding='utf-8'):\n    header = '%sxml version=%s1.0%s encoding=%s%s%s' % (\n        syntax.open_tag, literal, literal, literal, encoding, literal\n    )\n    if syntax.close_tag is not None:\n        return header + syntax.close_tag\n    return header",
+    "class ConnectionPool:\n    def __init__(self, service, max_retries=3):\n        self.service = service\n        self.max_retries = max_retries\n\n    def check_result(self, result):\n        if result.errorcode == 503:\n            self.service.clear_session(self)\n        if result.severity:\n            if result.severity > 2:\n                raise IOError('fatal service error')\n        return result.payload",
+    "class TokenEmitter:\n    def __init__(self, tree, output):\n        self.tree = tree\n        self.output = output\n\n    def walk(self):\n        for child in self.tree.children:\n            next_label = child.label\n            if next_label is not None:\n                self.output.push(('label', next_label))\n        return self.output"
+   ],
+   "quiet": [
+    "Package Overview:\nThis brief guide explains how the parser library reads version metadata from a local file before packaging a release for distribution.",
+    "Summary of Session Handling:\nIn short, the runner forwards each outgoing request through the transport layer and resets the connection whenever a fatal error occurs.",
+    "Brief Description of Certificate Lookup:\nWhen strict validation is enabled, the manager looks up a matching certificate and returns a concise list of valid host aliases.",
+    "Protocol Synopsis:\nThe framing layer combines the header length and payload length into a single packet size and briefly checks for integer overflow.",
+    "Overview of the Test Runner:\nThis module provides a quick summary of all test cases that were executed, counting how many assertions succeeded or failed.",
+    "XML Serialization Summary:\nHere is a brief explanation of how the serializer writes the version declaration and character encoding at the top of an exported document.",
+    "Service Recovery Guide:\nWhen an upstream service reports a temporary outage, the pool clears the stale session and briefly escalates any severe faults to the caller.",
+    "Tree Traversal Overview:\nBelow is a short description of how the emitter visits each syntax node in order and collects non-empty labels into an output buffer."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity (Gemini)",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python boilerplate and control flow",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Weak negative pole (max 4.47 vs + pole 13.38; 0.98% density >0.1 max; 10% gate-closed leak). Short one-line code snippets scored <0.09 in probing; longer multi-line Python setup/class/exception-handling snippets with repeated identifiers scored up to 0.23-0.74. Tested honestly against prose summaries/overviews (the + pole's domain)."
+}
