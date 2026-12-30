@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-02-lm1909-8b88ab59",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N7139-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-02T04:20:11+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N7139",
+   "pole": "-",
+   "label": "multi-line code assignments where a getter or compute method suffix echoes the left-hand variable name (e.g. 'extents = self.getExtents(...)', 'max_mtu = net.get_max_mtu(...)', 'filename = cfg.get_event_filename(...)'), rather than identical getter calls assigned to generic variable names",
+   "fire": [
+    "def layout_box(panel, text):\n    pad = 8\n    extents = panel.getTextExtents(text)\n    return extents + pad",
+    "def archive_log(store, tag):\n    root = store.base_dir\n    filename = store.get_backup_filename(tag)\n    return os.path.join(root, filename)",
+    "def inspect_link(driver, port):\n    speed = driver.get_speed(port)\n    max_mtu = driver.getMaxMtu(port, None)\n    return speed, max_mtu",
+    "def draw_grid(chart, axis):\n    ticks = axis.tick_count\n    ranges = chart.getSpecRanges(axis)\n    return ticks, ranges",
+    "def schedule_batch(pool, worker_id):\n    load = pool.current_load(worker_id)\n    devices = pool.compute_devices_for_worker(worker_id)\n    return load, devices",
+    "def fetch_blob(cache, digest):\n    meta = cache.lookup_meta(digest)\n    fname = cache.get_cache_fname(digest)\n    return meta, fname",
+    "def clip_region(view, layer):\n    scale = view.zoom_level\n    bounds = view.getLayerBounds(layer)\n    return scale, bounds",
+    "def build_redirect(router, locale):\n    fallback = router.default_target\n    redirect_url = router.get_redirect_url(locale)\n    return redirect_url or fallback"
+   ],
+   "quiet": [
+    "def layout_box(panel, text):\n    pad = 8\n    val = panel.getTextExtents(text)\n    return val + pad",
+    "def archive_log(store, tag):\n    root = store.base_dir\n    out = store.get_backup_filename(tag)\n    return os.path.join(root, out)",
+    "def inspect_link(driver, port):\n    speed = driver.get_speed(port)\n    res = driver.getMaxMtu(port, None)\n    return speed, res",
+    "def draw_grid(chart, axis):\n    ticks = axis.tick_count\n    tmp = chart.getSpecRanges(axis)\n    return ticks, tmp",
+    "def schedule_batch(pool, worker_id):\n    load = pool.current_load(worker_id)\n    items = pool.compute_devices_for_worker(worker_id)\n    return load, items",
+    "def fetch_blob(cache, digest):\n    meta = cache.lookup_meta(digest)\n    path = cache.get_cache_fname(digest)\n    return meta, path",
+    "def clip_region(view, layer):\n    scale = view.zoom_level\n    box = view.getLayerBounds(layer)\n    return scale, box",
+    "def build_redirect(router, locale):\n    fallback = router.default_target\n    target = router.get_redirect_url(locale)\n    return target or fallback"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "LHS-echoed getter names in code",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "10/16 top corpus examples are Python getter/compute assignments repeating the LHS identifier suffix. Controlled probing showed 3-4x stronger firing when the LHS echoes the getter suffix ('extents = self.getExtents' 0.515 vs 'val = self.getExtents' 0.166; 'filename = cfg.get_event_filename' 0.275 vs 'out = cfg.get_event_filename' 0.071)."
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-8b88ab59",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N7139-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:40:03+00:00",
+ "recipe": {
+  "toolchain_commit": "0f9538bf9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N7139_neg/2026-12-02-lm1909-8b88ab59.tests.json"
+ },
+ "label": "multi-line code assignments where a getter or compute method suffix echoes the left-hand variable name (e.g. 'extents = self.getExtents(...)', 'max_mtu = net.get_max_mtu(...)', 'filename = cfg.get_event_filename(...)'), rather than identical getter calls assigned to generic variable names",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N7139_neg/2026-12-02-lm1909-8b88ab59.tests.json",
+   "prereg_commit": "0f9538bf9",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.069,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.544,
+     "peak": "_filename"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.614,
+     "peak": "tu"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.384,
+     "peak": "Ranges"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.288,
+     "peak": "_devices"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.372,
+     "peak": "_fname"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.358,
+     "peak": "Bounds"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.685,
+     "peak": "_url"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.061,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.36,
+     "peak": "_filename"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.168,
+     "peak": "tu"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.13,
+     "peak": "Ranges"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.112,
+     "peak": "_worker"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.381,
+     "peak": "_fname"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.298,
+     "peak": "Bounds"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.792,
+     "peak": "_url"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.688,
+    "median_fire": 0.378,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0f9538bf9",
+  "minutes": 2,
+  "batch_size": 15,
+  "dtype": "float16"
+ },
+ "short": "LHS-echoed getter names in code",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "10/16 top corpus examples are Python getter/compute assignments repeating the LHS identifier suffix. Controlled probing showed 3-4x stronger firing when the LHS echoes the getter suffix ('extents = self.getExtents' 0.515 vs 'val = self.getExtents' 0.166; 'filename = cfg.get_event_filename' 0.275 vs 'out = cfg.get_event_filename' 0.071).",
+ "selection": "random draw"
+}

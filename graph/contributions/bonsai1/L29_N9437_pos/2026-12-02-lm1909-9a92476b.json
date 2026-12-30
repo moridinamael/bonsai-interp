@@ -1,0 +1,159 @@
+{
+ "id": "2026-12-02-lm1909-9a92476b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N9437+",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:39:56+00:00",
+ "recipe": {
+  "toolchain_commit": "0f9538bf9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N9437_pos/2026-12-02-lm1909-9a92476b.tests.json"
+ },
+ "label": "the standalone or prefix token ' cell' / ' Cell' (any meaning or split compound: 'cell phone', 'cell tower', 'cell block', 'cell culture', 'cellars', 'cellists', 'cellulosic', excluding single-token 'cellphone'/'cellar'/'cells') and the token ' consumer' / ' Consumer'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N9437_pos/2026-12-02-lm1909-9a92476b.tests.json",
+   "prereg_commit": "0f9538bf9",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.56,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.916,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.87,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.514,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.63,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.819,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.92,
+     "peak": " cell"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.374,
+     "peak": " consumer"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.123,
+     "peak": " cellphone"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.212,
+     "peak": " radio"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " prior"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.055,
+     "peak": " tanks"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.184,
+     "peak": " cellar"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.033,
+     "peak": " chamber"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.03,
+     "peak": " cells"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.134,
+     "peak": " buyer"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.724,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0f9538bf9",
+  "minutes": 2,
+  "batch_size": 15,
+  "dtype": "float16"
+ },
+ "short": "the token 'cell' or 'consumer'",
+ "unit_kind": "lexical",
+ "confidence": 0.9,
+ "notes": "31/32 top corpus hits peak on ' cell'/' Cell'/'Cell' and 1/32 on ' Consumer'. Probing confirmed both ' cell' (including split compounds 'cellars', 'cellists', 'cellulosic') and ' consumer'/' Consumer' fire strongly (0.51-1.03), while single-token 'cellphone', 'cellar', and 'cells' stay near zero (0.005-0.062).",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "cell",
+   "consumer"
+  ]
+ }
+}

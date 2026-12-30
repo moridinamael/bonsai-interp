@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-02-lm1909-9487e670",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N8541-",
+ "contributor": "lm1909",
+ "created": "2026-12-02T04:40:30+00:00",
+ "recipe": {
+  "toolchain_commit": "0f9538bf9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N8541_neg/2026-12-02-lm1909-9487e670.tests.json"
+ },
+ "label": "physiological substance or intake nouns ('glucose', 'lipid', 'fat', 'calcium', 'salt', 'iron', 'cholesterol', and analogously 'information') directly preceding a metabolic, homeostatic, or load-regulation term ('metabolism', 'homeostasis', 'tolerance', 'retention', 'balance', 'storage', 'overload'), rather than the same substances outside regulatory contexts",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N8541_neg/2026-12-02-lm1909-9487e670.tests.json",
+   "prereg_commit": "0f9538bf9",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.537,
+     "peak": " glucose"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.942,
+     "peak": " lipid"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.677,
+     "peak": " glucose"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.462,
+     "peak": " calcium"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.434,
+     "peak": " salt"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.496,
+     "peak": " fat"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.706,
+     "peak": " iron"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.489,
+     "peak": " information"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " stirred"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.078,
+     "peak": " lipid"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " away"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": "Ge"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " scattered"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " hinges"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": "Tour"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " diabetes"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.516,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "antigravity gemini-4-neon",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0f9538bf9",
+  "minutes": 3,
+  "batch_size": 15,
+  "dtype": "float16"
+ },
+ "short": "substance + metabolic/homeostatic regulation",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Direct logit effect of the - pole promotes 'home' (homeostasis), 'metabolism', 'overload', 'load', 'processing', 'restriction', 'balance'. Opposite (+ pole) is a lexical pole for the token 'news'. Probing confirmed 0.46-0.94 on physiological/information regulation vs 0.001-0.007 on non-regulatory uses of the exact same nouns.",
+ "selection": "random draw"
+}
